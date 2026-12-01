@@ -118,7 +118,8 @@ def main() -> int:
             continue
         konu, duz, govde = hazir
         if kuru:
-            print(f"[kuru] {adres}: {konu}")
+            # depo herkese açık: Actions kaydına adres yazılmaz, yalnız alan adı ve uid başı
+            print(f"[kuru] {k['_id'][:6]}… @{adres.split('@')[-1]}: {konu}")
             continue
         try:
             smtp.send_message(E.ileti(adres, konu, duz, govde, E.ayrilma_adresi(k["_id"])))

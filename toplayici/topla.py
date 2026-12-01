@@ -565,6 +565,29 @@ def topluluk_oku() -> tuple[dict, list[dict], set[str]]:
     return sayilar, son, gizli
 
 
+
+YAZILAR = [
+    (re.compile(r"[\u0400-\u04FF]"), "ru", {"ru", "uk", "bg", "sr", "mk", "be", "kk", "ky", "mn", "tg"}),
+    (re.compile(r"[\u0370-\u03FF\u1F00-\u1FFF]"), "el", set()),
+    (re.compile(r"[\u0600-\u06FF]"), "ar", {"ar", "fa", "ur", "ckb", "ku"}),
+    (re.compile(r"[\u0590-\u05FF]"), "he", set()),
+    (re.compile(r"[\u0530-\u058F]"), "hy", set()),
+    (re.compile(r"[\u10A0-\u10FF]"), "ka", set()),
+    (re.compile(r"[\u3040-\u30FF]"), "ja", set()),
+    (re.compile(r"[\uAC00-\uD7AF]"), "ko", set()),
+    (re.compile(r"[\u4E00-\u9FFF]"), "zh", {"zh", "ja"}),
+]
+
+
+def yazi_dili(baslik: str, ozet: str, dil: str) -> str:
+    """Metnin yazı sistemi Latin dışıysa ve bildirilen dil ona uymuyorsa yazıdan tahmin edilen dil kodu."""
+    m = f"{baslik} {ozet[:300]}"
+    harf = sum(c.isalpha() for c in m) or 1
+    for desen, varsayilan, uyan in YAZILAR:
+        if len(desen.findall(m)) / harf > 0.3:
+            return dil if dil in uyan else varsayilan
+    return dil
+
 def satira_cevir(r) -> dict:
     return {k: r[k] for k in r.keys()}
 
@@ -850,6 +873,15 @@ def main() -> int:
     for k in eski_kayitlar.values():
         telif_uygula(k)
     print(f"Lisansı bulunan yayın: {lisans_sayisi}", flush=True)
+
+    # Kaynak dil bildirmediyse ya da Latin olmayan metni "en"/"tr" sandıysa yazı sisteminden düzelt
+    # (aynı kural: docs/uygulama.js › kayitDili); yoksa Kiril vb. kayıt hiç çevrilmez.
+    for s in yeni:
+        s["dil"] = yazi_dili(s.get("baslik", ""), s.get("ozet") or "", s.get("dil") or "")
+    for k in eski_kayitlar.values():
+        d = yazi_dili(k.get("b", ""), k.get("o") or "", k.get("l") or "")
+        if d != (k.get("l") or ""):
+            k["l"] = d
 
     # Türkçe olmayanların başlık ve özetini çevir (sınırlı sayıda; kalanı sonraki çalışmada)
     ceviri_siniri = int(kullanici.get("ceviri_siniri", 60))

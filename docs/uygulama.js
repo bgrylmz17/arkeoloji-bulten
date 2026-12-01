@@ -5,7 +5,7 @@
  */
 "use strict";
 
-const SURUM = "1.38.1";
+const SURUM = "1.38.2";
 const DEPO_ANAHTARI = "harrix-bulten";
 const TURLER = ["Makale", "Tez", "Haber", "Rapor"];
 // Ekranda görünen adlar (dil değişince sayfa yeniden yüklenir, bu sabitler yeni dille kurulur)
@@ -130,7 +130,7 @@ function okunacakMetin(r, kisa) {
 async function kaydiDinle(r) {
   if (yabanciMi(r) && (!cevBaslik(r) || (r.o && !cevOzet(r)))) {
     bildir(tx("Okumadan önce Türkçeye çevriliyor…"));
-    try { if (!cevBaslik(r)) cevYaz(r, await cevir(r.b, r.l)); if (r.o && !cevOzet(r)) cevYaz(r, null, await cevir(r.o, r.l)); }
+    try { if (!cevBaslik(r)) cevYaz(r, await cevir(r.b, kayitDili(r))); if (r.o && !cevOzet(r)) cevYaz(r, null, await cevir(r.o, kayitDili(r))); }
     catch (e) { bildir(tx("Çeviri servisine ulaşılamadı; kayıt Türkçe olmadığı için okunamıyor.")); return; }
   }
   SES.oku([okunacakMetin(r)], r.k === "Haber" ? tx("Haber okunuyor") : tx("Kayıt okunuyor"));
@@ -257,7 +257,27 @@ const yeniMi = r => !!ESIK && (r.g || "") > ESIK && !D.okundu[r.i];
 // Çeviri hedefi arayüz dilidir: Türkçe arayüzde Türkçe olmayanlar Türkçeye (bt/ot), İngilizce arayüzde İngilizce olmayanlar İngilizceye (be/oe)
 const HEDEF = DIL === "en" ? "en" : "tr";
 const HEDEF_AD = HEDEF === "en" ? "English" : "Türkçe";
-const yabanciMi = r => !!r.l && r.l !== HEDEF;
+// Kaydın gerçek dili: kaynak dil bildirmediyse ya da Latin olmayan metni "en"/"tr" sanıyorsa (OpenAlex, Crossref
+// DOI ile eklenen kayıt) yazı sisteminden tahmin edilir; yoksa Kiril başlık çeviri düğmesi çıkmaz ya da yanlış dilden çevrilir.
+const KIRIL_DILLER = ["ru", "uk", "bg", "sr", "mk", "be", "kk", "ky", "mn", "tg"];
+function kayitDili(r) {
+  if (r._dil !== undefined) return r._dil;
+  const m = `${r.b || ""} ${(r.o || "").slice(0, 300)}`, harf = (m.match(/\p{L}/gu) || []).length || 1;
+  const oran = re => (m.match(re) || []).length / harf > 0.3;
+  let d = r.l || "";
+  if (oran(/\p{Script=Cyrillic}/gu)) d = KIRIL_DILLER.includes(d) ? d : "ru";
+  else if (oran(/\p{Script=Greek}/gu)) d = "el";
+  else if (oran(/\p{Script=Arabic}/gu)) d = ["ar", "fa", "ur", "ckb", "ku"].includes(d) ? d : "ar";
+  else if (oran(/\p{Script=Hebrew}/gu)) d = "he";
+  else if (oran(/\p{Script=Armenian}/gu)) d = "hy";
+  else if (oran(/\p{Script=Georgian}/gu)) d = "ka";
+  else if (oran(/[\p{Script=Hiragana}\p{Script=Katakana}]/gu)) d = "ja";
+  else if (oran(/\p{Script=Hangul}/gu)) d = "ko";
+  else if (oran(/\p{Script=Han}/gu)) d = ["zh", "ja"].includes(d) ? d : "zh";
+  Object.defineProperty(r, "_dil", { value: d, enumerable: false, configurable: true });
+  return d;
+}
+const yabanciMi = r => { const d = kayitDili(r); return !!d && d !== HEDEF; };
 const cevBaslik = r => (HEDEF === "en" ? r.be : r.bt) || "";
 const cevOzet = r => (HEDEF === "en" ? r.oe : r.ot) || "";
 const cevYaz = (r, b, o) => { if (b != null) r[HEDEF === "en" ? "be" : "bt"] = b; if (o != null) r[HEDEF === "en" ? "oe" : "ot"] = o; };
@@ -303,7 +323,7 @@ function satirHtml(r, secenek = {}) {
     : (yazar || (yabanciMi(r) && cevOzet(r) ? cevOzet(r) : r.o));
   const etiketler = (r.e || []).filter(e => KAVRAM.has(e) && e !== "kazim").slice(0, 3)
     .map(e => `<span class="etiket">${esc(kavramAdi(KAVRAM.get(e)))}</span>`).join("");
-  const dil = yabanciMi(r) ? `<span class="dil" title="${esc(DIL_AD[r.l] || r.l)}">${esc(r.l.toUpperCase())}</span>` : "";
+  const dil = yabanciMi(r) ? `<span class="dil" title="${esc(DIL_AD[kayitDili(r)] || kayitDili(r))}">${esc(kayitDili(r).toUpperCase())}</span>` : "";
   return `<li class="kayit${D.okundu[r.i] ? " okundu" : ""}${r.oz ? " ozel" : ""}" data-id="${esc(r.i)}">
     <div class="kaydirma-arka">${D.fav.includes(r.i) ? tx("Favoriden çıkar") : tx("Favorilere ekle")}</div>
     <a class="kayit-ic" href="#k/${encodeURIComponent(r.i)}">
@@ -985,7 +1005,7 @@ function sayfaAyrinti(id) {
     const etiketler = (r.e || []).filter(e => KAVRAM.has(e)).map(e => kavramAdi(KAVRAM.get(e)));
     const satirlar = [
       [tx("Tür"), turAdi(r.k)], [tx("Yazar"), r.y], [tx("Yayın"), r.w || r.s], [tx("Tarih"), tarihYaz(r.t)],
-      [tx("Dil"), DIL_AD[r.l] || r.l], [tx("Dönem / konu"), etiketler.join(", ")], ["DOI", r.d], [tx("Kaynak"), r.s],
+      [tx("Dil"), DIL_AD[kayitDili(r)] || kayitDili(r)], [tx("Dönem / konu"), etiketler.join(", ")], ["DOI", r.d], [tx("Kaynak"), r.s],
     ].filter(([, v]) => v);
     if (r.oz) {
       $("#sayfa").innerHTML = `<article class="ayrinti ozel-yazi">
@@ -1053,7 +1073,7 @@ function sayfaAyrinti(id) {
   ciz();
   // başlık bulutta çevrilmiş ama özet çevrilmemişse özeti cihazda çevir
   if (goster.tr && r.o && !cevOzet(r)) {
-    cevir(r.o, r.l).then(t => { cevYaz(r, null, t); if (location.hash === "#k/" + encodeURIComponent(r.i)) ciz(); }).catch(() => {});
+    cevir(r.o, kayitDili(r)).then(t => { cevYaz(r, null, t); if (location.hash === "#k/" + encodeURIComponent(r.i)) ciz(); }).catch(() => {});
   }
 }
 
@@ -1068,8 +1088,8 @@ async function eylem(ad, r, ciz, goster) {
     if (!goster.tr && (!cevBaslik(r) || (r.o && !cevOzet(r)))) {
       bildir(tx("Çevriliyor…"));
       try {
-        if (!cevBaslik(r)) cevYaz(r, await cevir(r.b, r.l));
-        if (r.o && !cevOzet(r)) cevYaz(r, null, await cevir(r.o, r.l));
+        if (!cevBaslik(r)) cevYaz(r, await cevir(r.b, kayitDili(r)));
+        if (r.o && !cevOzet(r)) cevYaz(r, null, await cevir(r.o, kayitDili(r)));
         if (kullaniliyorMu(r.i)) { D.kayitlar[r.i] = r; kaydet(); }
       } catch (e) { bildir(tx("Çeviri servisine ulaşılamadı. Biraz sonra yeniden deneyin.")); return; }
     }

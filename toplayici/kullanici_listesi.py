@@ -26,6 +26,26 @@ def ms_iso(ms) -> str:
         return ""
 
 
+def iso_ms(s) -> int:
+    """Auth'un lastRefreshAt değeri ("2026-11-30T12:34:56.789Z") → ms; okunamazsa 0."""
+    try:
+        return int(dt.datetime.fromisoformat(str(s).replace("Z", "+00:00")).timestamp() * 1000)
+    except (TypeError, ValueError):
+        return 0
+
+
+def etkinlikler() -> dict[str, int]:
+    """kullanicilar/{uid}.guncelleme: uygulama her eşitlemede yazar (ms). Yalnız bu alan okunur, kitaplık gelmez."""
+    q = {"from": [{"collectionId": "kullanicilar"}], "select": {"fields": [{"fieldPath": "guncelleme"}]}, "limit": 10000}
+    sonuc = {}
+    for s in E._istek("POST", E.FS + ":runQuery", {"structuredQuery": q}):
+        if "document" in s:
+            b = E.belge(s["document"])
+            g = b.get("guncelleme")
+            sonuc[b["_id"]] = g if isinstance(g, int) else int(g) if isinstance(g, float) else iso_ms(g)
+    return sonuc
+
+
 def hesaplar() -> list[dict]:
     l, sayfa = [], ""
     while True:
@@ -41,17 +61,27 @@ def main() -> int:
     E.ayar("FIREBASE_HIZMET_HESABI")
     profiller = {p["_id"]: p for p in E.sorgu("profiller", limit=5000)}
     unvanlar = {u["_id"]: u.get("unvan", "") for u in E.sorgu("unvanlar", limit=5000)}
+    try:
+        etkin = etkinlikler()
+    except Exception as hata:  # noqa: BLE001
+        print(f"Eşitleme zamanları okunamadı: {hata}")
+        etkin = {}
     liste = []
     for h in hesaplar():
         uid = h.get("localId", "")
         p = profiller.get(uid) or {}
+        son_ms = max(int(h.get("lastLoginAt") or 0), iso_ms(h.get("lastRefreshAt")), etkin.get(uid, 0))
         saglayici = sorted({s.get("providerId", "") for s in h.get("providerUserInfo", [])} - {""})
         liste.append({
             "uid": uid, "eposta": h.get("email", ""), "dogrulandi": bool(h.get("emailVerified")),
             "ad": (p.get("ad") or h.get("displayName") or "")[:40], "avatar": p.get("avatar", ""),
             "unvan": unvanlar.get(uid) or p.get("unvan", ""),
             "giris": ",".join("google" if s == "google.com" else "eposta" if s == "password" else s for s in saglayici),
-            "kayit": ms_iso(h.get("createdAt")), "son": ms_iso(h.get("lastLoginAt")) or h.get("lastRefreshAt", "")[:19],
+            # Son giriş: lastLoginAt yalnız parolayla/Google ile yeniden girişte değişir; oturumu açık kalan
+            # kullanıcıda kayıt tarihinde takılı kalır. Jeton yenileme (lastRefreshAt) ve uygulamanın son
+            # eşitlemesi (kullanicilar/{uid}.guncelleme) ile birlikte en yenisi alınır.
+            "kayit": ms_iso(h.get("createdAt")),
+            "son": son_ms and ms_iso(son_ms) or "",
             "kapali": bool(h.get("disabled")),
         })
     liste.sort(key=lambda k: k["son"] or k["kayit"], reverse=True)
