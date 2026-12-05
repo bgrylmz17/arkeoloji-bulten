@@ -8,7 +8,7 @@ GitHub Actions bunu günde birkaç kez çalıştırır. Masaüstü uygulamanın 
   docs/veri/sozler.json  motivasyon sözleri
   docs/veri/ozet.mp3     "Dünün özeti"nin doğal (nöral) sesle okunmuş hâli — yalnız metin değişince yeniden üretilir
 
-Elle çalıştırmak için:  python toplayici/topla.py
+Elle çalıştırmak için:  python toplayici/topla.py   (yalnız hikâyeler: --hikaye)
 """
 from __future__ import annotations
 
@@ -1035,9 +1035,32 @@ def main() -> int:
         "guncelleme": calisma, "dergipark_son": dergipark_son, "yeni": len(yeni), "toplam": len(tum),
         "kaynak_sayisi": len(saglik), "hatali_kaynak": len(hatali), "kaynaklar": saglik,
     })
+    hikayeleri_yaz()
     print(f"Bitti: {len(tum)} kayıt yazıldı, {len(yeni)} yeni, {len(hatali)}/{len(saglik)} kaynak hatalı.")
     return 0
 
 
+def hikayeleri_yaz() -> None:
+    """Arkix Hikâyeler: docs/hikaye → docs/veri/hikaye.json + docs/veri/hikaye/*.mp3 (toplayici/hikaye.py).
+    Hata bülteni bozmasın diye yutulur. Yalnız bunu çalıştırmak: python toplayici/topla.py --hikaye"""
+    try:
+        import hikaye
+        uyari: list[str] = []
+        eski = oku(VERI / "hikaye.json", None)
+        veri = hikaye.hikaye_json(eski, KOK / "docs" / "hikaye", hikaye.tr_gunu(), uyari)
+        hikaye.sesleri_uret(veri, eski, VERI / "hikaye")
+        yaz(VERI / "hikaye.json", veri)
+        yaz(VERI / "hikaye-onizleme.json", hikaye.onizleme_json(veri, KOK / "docs" / "hikaye", hikaye.tr_gunu()))
+        for u in uyari:
+            print(f"Hikâye uyarısı: {u}", flush=True)
+        print(f"Hikâyeler: {len(veri['takvim'])} gün, {len(veri['diziler'])} dizi, stok {veri['stok']}"
+              f"{' (AZ!)' if veri['stok_uyari'] else ''}; bu ay ses {veri['tts_ay']['karakter']} karakter", flush=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"Hikâyeler yazılamadı: {type(e).__name__}: {e}", flush=True)
+
+
 if __name__ == "__main__":
+    if "--hikaye" in sys.argv:
+        hikayeleri_yaz()
+        sys.exit(0)
     sys.exit(main())

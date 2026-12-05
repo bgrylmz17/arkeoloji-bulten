@@ -1078,3 +1078,46 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 .du-takip[aria-pressed="true"] { background: var(--okr-zemin); border-color: var(--okr); color: var(--okr); font-weight: 650; }
 button.cekmece-grup { display: flex; justify-content: space-between; align-items: center; width: calc(100% - 24px); margin: 12px 12px 2px; padding: 6px 8px; border: 0; border-radius: 8px; background: none; cursor: pointer; font-family: inherit; }
 button.cekmece-grup i { font-style: normal; transition: transform .15s; } button.cekmece-grup[aria-expanded="false"] i { transform: rotate(-90deg); }
+
+/* ---------------------------------------------------------------- Arkix Hikâyeler (hikaye.js) */
+.hk-kart { margin: 0 16px 12px; border-radius: 16px; overflow: hidden; background: var(--t4); }
+.hk-kart-bag { display: flex; gap: 12px; padding: 12px; color: inherit; text-decoration: none; }
+.hk-kart-gorsel { width: 84px; height: 84px; flex: none; border-radius: 12px; object-fit: cover; }
+.hk-kart-ic { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.hk-kart-ic small { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+.hk-kart-ic b { font-size: 1.05rem; line-height: 1.25; }
+.hk-kart-ic span { font-size: 13.5px; line-height: 1.4; opacity: .85; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hk-kart-alt { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 0 12px 12px; font-size: 14px; }
+.hk-kart-alt a { color: inherit; }
+.hk-arsiv { margin-left: auto; opacity: .8; }
+.hk-dinle, .hk-paylas { border: 0; border-radius: 99px; padding: 8px 16px; font: inherit; font-weight: 600; cursor: pointer; background: var(--vurgu, #8a5a2b); color: #fff; }
+.hk-paylas { background: var(--t3, rgba(0,0,0,.08)); color: inherit; }
+.hk-tamam { font-size: 13px; opacity: .75; }
+.hk-gorsel-yok { display: grid; place-items: center; background: var(--t3, rgba(0,0,0,.08)); font-size: 1.4rem; font-weight: 700; }
+.hk-sayfa { padding: 8px 16px 96px; }
+.hk-sekmeler { display: flex; gap: 8px; margin: 4px 0 12px; }
+.hk-sekmeler a { flex: 1; text-align: center; padding: 9px; border-radius: 12px; color: inherit; text-decoration: none; background: var(--t4); font-weight: 600; }
+.hk-sekmeler a[aria-selected="true"] { background: var(--vurgu, #8a5a2b); color: #fff; }
+.hk-sekmeler small { font-size: 10px; opacity: .8; }
+.hk-suzgec { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; }
+.hk-suz { border: 1px solid var(--t3, rgba(0,0,0,.15)); background: none; color: inherit; border-radius: 99px; padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.hk-suz[aria-pressed="true"] { background: var(--vurgu, #8a5a2b); border-color: transparent; color: #fff; }
+.hk-satir { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--t3, rgba(0,0,0,.08)); color: inherit; text-decoration: none; }
+.hk-satir.kilitli { opacity: .6; }
+.hk-satir-gorsel { width: 56px; height: 56px; flex: none; border-radius: 10px; object-fit: cover; }
+.hk-satir-ic { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.hk-satir-ic small { font-size: 12.5px; opacity: .7; }
+.hk-kapak { position: relative; margin: 0 0 12px; }
+.hk-kapak-gorsel { width: 100%; max-height: 260px; object-fit: cover; border-radius: 16px; display: block; }
+.hk-kunye { display: block; margin-top: 4px; font-size: 11px; opacity: .7; overflow-wrap: anywhere; }
+.hk-oniz { min-width: 0; overflow: hidden; }
+.hk-oniz summary { cursor: pointer; overflow-wrap: anywhere; }
+.hk-oniz .hk-oku { margin-top: 10px; }
+.hk-kaynaklar li { overflow-wrap: anywhere; }
+.hk-ust { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+.hk-oku h1, .hk-sayfa h1 { margin: 4px 0 10px; font-size: 1.45rem; line-height: 1.2; }
+.hk-dugmeler { display: flex; gap: 8px; margin-bottom: 14px; }
+.hk-metin { font-size: 1.05rem; line-height: 1.65; }
+.hk-kaynaklar { font-size: 13px; line-height: 1.5; opacity: .85; padding-left: 20px; }
+.hk-kilit-kutu { text-align: center; padding: 32px 8px; }
+.hk-kilit-kutu .hk-kilit { font-size: 2rem; }

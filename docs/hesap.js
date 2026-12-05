@@ -77,9 +77,10 @@ function birlestir(yerel, bulut) {
     fav: [...new Set([...(yerel.fav || []), ...(k.fav || [])])],
     kaynakca: [...new Set([...(yerel.kaynakca || []), ...(k.kaynakca || [])])],
     notlar, konular,
+    hikaye: hikayeBirlestir(yerel.hikaye, k.hikaye),
   };
 }
-const kitaplikAl = () => ({ fav: D.fav, notlar: D.notlar, konular: D.konular, kaynakca: D.kaynakca, takip: D.takip || [] });
+const kitaplikAl = () => ({ fav: D.fav, notlar: D.notlar, konular: D.konular, kaynakca: D.kaynakca, takip: D.takip || [], hikaye: D.hikaye || {} });
 const belgeAdi = id => encodeURIComponent(id).replace(/\./g, "%2E");
 
 /* ---------------------------------------------------------------- oyun ilerlemesi: kullanicilar/{uid}.oyun
@@ -201,7 +202,8 @@ function dinle() {
     if (v.cihaz === CIHAZ || !(v.guncelleme > (D.esitleme || 0))) return;
     H.uygulaniyor = true;
     Object.assign(D, { fav: v.kitaplik.fav || [], notlar: v.kitaplik.notlar || {}, konular: v.kitaplik.konular || [],
-                       kaynakca: v.kitaplik.kaynakca || [], takip: v.kitaplik.takip || D.takip || [], esitleme: v.guncelleme });
+                       kaynakca: v.kitaplik.kaynakca || [], takip: v.kitaplik.takip || D.takip || [],
+                       hikaye: v.kitaplik.hikaye || D.hikaye || {}, esitleme: v.guncelleme });   // eski sürüm hikaye yazmaz: yereli koru
     try { localStorage.setItem(DEPO_ANAHTARI, JSON.stringify(D)); } catch (e) {}
     H.uygulaniyor = false;
     H.sonEsitleme = new Date().toISOString();

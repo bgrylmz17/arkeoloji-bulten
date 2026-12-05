@@ -11,7 +11,10 @@ Kategoriler ve sıklık (az ve öz):
   onemli    Kazı, Araştırma ve Arkeometri Sempozyumu (UKAAS) duyurusu ya da bildiri kitapları: kategoriden bağımsız HERKESE,
             yayın tarihi son 14 gün, çalışma başına en çok 1 (bulten.json › etkinlikler, onemli: 1)
   takip     takip ettiklerinden son 24 saatte yeni kayıt sayısı; günde bir, 06 UTC sonrası (uid gerekir)
-Durum: sistem/push_durum { son, kazi, sd_gun, sd_sayi, takip_gun }. İlk çalışmada yalnız durum yazılır (eski içerik yağmuru olmasın).
+  hikaye    Günün Hikâyesi (docs/veri/hikaye.json); günde bir, 08.00 TR sonrası ilk çalışma
+  dizi      dizide o gün açılan bölüm; aynı saatte (sunucu Pro'yu bilmez: abone herkese)
+  Abonelikte ks (kategori sürümü) yoksa hikaye/dizi açık sayılır: eski aboneler yeni kategorileri de alır.
+Durum: sistem/push_durum { son, kazi, sd_gun, sd_sayi, takip_gun, hikaye_gun, dizi_gun }. İlk çalışmada yalnız durum yazılır (eski içerik yağmuru olmasın).
 Geçersiz jetonun aboneliği silinir. KURU=1: göndermez, yazar.
 """
 from __future__ import annotations
@@ -30,12 +33,46 @@ from haftalik import eslesir  # noqa: E402
 
 KOK = Path(__file__).resolve().parents[1]
 BULTEN = KOK / "docs" / "veri" / "bulten.json"
+HIKAYE = KOK / "docs" / "veri" / "hikaye.json"
+YENI_KATEGORILER = {"hikaye", "dizi"}   # ks: 2 ile gelen kategoriler
 PROJE = "harrix-bulten"
 
 
 def baslik(r: dict, en: bool) -> str:
     if en: return r.get("be") or r["b"]
     return (r.get("bt") or r["b"]) if r.get("l") not in ("tr", "", None) else r["b"]
+
+
+def kategori_acik(abone: dict, kategori: str) -> bool:
+    if not abone.get("ks") and kategori in YENI_KATEGORILER:
+        return True
+    return kategori in (abone.get("kategoriler") or [])
+
+
+def hikaye_olaylari(hk: dict | None, durum: dict, simdi: dt.datetime) -> tuple[list[tuple], dict]:
+    """Günün hikâyesi ve o gün açılan dizi bölümü; 08.00 TR sonrası, günde bir. (olaylar, durum güncellemesi)"""
+    if not hk:
+        return [], {}
+    tr = simdi.astimezone(dt.timezone(dt.timedelta(hours=3)))   # Türkiye 2016'dan beri sabit UTC+3
+    gun = tr.date().isoformat()
+    if tr.hour < 8:
+        return [], {}
+    olaylar, yeni = [], {}
+    h = hk.get("h") or {}
+    if durum.get("hikaye_gun") != gun:
+        e = next((e for e in hk.get("takvim") or [] if e.get("g") == gun and e.get("i") in h), None)
+        if e:
+            b = h[e["i"]]["b"]
+            olaylar.append(("hikaye", "🎧 Günün hikâyesi", b["tr"], "🎧 Today's story", b["en"], f"./#dinle/{e['i']}", f"hikaye-{gun}"))
+        yeni["hikaye_gun"] = gun
+    if durum.get("dizi_gun") != gun:
+        for d in hk.get("diziler") or []:
+            bol = next((x for x in d.get("bolumler") or [] if x.get("g") == gun and x.get("i") in h), None)
+            if bol:
+                olaylar.append(("dizi", f"Yeni bölüm · {d['b']['tr']}", h[bol["i"]]["b"]["tr"],
+                                f"New episode · {d['b']['en']}", h[bol["i"]]["b"]["en"], f"./#dinle/{bol['i']}", f"dizi-{bol['i']}"))
+        yeni["dizi_gun"] = gun
+    return olaylar, yeni
 
 
 def fcm_gonder(token: str, veri: dict) -> str:
@@ -108,6 +145,12 @@ def main() -> int:
         olaylar.append(("onemli", "📚 Yayımlandı" if yayin else "📣 Önemli duyuru", d["b"], "📚 Published" if yayin else "📣 Important", d["b"],
                         "./#ozel", f"onemli-{d['i']}"))
     takip_zamani = durum.get("takip_gun") != bugun and simdi.hour >= 6
+    try:
+        hk = json.loads(HIKAYE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        hk = None
+    hk_olaylar, hk_durum = hikaye_olaylari(hk, durum, simdi)
+    olaylar += hk_olaylar
 
     gonderilen_etk = set(durum.get("etk") or [])
     yeni_etk: set[str] = set()
@@ -142,7 +185,7 @@ def main() -> int:
         kat = set(a.get("kategoriler") or [])
         en = a.get("dil") == "en"
         for (k, tb, tm, eb, em, url, tag) in olaylar:
-            if k in kat or k == "onemli":   # önemli duyurular herkese
+            if k in kat or k == "onemli" or (k in YENI_KATEGORILER and kategori_acik(a, k)):   # önemli duyurular herkese
                 gonder(a, eb if en else tb, em if en else tm, url, tag)
         if a.get("uid"):   # takip edilen etkinlik yaklaşıyor
             uid = a["uid"]
@@ -179,7 +222,9 @@ def main() -> int:
     if not kuru:
         E.yaz("sistem/push_durum", {"son": simdi_iso, "kazi": sorted(gonderilen_kazi | {k["_id"] for k in yeni_kazi})[-300:],
                                     "etk": sorted(gonderilen_etk | yeni_etk)[-2000:],
-                                    "sd_gun": bugun, "sd_sayi": sd_sayi, "takip_gun": bugun if takip_zamani else durum.get("takip_gun", "")})
+                                    "sd_gun": bugun, "sd_sayi": sd_sayi, "takip_gun": bugun if takip_zamani else durum.get("takip_gun", ""),
+                                    "hikaye_gun": hk_durum.get("hikaye_gun", durum.get("hikaye_gun", "")),
+                                    "dizi_gun": hk_durum.get("dizi_gun", durum.get("dizi_gun", ""))})
     print(f"Bitti: {sayac}")
     return 0
 

@@ -156,10 +156,12 @@ service cloud.firestore {
     // okumayı yalnız sunucu (hizmet hesabı) yapar. uid boş ya da giriş yapan kişi.
     match /bildirim_abonelik/{id} {
       allow read: if false;
-      allow create, update: if request.resource.data.keys().hasOnly(['token', 'platform', 'kategoriler', 'uid', 'dil', 'guncelleme'])
+      // ks: kategori sürümü (2: hikaye/dizi eklendi; toplayici/bildirim_gonder.py › kategori_acik)
+      allow create, update: if request.resource.data.keys().hasOnly(['token', 'platform', 'kategoriler', 'uid', 'dil', 'guncelleme', 'ks'])
+        && request.resource.data.get('ks', 0) is int
         && request.resource.data.token is string && request.resource.data.token.size() > 10 && request.resource.data.token.size() <= 4096
         && request.resource.data.platform in ['web', 'ios', 'android']
-        && request.resource.data.kategoriler is list && request.resource.data.kategoriler.size() <= 6
+        && request.resource.data.kategoriler is list && request.resource.data.kategoriler.size() <= 12
         && request.resource.data.dil in ['tr', 'en']
         && (request.resource.data.uid == '' || ben(request.resource.data.uid))
         && request.resource.data.guncelleme == request.time;

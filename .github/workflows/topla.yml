@@ -10,6 +10,7 @@ on:
       - "toplayici/**"
       - "harrix_bulten/**"
       - "docs/ozel/**"           # Arkix Özel yazısı eklenince ya da değişince
+      - "docs/hikaye/**"         # Arkix Hikâyeler: onaylı hikâye eklenince ya da değişince
 
 permissions:
   contents: write
@@ -30,6 +31,9 @@ jobs:
       - name: Doğal ses bileşeni (dünün özeti için)
         run: pip install --quiet edge-tts || echo "edge-tts kurulamadı; sesli özet bu sefer üretilmeyecek"
       - name: Kaynakları tara
+        env:
+          AZURE_TTS_ANAHTAR: ${{ secrets.AZURE_TTS_ANAHTAR }}   # Arkix Hikâyeler sesi; yoksa ses üretilmez
+          AZURE_TTS_BOLGE: ${{ secrets.AZURE_TTS_BOLGE }}
         run: python toplayici/topla.py
       - name: Sonuçları kaydet
         run: |

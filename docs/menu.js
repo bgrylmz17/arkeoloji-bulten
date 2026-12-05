@@ -25,6 +25,7 @@ function cekmeceAc() {
       <div class="cekmece-grup-ic"${kapali.kesfet ? " hidden" : ""}>
       ${satir("#ozel", tx("Etkinlikler"))}
       ${satir("#ozel/kazi", tx("Kazı duyuruları"))}
+      ${satir("#dinle", tx("Hikâyeler"))}
       ${satir("#oyunlar", tx("Oyunlar"))}
       ${yonetici ? `
       </div>

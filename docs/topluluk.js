@@ -500,13 +500,17 @@ async function unvanTalepHtml(kutu) {
 async function sayfaYonetim() {
   if (!yoneticiMi()) { $("#sayfa").innerHTML = bosHtml(tx("Yetkiniz yok"), tx("Bu sayfa yalnız yönetici hesabıyla açılır.")); return; }
   const { fs } = H.fb;
-  const sekmeler = [["istatistik", tx("İstatistik")], ["kullanicilar", tx("Kullanıcılar")], ["unvan", tx("Ünvan")], ["geri", tx("Geri bildirim")], ["kazi", tx("Kazı duyuruları")], ["sikayet", tx("Şikâyetler")], ["yorum", tx("Son yorumlar")]];
-  $("#sayfa").innerHTML = `<div class="bolumlu yon-sekmeler" role="group">${sekmeler.map(([k, ad]) => `<button data-ys="${k}" aria-pressed="${YON.sekme === k}">${ad}</button>`).join("")}</div>
+  const sekmeler = [["istatistik", tx("İstatistik")], ["kullanicilar", tx("Kullanıcılar")], ["unvan", tx("Ünvan")], ["geri", tx("Geri bildirim")], ["kazi", tx("Kazı duyuruları")], ["sikayet", tx("Şikâyetler")], ["yorum", tx("Son yorumlar")], ["hikaye", tx("Hikâyeler")]];
+  const hkV = typeof HK !== "undefined" && HK.veri, hkKutu = m => `<p class="yon-uyari" style="margin:8px 16px;padding:10px 12px;border-radius:10px;background:#f6d9a8;color:#4a2c00">⚠️ ${m}</p>`;
+  const hkStok = !hkV ? "" : (hkV.stok_uyari ? hkKutu(tx("Hikâye stoku azaldı: {n} günlük onaylı hikâye kaldı.", { n: hkV.stok })) : "")
+    + (hkV.uyarilar || []).map(u => hkKutu(esc(u))).join("");
+  $("#sayfa").innerHTML = hkStok + `<div class="bolumlu yon-sekmeler" role="group">${sekmeler.map(([k, ad]) => `<button data-ys="${k}" aria-pressed="${YON.sekme === k}">${ad}</button>`).join("")}</div>
     <div id="yon-icerik"><p class="aciklama" style="margin:16px">${tx("Yükleniyor…")}</p></div>`;
   $("#sayfa").querySelectorAll("[data-ys]").forEach(b => b.onclick = () => { YON.sekme = b.dataset.ys; sayfaYonetim(); });
   const kutu = $("#yon-icerik");
   const tarihSaat = t => (t && t.toDate ? t.toDate() : new Date()).toLocaleString("tr-TR", { dateStyle: "short", timeStyle: "short" });
   try {
+    if (YON.sekme === "hikaye") { await hkOnizlemeHtml(kutu); return; }
     if (YON.sekme === "kazi") { await kaziYonetimHtml(kutu); return; }
     if (YON.sekme === "istatistik") { await istatistikHtml(kutu); return; }
     if (YON.sekme === "kullanicilar") { await kullanicilarHtml(kutu); return; }

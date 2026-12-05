@@ -10,7 +10,12 @@ const PUSH_KATEGORILER = [
   ["sondakika", "Son dakika: çok kaynağın verdiği haberler"],
   ["takip", "Takip ettiklerinden yeni kayıtlar (günde bir)"],
   ["kazi", "Yeni kazı duyuruları"],
+  ["hikaye", "Günün hikâyesi (her sabah)"],
+  ["dizi", "Dizilerde yeni bölüm"],
 ];
+// ks (kategori sürümü) 2: hikaye/dizi eklendi. ks'siz eski abonelik sunucuda bunları açık sayar; levhada da işaretli gösterilir.
+const PUSH_KS = 2;
+const pushSecili = p => p && p.kategoriler ? [...new Set([...p.kategoriler, ...(p.ks ? [] : ["hikaye", "dizi"])])] : PUSH_KATEGORILER.map(k => k[0]);
 const YENILIKLER = [
   { tarih: "2026-11-26T00:10:00Z", baslik: "Arkix'te yeni: Katman Sırala ve rozetler", metin: "Günün 5 buluntusunu en eskiden en yeniye diz; rozet topla, haftanın alanında ×2 puan kazan.", adres: "#oyunlar" },
   { tarih: "2026-11-25T23:20:00Z", baslik: "Arkix'te yeni: Oyunlar", metin: "Kelime Kazısı ve piksel kazı oyunu Kazı Başı; skor tablosunda yarış.", adres: "#oyunlar" },
@@ -113,9 +118,9 @@ async function pushKaydet(kategoriler) {
     throw new Error(tx("Bildirim izni verilmedi. Tarayıcı ayarlarından açabilirsin."));
   const { fs, token } = await pushJetonu();
   const id = await pushKimlik(token);
-  await fs.setDoc(fs.doc(H.db, "bildirim_abonelik", id), { token, platform: "web", kategoriler, uid: (H.kullanici && H.kullanici.uid) || "",
+  await fs.setDoc(fs.doc(H.db, "bildirim_abonelik", id), { token, platform: "web", kategoriler, ks: PUSH_KS, uid: (H.kullanici && H.kullanici.uid) || "",
     dil: DIL === "en" ? "en" : "tr", guncelleme: fs.serverTimestamp() });
-  D.push = { id, kategoriler }; kaydet();
+  D.push = { id, kategoriler, ks: PUSH_KS }; kaydet();
 }
 async function pushKapat() {
   try {
@@ -127,7 +132,7 @@ async function pushKapat() {
 }
 function pushLevhasi() {
   const iOSTarayici = /iPhone|iPad/.test(navigator.userAgent) && !matchMedia("(display-mode: standalone)").matches;
-  const secili = new Set(D.push && D.push.kategoriler ? D.push.kategoriler : PUSH_KATEGORILER.map(k => k[0]));
+  const secili = new Set(pushSecili(D.push));
   levhaAc(`<h3>${tx("Telefona bildirim")}</h3>
     <p class="aciklama">${tx("Seçtiğin önemli gelişmeler telefonuna bildirim olarak gelir. Az ve öz: son dakika günde en çok iki, takip günde bir.")}</p>
     ${!FCM_VAPID ? `<p class="aciklama"><b>${tx("Çok yakında açılıyor.")}</b></p>`

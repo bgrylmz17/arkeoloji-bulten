@@ -5,7 +5,7 @@
  */
 "use strict";
 
-const SURUM = "1.38.2";
+const SURUM = "1.39.1";
 const DEPO_ANAHTARI = "harrix-bulten";
 const TURLER = ["Makale", "Tez", "Haber", "Rapor"];
 // Ekranda görünen adlar (dil değişince sayfa yeniden yüklenir, bu sabitler yeni dille kurulur)
@@ -58,15 +58,21 @@ const SES = {
     if (!this.ses()) bildir(tx("Telefonda Türkçe ses bulunamadı; varsayılan sesle okunuyor. Ayarlar › Sesli okuma'ya bakın."));
     this.cubuk(); this.sonraki(this.kusak);
   },
-  /* Hazır MP3'ü çalar; çalınamazsa (internetsiz, eski dosya) yedek metni cihazın sesiyle okur. */
-  mp3(adres, baslik, yedek) {
+  /* Hazır MP3'ü çalar; çalınamazsa (internetsiz, eski dosya) yedek metni cihazın sesiyle okur.
+     sec (isteğe bağlı, Hikâyeler): { bas: başlangıç saniyesi, ilerle(audio), bitti(), durdu() }. */
+  mp3(adres, baslik, yedek, sec) {
     this.durdur(true);
     const k = ++this.kusak, a = new Audio(adres);
     this.calan = a; this.baslik = baslik || tx("Sesli okuma"); this.calisiyor = true;
     const dus = () => { if (k !== this.kusak) return; this.calan = null; if (yedek && this.destek) this.oku(yedek, baslik); else this.durdur(); };
-    a.onended = () => { if (k === this.kusak) this.durdur(); };
+    a.onended = () => { if (k === this.kusak) { if (sec && sec.bitti) sec.bitti(); this.durdur(); } };
     a.onerror = dus;
     a.onpause = a.onplay = () => { if (k === this.kusak) this.cubuk(); };
+    if (sec) {
+      if (sec.bas > 0) a.addEventListener("loadedmetadata", () => { if (sec.bas < a.duration - 5) a.currentTime = sec.bas; }, { once: true });
+      if (sec.ilerle) a.ontimeupdate = () => { if (k === this.kusak) sec.ilerle(a); };
+      if (sec.durdu) a.addEventListener("pause", () => { if (!a.ended) sec.durdu(); });
+    }
     const p = a.play(); if (p && p.catch) p.catch(dus);
     this.cubuk();
   },
@@ -398,6 +404,7 @@ function sayfaBugun() {
   const sd = sonDakika();
   const ust = `
     ${window.GUNLUK ? GUNLUK.kahramanHtml({ baslik: tx("Günün Ören Yeri") }) : ""}
+    ${typeof hikayeKartiHtml === "function" ? hikayeKartiHtml() : ""}
     ${b && b.aktif ? `<a class="harrix-banner" ${b.url ? `href="${escUrl(b.url)}" target="_blank" rel="noopener"` : ""}>
       <span class="banner-etiket">${esc(b.etiket || "HARRIX")}</span><span class="banner-metin"><b>${esc(b.baslik)}</b>${b.altBaslik ? `<small>${esc(b.altBaslik)}</small>` : ""}</span></a>` : ""}
     ${sd.length ? `<section class="son-dakika" aria-label="${tx("Son dakika ve öne çıkanlar")}"><h2><span class="nabiz" aria-hidden="true"></span>${tx("Son dakika ve öne çıkanlar")}</h2>
@@ -416,6 +423,7 @@ function sayfaBugun() {
   $("#sayfa").innerHTML = ust + (liste.length ? tabakalarHtml(liste)
     : bosHtml(tx("Henüz kayıt yok"), tx("Bülten ilk kez toplanıyor olabilir; birkaç dakika sonra yeniden bakın.")));
   const anlat = $("#anlat-ac"); if (anlat) anlat.onclick = gunuAnlat;
+  if (typeof hikayeKartiBagla === "function") hikayeKartiBagla($("#sayfa"));
   const kahraman = document.querySelector(".gunluk-kahraman");
   if (kahraman) kahraman.addEventListener("click", e => {
     if (e.target.closest("a")) return;
@@ -1787,9 +1795,9 @@ function kaydirmaBagla() {
 /* ---------------------------------------------------------------- yönlendirme */
 const UST = { bugun: tx("Bugün"), ozet: tx("Bildirimler"), ozel: "Arkix Özel", akis: tx("Ara"), kitaplik: tx("Harrix Kitaplık"), ayarlar: tx("Ayarlar"), giris: tx("Giriş"),
   favoriler: tx("Favoriler"), notlar: tx("Notlu kayıtlar"), kaynakca: tx("Kaynakçam"), durum: tx("Kaynakların durumu"), ara: tx("Ara"), konu: tx("Konu"), k: "",
-  sozler: tx("Arkeoloji sözleri"), pdfler: tx("PDF arşivim"), yasal: tx("Koşullar ve KVKK"), yonetim: tx("Yönetim paneli"), ozel: tx("Duyurular"), takip: tx("Takip ettiklerim"), profilim: tx("Araştırmacı profilim"), ayril: tx("E-posta özeti"), oyunlar: tx("Oyunlar"), oyun: tx("Oyunlar") };
+  sozler: tx("Arkeoloji sözleri"), pdfler: tx("PDF arşivim"), yasal: tx("Koşullar ve KVKK"), yonetim: tx("Yönetim paneli"), ozel: tx("Duyurular"), takip: tx("Takip ettiklerim"), profilim: tx("Araştırmacı profilim"), ayril: tx("E-posta özeti"), oyunlar: tx("Oyunlar"), oyun: tx("Oyunlar"), dinle: tx("Hikâyeler") };
 const ALT_SAYFA = { giris: null, favoriler: "kitaplik", notlar: "kitaplik", kaynakca: "kitaplik", konu: "kitaplik", durum: null, k: null, ara: "akis",
-  sozler: "kitaplik", pdfler: "kitaplik", yasal: null, yonetim: null, takip: null, ayarlar: null, ayril: null, oyunlar: null, oyun: null };
+  sozler: "kitaplik", pdfler: "kitaplik", yasal: null, yonetim: null, takip: null, ayarlar: null, ayril: null, oyunlar: null, oyun: null, dinle: null };
 let sonSekme = "bugun";
 
 function rota(kaydirmayiKoru) {
@@ -1833,6 +1841,7 @@ function rota(kaydirmayiKoru) {
   else if (ad === "takip") { if (typeof sayfaTakip === "function") sayfaTakip(); else location.replace("#kitaplik"); }
   else if (ad === "yonetim") { if (typeof sayfaYonetim === "function") sayfaYonetim(); else location.replace("#ayarlar"); }
   else if (ad === "k") sayfaAyrinti(arg);
+  else if (ad === "dinle") { if (typeof sayfaDinle === "function") sayfaDinle(arg); else location.replace("#bugun"); }
   else if (ad === "oyunlar" && typeof sayfaOyunlar === "function") sayfaOyunlar();
   else if (ad === "oyun" && typeof sayfaKelime === "function") {
     const [oyun, ...geri] = arg.split("/");
@@ -1867,7 +1876,7 @@ window.acilisBitti = new Promise(r => { window.acilisBittiCoz = r; });   // aç�
   const acilis = $("#acilis");
   const sure = GOMULU || matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 950;
   const bekle = new Promise(r => setTimeout(r, sure));
-  await Promise.all([veriYukle(true), sozleriYukle(), bekle, window.GUNLUK ? GUNLUK.yukle() : null]);
+  await Promise.all([veriYukle(true), sozleriYukle(), bekle, window.GUNLUK ? GUNLUK.yukle() : null, typeof hikayeYukle === "function" ? hikayeYukle() : null]);
   temaUygula();   // günün görseli veri gelince
   // ilk açılışta bir kez giriş ekranını göster (isteyen "Giriş yapmadan devam et" der)
   if (!D.girisSoruldu && !D.uid && window.FIREBASE_AYAR && window.FIREBASE_AYAR.apiKey) {
