@@ -12,7 +12,7 @@ kaynaklar:
   - "Stiner, M. C., Buitenhuis, H., Duru, G., Kuhn, S. L., Mentzer, S. M., Munro, N. D., Pöllath, N., Quade, J., Tsartsidou, G., & Özbaşaran, M. (2014). A forager–herder trade-off, from broad-spectrum hunting to sheep management at Aşıklı Höyük, Turkey. Proceedings of the National Academy of Sciences, 111(23), 8404–8409."
   - "Özdoğan, M. (2011). Archaeological evidence on the westward expansion of farming communities from eastern Anatolia to the Aegean and the Balkans. Current Anthropology, 52(S4), S415–S430."
   - "Hodder, I. (2006). The leopard's tale: Revealing the mysteries of Çatalhöyük. Thames & Hudson."
-yayin: onizleme
+yayin: evet
 ---
 ## tr
 Geçen hafta Güneydoğu Anadolu'da tarımın, taş anıtlar yapan toplulukların arasında doğduğunu görmüştük. Bu hafta Orta Anadolu'ya, Kapadokya'ya gidiyoruz. Burada ilk köylerin nasıl kurulduğunu ve oradan dünyaya nasıl yayıldığını izleyeceğiz.

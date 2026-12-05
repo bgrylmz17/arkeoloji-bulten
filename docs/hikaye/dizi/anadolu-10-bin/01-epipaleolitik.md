@@ -12,7 +12,7 @@ kaynaklar:
   - "Yalçınkaya, I., Otte, M., Kozlowski, J., & Bar-Yosef, O. (Eds.). (2002). La grotte d'Öküzini: Évolution du Paléolithique final du sud-ouest de l'Anatolie (ERAUL 96). Université de Liège."
   - "Rosenberg, M., & Redding, R. W. (2000). Hallan Çemi and early village organization in eastern Anatolia. In I. Kuijt (Ed.), Life in Neolithic farming communities: Social organization, identity, and differentiation (pp. 39–61). Kluwer Academic/Plenum."
   - "Sagona, A., & Zimansky, P. (2009). Ancient Turkey. Routledge."
-yayin: onizleme
+yayin: evet
 ---
 ## tr
 Bu dizide Anadolu'nun on bin yılını on iki bölümde anlatacağız. Hikâyemize, her şeyin değişmeye başladığı bir anla başlıyoruz: son buzul çağının sonu.

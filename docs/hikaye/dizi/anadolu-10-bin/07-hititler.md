@@ -12,7 +12,7 @@ kaynaklar:
   - "Bryce, T. (2005). The kingdom of the Hittites (New ed.). Oxford University Press."
   - "Seeher, J. (2006). Hattuşa rehberi: Hitit başkentinde bir gün (2. baskı). Ege Yayınları."
   - "Collins, B. J. (2007). The Hittites and their world. Society of Biblical Literature."
-yayin: onizleme
+yayin: evet
 ---
 ## tr
 Geçen hafta, Kral Anitta'nın lanet okuduğu Hattuş kentinde kalmıştık. Bu hafta o kentin yeniden kurulup bir imparatorluğun başkenti olduğunu göreceğiz.

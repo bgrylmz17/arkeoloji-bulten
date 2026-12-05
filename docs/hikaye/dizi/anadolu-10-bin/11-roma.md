@@ -12,7 +12,7 @@ kaynaklar:
   - "Mitchell, S. (1993). Anatolia: Land, men, and gods in Asia Minor (Vols. 1–2). Clarendon Press."
   - "Erim, K. T. (1986). Aphrodisias: City of Venus Aphrodite. Muller, Blond & White."
   - "Cooley, A. E. (2009). Res gestae divi Augusti: Text, translation, and commentary. Cambridge University Press."
-yayin: onizleme
+yayin: evet
 ---
 ## tr
 Geçen hafta, Bergama'nın son kralının krallığını vasiyetle Roma'ya bıraktığını görmüştük. Bu hafta, Anadolu'nun Roma İmparatorluğu içindeki dört yüz yılını anlatacağız.

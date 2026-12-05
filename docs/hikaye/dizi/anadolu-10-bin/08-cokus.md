@@ -12,7 +12,7 @@ kaynaklar:
   - "Cline, E. H. (2014). 1177 B.C.: The year civilization collapsed. Princeton University Press."
   - "Pulak, C. (1998). The Uluburun shipwreck: An overview. International Journal of Nautical Archaeology, 27(3), 188–224."
   - "Manning, S. W., Kocik, C., Lorentzen, B., & Sparks, J. P. (2023). Severe multi-year drought coincident with Hittite collapse around 1198–1196 BC. Nature, 614(7949), 719–724."
-yayin: onizleme
+yayin: evet
 ---
 ## tr
 Geçen hafta Hitit İmparatorluğu'nun en parlak dönemini görmüştük. Bu hafta o dünyanın nasıl çöktüğünü anlatacağız. Ama önce, çöküşten hemen önceki dünyaya bir bakalım.

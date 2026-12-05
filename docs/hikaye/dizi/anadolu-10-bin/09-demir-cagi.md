@@ -12,7 +12,7 @@ kaynaklar:
   - "Sagona, A., & Zimansky, P. (2009). Ancient Turkey. Routledge."
   - "Akurgal, E. (1961). Die Kunst Anatoliens von Homer bis Alexander. de Gruyter."
   - "Steadman, S. R., & McMahon, G. (Eds.). (2011). The Oxford handbook of ancient Anatolia: 10,000–323 B.C.E. Oxford University Press."
-yayin: onizleme
+yayin: evet
 ---
 ## tr
 Geçen hafta Hitit İmparatorluğu'nun çöküşünü anlatmıştık. Bu hafta, çöküşün ardından Anadolu'da yükselen dört komşu dünyayı ziyaret edeceğiz. Bu dönemin adı da yeni bir madenden geliyor: Demir.

@@ -12,7 +12,7 @@ kaynaklar:
   - "Frangipane, M. (2011). Arslantepe-Malatya: A prehistoric and early historic center in eastern Anatolia. In S. R. Steadman & G. McMahon (Eds.), The Oxford handbook of ancient Anatolia (pp. 968–992). Oxford University Press."
   - "Mellaart, J. (1970). Excavations at Hacılar. Edinburgh University Press."
   - "Steadman, S. R., & McMahon, G. (Eds.). (2011). The Oxford handbook of ancient Anatolia: 10,000–323 B.C.E. Oxford University Press."
-yayin: onizleme
+yayin: evet
 ---
 ## tr
 Geçen hafta ilk köylerin Anadolu'dan Avrupa'ya yayıldığını görmüştük. Bu hafta, o köylerin içinde yaşanan bir değişimi anlatacağız: Bakırın ortaya çıkışı ve onunla gelen güç.

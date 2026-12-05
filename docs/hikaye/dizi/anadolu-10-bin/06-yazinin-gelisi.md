@@ -12,7 +12,7 @@ kaynaklar:
   - "Larsen, M. T. (2015). Ancient Kanesh: A merchant colony in Bronze Age Anatolia. Cambridge University Press."
   - "Bryce, T. (2005). The kingdom of the Hittites (New ed.). Oxford University Press."
   - "Kulakoğlu, F., & Kangal, S. (Eds.). (2010). Anatolia's prologue: Kültepe Kanesh Karum. Kayseri Metropolitan Municipality."
-yayin: onizleme
+yayin: evet
 ---
 ## tr
 Geçen hafta, Eski Tunç Çağı'nın kentlerini ve krallarını tanıdık, ama adlarını bilmiyorduk. Bu hafta Anadolu'da ilk kez insanların ve krallıkların adlarını okuyacağız.

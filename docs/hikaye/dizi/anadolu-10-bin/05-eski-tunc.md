@@ -12,7 +12,7 @@ kaynaklar:
   - "Efe, T. (2007). The theories of the 'Great Caravan Route' between Cilicia and Troy: The Early Bronze Age III period in inland western Anatolia. Anatolian Studies, 57, 47–64."
   - "Bachhuber, C. (2015). Citadel and cemetery in Early Bronze Age Anatolia. Equinox."
   - "Sagona, A., & Zimansky, P. (2009). Ancient Turkey. Routledge."
-yayin: onizleme
+yayin: evet
 ---
 ## tr
 Geçen hafta Arslantepe'de ilk devlet benzeri düzenin nasıl kurulup çöktüğünü görmüştük. Bu hafta MÖ 3. binyıla geçiyoruz. Bu dönemde Anadolu'nun dört bir yanında surlu kentler, yöneticiler ve onları birbirine bağlayan yollar ortaya çıktı.

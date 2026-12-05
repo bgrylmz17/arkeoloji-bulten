@@ -12,7 +12,7 @@ kaynaklar:
   - "Karul, N. (2021). Buried buildings at Pre-Pottery Neolithic Karahantepe. Türk Arkeoloji ve Etnografya Dergisi, 82, 21–31."
   - "Özdoğan, M., Başgelen, N., & Kuniholm, P. (Eds.). (2011). The Neolithic in Turkey: New excavations & new research. Vol. 1: The Tigris Basin. Archaeology & Art Publications."
   - "Schmidt, K. (2006). Sie bauten die ersten Tempel: Das rätselhafte Heiligtum der Steinzeitjäger. C. H. Beck."
-yayin: onizleme
+yayin: evet
 ---
 ## tr
 Geçen hafta Anadolu'nun son avcılarının bir yere bağlanmaya başladığını görmüştük. Bu hafta, onların torunlarının yaptığı bir şeyi anlatacağız: tarımdan önce dikilen taş anıtları.

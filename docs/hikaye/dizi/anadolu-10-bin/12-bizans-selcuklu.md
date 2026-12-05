@@ -12,7 +12,7 @@ kaynaklar:
   - "Ousterhout, R. G. (2017). Visualizing community: Art, material culture, and settlement in Byzantine Cappadocia. Dumbarton Oaks."
   - "Peacock, A. C. S., & Yıldız, S. N. (Eds.). (2013). The Seljuks of Anatolia: Court and society in the medieval Middle East. I. B. Tauris."
   - "Shaw, W. M. K. (2003). Possessors and possessed: Museums, archaeology, and the visualization of history in the late Ottoman Empire. University of California Press."
-yayin: onizleme
+yayin: evet
 ---
 ## tr
 Geçen hafta Konstantinos'un yeni başkentini kurduğu yerde kalmıştık. Bu son bölümde, Anadolu'nun bin yılı aşkın Orta Çağ'ını ve hikâyemizi anlatmamızı sağlayan bilimin, arkeolojinin, bu topraklarda nasıl doğduğunu anlatacağız.

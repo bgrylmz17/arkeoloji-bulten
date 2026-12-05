@@ -12,7 +12,7 @@ kaynaklar:
   - "Briant, P. (2002). From Cyrus to Alexander: A history of the Persian Empire (P. T. Daniels, Trans.). Eisenbrauns."
   - "Mitchell, S. (1993). Anatolia: Land, men, and gods in Asia Minor (Vol. 1). Clarendon Press."
   - "Radt, W. (2011). Pergamon: Geschichte und Bauten einer antiken Metropole (2. Aufl.). Primus Verlag."
-yayin: onizleme
+yayin: evet
 ---
 ## tr
 Geçen hafta Anadolu'nun dört Demir Çağı krallığını tanımıştık. Bu hafta, onları tek bir çatı altına alan Pers İmparatorluğu ile başlıyoruz.
