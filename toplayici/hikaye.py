@@ -12,11 +12,13 @@ public repoya hiç girmez (Arkeoloji Bülteni/hikaye-taslak/, yerelde).
 """
 from __future__ import annotations
 
+import asyncio
 import datetime as dt
 import hashlib
 import html
 import os
 import re
+import time
 import urllib.request
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -299,14 +301,15 @@ def onizleme_json(veri: dict, kok: Path, bugun: str) -> dict:
     return {"uretim": veri.get("uretim"), "bugun": bugun, "gunluk": gl, "diziler": dl}
 
 
-# ---------------------------------------------------------------- ses (Azure Neural TTS)
-# Anahtar yalnız GitHub secret: AZURE_TTS_ANAHTAR, AZURE_TTS_BOLGE. Yoksa ya da hata olursa ses üretilmez;
-# uygulama metni cihazın sesiyle okur. Ücretsiz katman ayda 500 bin karakter; AYLIK_SINIR'da durulur.
+# ---------------------------------------------------------------- ses (Microsoft Neural sesleri)
+# Varsayılan edge-tts (anahtarsız; iş akışı kurar). GitHub secret AZURE_TTS_ANAHTAR + AZURE_TTS_BOLGE varsa Azure.
+# İkisi de olmazsa ya da hata olursa ses üretilmez; uygulama metni cihazın sesiyle okur. AYLIK_SINIR'da durulur.
 SESLER = {"tr": "tr-TR-EmelNeural", "en": "en-US-AndrewNeural"}
 DIL_KODU = {"tr": "tr-TR", "en": "en-US"}
 AYLIK_SINIR = 450_000
 BIT_HIZI = 48_000      # audio-24khz-48kbitrate-mono-mp3
 SES_YOLU = "veri/hikaye"
+CALISMA_BASINA = 12    # yavaş denemelerde dosya başı ~1 dk; iş akışı 30 dk sınırı. Kalanı sonraki çalışmada
 
 
 def okunur_metin(baslik: str, govde_html: str) -> str:
@@ -342,7 +345,57 @@ def azure_ses(ssml_metni: str) -> bytes | None:
         return None
 
 
-def sesleri_uret(veri: dict, eski: dict | None, ses_klasoru: Path, uret=azure_ses) -> None:
+def edge_metni(metin: str) -> str:
+    """edge-tts SSML almaz: düz metin, işaretsiz, paragraflar boş satırla ayrık."""
+    temiz = re.sub(r"\*\*|__|(?<!\w)\*|\*(?!\w)", "", metin)
+    return "\n\n".join(re.sub(r"\s+", " ", p).strip() for p in re.split(r"\n\s*\n", temiz) if p.strip())
+
+
+EDGE_DENEME = 4      # servis ara sıra boş döner (NoAudioReceived); yeniden denenir
+EDGE_BEKLE = 3       # saniye; her denemede artar
+
+
+def _edge_bir_kez(metin: str, dil: str) -> bytes:
+    import edge_tts
+
+    async def al() -> bytes:
+        veri = bytearray()
+        async for p in edge_tts.Communicate(edge_metni(metin), SESLER[dil]).stream():
+            if p["type"] == "audio":
+                veri += p["data"]
+        return bytes(veri)
+    veri = asyncio.run(asyncio.wait_for(al(), 180))
+    if len(veri) < 1000:
+        raise RuntimeError("boş ses")
+    return veri
+
+
+def edge_ses(metin: str, dil: str) -> bytes | None:
+    try:
+        import edge_tts  # noqa: F401
+    except ImportError:
+        print("edge-tts kurulu değil; hikâye sesi üretilmedi.", flush=True)
+        return None
+    for deneme in range(EDGE_DENEME):
+        try:
+            return _edge_bir_kez(metin, dil)
+        except Exception as e:   # ağ, servis değişikliği: ses yok, metin cihaz sesiyle okunur
+            hata = e
+            time.sleep(EDGE_BEKLE * (deneme + 1))
+    print(f"edge-tts ses üretilemedi: {type(hata).__name__}", flush=True)
+    return None
+
+
+def ses_uret(metin: str, dil: str) -> bytes | None:
+    if os.environ.get("AZURE_TTS_ANAHTAR") and os.environ.get("AZURE_TTS_BOLGE"):
+        return azure_ses(ssml(metin, dil))
+    return edge_ses(metin, dil)
+
+
+def sesleri_uret(veri: dict, eski: dict | None, ses_klasoru: Path, uret=None, en_cok: int = CALISMA_BASINA) -> None:
+    """uret(metin, dil) -> mp3 baytları ya da None. en_cok: bir çalışmada üretilecek en çok dosya (iş akışı süresi)."""
+    uret = uret or ses_uret
+    yeni = 0
     eski_h = (eski or {}).get("h") or {}
     ay = tr_gunu()[:7]
     sayac = veri.get("tts_ay") or {}
@@ -357,9 +410,10 @@ def sesleri_uret(veri: dict, eski: dict | None, ses_klasoru: Path, uret=azure_se
             if (onceki.get("imza") or {}).get(dil) == imza and dosya.is_file() and (onceki.get("s") or {}).get(dil):
                 bayt_sayisi = dosya.stat().st_size
             else:
-                if sayac["karakter"] + len(metin) > AYLIK_SINIR:
+                if sayac["karakter"] + len(metin) > AYLIK_SINIR or yeni >= en_cok:
                     continue
-                bayt = uret(ssml(metin, dil))
+                yeni += 1
+                bayt = uret(metin, dil)
                 if not bayt:
                     continue
                 sayac["karakter"] += len(metin)

@@ -191,8 +191,8 @@ class SesTesti(Temel):
     def _sahte(self, bayt=b"x" * 48000):
         cagri = []
 
-        def uret(ssml):
-            cagri.append(ssml)
+        def uret(metin, dil):
+            cagri.append((metin, dil))
             return bayt
         return uret, cagri
 
@@ -241,8 +241,50 @@ class SesTesti(Temel):
 
     def test_uretim_hatasi_ses_yok(self):
         veri = self._veri()
-        H.sesleri_uret(veri, None, self.kok / "ses", lambda s: None)
+        H.sesleri_uret(veri, None, self.kok / "ses", lambda m, d: None)
         self.assertNotIn("s", veri["h"]["h0"])
+
+    def test_calisma_basina_sinir(self):
+        for i in range(1, 4):
+            yaz_hikaye(self.kok, f"h{i}")
+        veri = H.hikaye_json(None, self.kok, "2026-12-20", [])
+        uret, cagri = self._sahte()
+        H.sesleri_uret(veri, None, self.kok / "ses", uret, en_cok=3)
+        self.assertEqual(len(cagri), 3)
+
+    def test_azure_yoksa_edge(self):
+        import os
+        eski = {k: os.environ.pop(k) for k in ("AZURE_TTS_ANAHTAR", "AZURE_TTS_BOLGE") if k in os.environ}
+        asil = H.edge_ses
+        try:
+            H.edge_ses = lambda metin, dil: b"edge:" + dil.encode()
+            self.assertEqual(H.ses_uret("Merhaba.", "tr"), b"edge:tr")
+        finally:
+            H.edge_ses = asil
+            os.environ.update(eski)
+
+    def test_edge_yeniden_dener(self):
+        cagri = []
+
+        def bir_kez(metin, dil):
+            cagri.append(1)
+            if len(cagri) < 3:
+                raise RuntimeError("NoAudioReceived")
+            return b"x" * 2000
+        asil, bekle = H._edge_bir_kez, H.EDGE_BEKLE
+        try:
+            H._edge_bir_kez, H.EDGE_BEKLE = bir_kez, 0
+            self.assertEqual(H.edge_ses("Metin.", "en"), b"x" * 2000)
+            self.assertEqual(len(cagri), 3)
+            cagri.clear()
+            H._edge_bir_kez = lambda m, d: (cagri.append(1), (_ for _ in ()).throw(RuntimeError("x")))
+            self.assertIsNone(H.edge_ses("Metin.", "en"))
+            self.assertEqual(len(cagri), H.EDGE_DENEME)
+        finally:
+            H._edge_bir_kez, H.EDGE_BEKLE = asil, bekle
+
+    def test_edge_metni_temiz(self):
+        self.assertEqual(H.edge_metni("Başlık\n\n**Kalın** ve *eğik*  metin."), "Başlık\n\nKalın ve eğik metin.")
 
     def test_sure(self):
         veri = self._veri()
