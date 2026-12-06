@@ -5,7 +5,7 @@
  */
 "use strict";
 
-const SURUM = "1.41.0";
+const SURUM = "1.42.0";
 const DEPO_ANAHTARI = "harrix-bulten";
 const TURLER = ["Makale", "Tez", "Haber", "Rapor"];
 // Ekranda görünen adlar (dil değişince sayfa yeniden yüklenir, bu sabitler yeni dille kurulur)
@@ -26,7 +26,7 @@ const kavramAdi = k => (DIL === "en" ? k.en || k.ad : k.ad);
 // bazı tarayıcılar 15 saniyeyi aşan tek konuşmayı yarıda keser.
 const SES = {
   destek: "speechSynthesis" in window && "SpeechSynthesisUtterance" in window,
-  kuyruk: [], calisiyor: false, baslik: "", kusak: 0, calan: null,
+  parcalar: [], sira: 0, calisiyor: false, baslik: "", kusak: 0, calan: null,
   turkceSesler() {
     try {
       // Önce bulut/nöral sesler (Edge: "Microsoft Emel Online (Natural)", Chrome: "Google Türkçe"), sonra
@@ -54,9 +54,9 @@ const SES = {
   },
   oku(metinler, baslik) {
     this.durdur(true);
-    this.kuyruk = this.obekler(metinler); this.baslik = baslik || tx("Sesli okuma"); this.calisiyor = true; this.kusak++;
+    this.parcalar = this.obekler(metinler); this.sira = 0; this.baslik = baslik || tx("Sesli okuma"); this.calisiyor = true; this.kusak++;
     if (!this.ses()) bildir(tx("Telefonda Türkçe ses bulunamadı; varsayılan sesle okunuyor. Ayarlar › Sesli okuma'ya bakın."));
-    this.cubuk(); this.sonraki(this.kusak);
+    this.cubuk(); this.konus(this.kusak);
   },
   /* Hazır MP3'ü çalar; çalınamazsa (internetsiz, eski dosya) yedek metni cihazın sesiyle okur.
      sec (isteğe bağlı, Hikâyeler): { bas: başlangıç saniyesi, ilerle(audio), bitti(), durdu() }. */
@@ -68,28 +68,46 @@ const SES = {
     a.onended = () => { if (k === this.kusak) { if (sec && sec.bitti) sec.bitti(); this.durdur(); } };
     a.onerror = dus;
     a.onpause = a.onplay = () => { if (k === this.kusak) this.cubuk(); };
+    a.addEventListener("timeupdate", () => { if (k === this.kusak) this.ilerleme(); });
+    a.addEventListener("loadedmetadata", () => { if (k === this.kusak) this.ilerleme(); });
     if (sec) {
       if (sec.bas > 0) a.addEventListener("loadedmetadata", () => { if (sec.bas < a.duration - 5) a.currentTime = sec.bas; }, { once: true });
-      if (sec.ilerle) a.ontimeupdate = () => { if (k === this.kusak) sec.ilerle(a); };
+      if (sec.ilerle) a.addEventListener("timeupdate", () => { if (k === this.kusak) sec.ilerle(a); });
       if (sec.durdu) a.addEventListener("pause", () => { if (!a.ended) sec.durdu(); });
     }
     const p = a.play(); if (p && p.catch) p.catch(dus);
     this.cubuk();
   },
-  sonraki(kusak) {
+  /* Cihaz sesi: öbekler `parcalar`da kalır, `sira` hangisinin okunduğunu tutar; geri/ileri/başa öbek öbek gider. */
+  konus(kusak) {
     if (kusak !== this.kusak) return;
-    const m = this.kuyruk.shift();
-    if (!m) { this.durdur(); return; }
+    const m = this.parcalar[this.sira];
+    if (m == null) { this.durdur(); return; }
     const u = new SpeechSynthesisUtterance(m);
     u.lang = DIL === "en" ? "en-GB" : "tr-TR"; u.rate = D.sesHiz || 1;
     const v = this.ses(); if (v) u.voice = v;
-    u.onend = () => this.sonraki(kusak);
-    u.onerror = e => { if (e.error !== "interrupted" && e.error !== "canceled") this.sonraki(kusak); };
+    u.onend = () => { if (kusak === this.kusak) { this.sira++; this.konus(kusak); } };
+    u.onerror = e => { if (e.error !== "interrupted" && e.error !== "canceled" && kusak === this.kusak) { this.sira++; this.konus(kusak); } };
     speechSynthesis.speak(u);
     this.cubuk();
   },
+  oneGit(sira) {   // cihaz sesinde istenen öbeğe atlar
+    const k = ++this.kusak;
+    this.sira = Math.max(0, Math.min(sira, this.parcalar.length - 1));
+    try { speechSynthesis.cancel(); } catch (e) {}
+    setTimeout(() => this.konus(k), 60);   // cancel'ın onerror'u eski kuşağa düşsün
+  },
+  /* İleri/geri sar (saniye; cihaz sesinde öbek), başa al */
+  sar(sn) {
+    if (this.calan) { const a = this.calan; a.currentTime = Math.max(0, Math.min((a.duration || 0) - 0.5, a.currentTime + sn)); this.ilerleme(); return; }
+    this.oneGit(this.sira + (sn > 0 ? 1 : -1));
+  },
+  basa() {
+    if (this.calan) { this.calan.currentTime = 0; if (this.calan.paused) this.calan.play(); this.ilerleme(); return; }
+    this.oneGit(0);
+  },
   durdur(sessiz) {
-    this.kusak++; this.kuyruk = []; this.calisiyor = false;
+    this.kusak++; this.parcalar = []; this.sira = 0; this.calisiyor = false;
     if (this.calan) { try { this.calan.pause(); } catch (e) {} this.calan = null; }
     try { speechSynthesis.cancel(); } catch (e) {}
     if (!sessiz) this.cubuk();
@@ -98,20 +116,59 @@ const SES = {
     if (this.calan) { if (this.calan.paused) this.calan.play(); else this.calan.pause(); return; }
     if (speechSynthesis.paused) speechSynthesis.resume(); else speechSynthesis.pause(); this.cubuk();
   },
-  atla() { if (this.calan) { this.durdur(); return; } try { speechSynthesis.cancel(); } catch (e) {} },   // onerror/onend sıradaki öbeğe geçer
+  atla() { if (this.calan) { this.durdur(); return; } this.oneGit(this.sira + 1); },
+  ilerleme() {
+    const c = document.getElementById("ses-cubuk"); if (!c) return;
+    const z = n => `${Math.floor(n / 60)}:${String(Math.floor(n % 60)).padStart(2, "0")}`;
+    const r = c.querySelector(".ses-ilerle"), sure = c.querySelector(".ses-sure");
+    if (this.calan) {
+      const a = this.calan, d = a.duration || 0;
+      r.hidden = !(d > 0); if (d > 0 && !r.matches(":active")) r.value = String(a.currentTime / d * 1000);
+      sure.textContent = d > 0 ? `${z(a.currentTime)} / ${z(d)}` : "";
+    } else {
+      const n = this.parcalar.length;
+      r.hidden = n < 2; r.value = String(n > 1 ? this.sira / (n - 1) * 1000 : 0);
+      sure.textContent = n > 1 ? `${this.sira + 1} / ${n}` : "";
+    }
+  },
   cubuk() {
     let c = document.getElementById("ses-cubuk");
     if (!this.calisiyor) { if (c) c.remove(); return; }
     if (!c) {
+      const ik = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
       c = document.createElement("div"); c.id = "ses-cubuk"; c.setAttribute("role", "region"); c.setAttribute("aria-label", tx("Sesli okuma"));
-      c.innerHTML = `<span class="ses-baslik"></span><button data-s="d" aria-label="${tx("Duraklat")}"></button><button data-s="a" aria-label="${tx("Sonraki")}">⏭</button><button data-s="x" aria-label="${tx("Durdur")}">⏹</button>`;
+      c.innerHTML = `<div class="ses-ust"><span class="ses-baslik"></span><span class="ses-sure"></span><button data-s="x" class="ses-kapat" aria-label="${tx("Durdur")}">${ik('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
+        <input type="range" class="ses-ilerle" min="0" max="1000" step="1" value="0" aria-label="${tx("Konum")}">
+        <div class="ses-dugmeler">
+          <button data-s="b" aria-label="${tx("Başa al")}">${ik('<path d="M6 5v14M19 5L9 12l10 7z"/>')}</button>
+          <button data-s="g" aria-label="${tx("15 saniye geri")}">${ik('<path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/><text x="12" y="15.5" text-anchor="middle">15</text>')}</button>
+          <button data-s="d" class="ses-ana" aria-label="${tx("Duraklat")}"></button>
+          <button data-s="i" aria-label="${tx("15 saniye ileri")}">${ik('<path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4h-4"/><text x="12" y="15.5" text-anchor="middle">15</text>')}</button>
+          <button data-s="a" aria-label="${tx("Sonraki")}">${ik('<path d="M18 5v14M5 5l10 7-10 7z"/>')}</button>
+        </div>`;
       c.querySelector('[data-s="d"]').onclick = () => this.duraklat();
       c.querySelector('[data-s="a"]').onclick = () => this.atla();
       c.querySelector('[data-s="x"]').onclick = () => this.durdur();
+      c.querySelector('[data-s="b"]').onclick = () => this.basa();
+      c.querySelector('[data-s="g"]').onclick = () => this.sar(-15);
+      c.querySelector('[data-s="i"]').onclick = () => this.sar(15);
+      c.querySelector(".ses-ilerle").onchange = e => {
+        const o = Number(e.target.value) / 1000;
+        if (this.calan) { if (this.calan.duration) this.calan.currentTime = o * this.calan.duration; }
+        else this.oneGit(Math.round(o * (this.parcalar.length - 1)));
+      };
       document.body.appendChild(c);
     }
-    c.querySelector(".ses-baslik").textContent = "🔊 " + this.baslik;
-    c.querySelector('[data-s="d"]').textContent = (this.calan ? this.calan.paused : this.destek && speechSynthesis.paused) ? "▶" : "⏸";
+    c.querySelector(".ses-baslik").textContent = this.baslik;
+    const durgun = this.calan ? this.calan.paused : this.destek && speechSynthesis.paused;
+    const d = c.querySelector('[data-s="d"]');
+    d.innerHTML = durgun ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="dolu" d="M8 5l11 7-11 7z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="dolu" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+    d.setAttribute("aria-label", durgun ? tx("Sürdür") : tx("Duraklat"));
+    const metin = !this.calan;   // cihaz sesinde "15 sn" yerine öbek öbek: geri/ileri aynı düğme, etiket değişir
+    c.querySelector('[data-s="g"]').setAttribute("aria-label", metin ? tx("Önceki bölüm") : tx("15 saniye geri"));
+    c.querySelector('[data-s="i"]').setAttribute("aria-label", metin ? tx("Sonraki bölüm") : tx("15 saniye ileri"));
+    c.classList.toggle("metin", metin);
+    this.ilerleme();
   },
 };
 /* Arkeoloji metnindeki kısaltmaları Türkçe sesin doğru okuyacağı biçime çevirir. */
@@ -411,6 +468,7 @@ function sayfaBugun() {
   const b = VERI.banner;
   const sd = sonDakika();
   const ust = `
+    ${typeof havaHtml === "function" ? havaHtml() : ""}
     ${gununKartiHtml()}
     ${b && b.aktif ? `<a class="harrix-banner" ${b.url ? `href="${escUrl(b.url)}" target="_blank" rel="noopener"` : ""}>
       <span class="banner-etiket">${esc(b.etiket || "HARRIX")}</span><span class="banner-metin"><b>${esc(b.baslik)}</b>${b.altBaslik ? `<small>${esc(b.altBaslik)}</small>` : ""}</span></a>` : ""}
@@ -427,6 +485,7 @@ function sayfaBugun() {
   const liste = (yeni.length ? yeni : son).slice(0, 80);
   $("#sayfa").innerHTML = ust + (liste.length ? tabakalarHtml(liste)
     : bosHtml(tx("Henüz kayıt yok"), tx("Bülten ilk kez toplanıyor olabilir; birkaç dakika sonra yeniden bakın.")));
+  if (typeof havaBaslat === "function") havaBaslat();
   const anlat = $("#anlat-ac"); if (anlat) anlat.onclick = gunuAnlat;
   if (typeof hikayeKartiBagla === "function") hikayeKartiBagla($("#sayfa"));
   const kahraman = document.querySelector(".gunluk-kahraman");
@@ -1514,6 +1573,7 @@ function sayfaAyarlar() {
       <label class="satir">${tx("Tema")} · ${tx("ören yeri")}<select id="palet">${TEMALAR.map(t => `<option value="${t.id}">${esc(temaAdi(t))}</option>`).join("")}</select></label>
       <label class="satir">${tx("Arka plan")}<select id="zemin"><option value="siluet">${tx("Ören yeri çizimi")}</option><option value="milimetrik">${tx("Milimetrik kâğıt")}</option><option value="sade">${tx("Sade")}</option></select></label>
       <label class="satir">${tx("Menü")}<select id="menu-konum"><option value="sol">${tx("Soldan açılsın")}</option><option value="ust">${tx("Üstten insin")}</option></select></label>
+      <label class="satir">${tx("Bugün'de hava durumu")}<input type="checkbox" class="anahtar" id="hava-goster" ${D.havaGizli ? "" : "checked"}></label>
       <label class="satir">${tx("Yazı boyutu")}<select id="yazi"><option value="0.9">${tx("Küçük")}</option><option value="1">${tx("Normal")}</option><option value="1.12">${tx("Büyük")}</option><option value="1.25">${tx("Çok büyük")}</option></select></label>
     </div>${D.zemin === "siluet" && window.GUNLUK && GUNLUK.bugun() ? `<p class="aciklama">${tx("Sayfanın altında her gün Günün Ören Yeri'nin çizimi. Bugün: {ad}.", { ad: GUNLUK.bugun().ad })}</p>` : ""}</div>
     <div class="grup"><h3>${tx("Çeviri")}</h3><div class="kutu">
@@ -1563,6 +1623,7 @@ function sayfaAyarlar() {
   $("#hep-turkce").onchange = e => { D.hepTurkce = e.target.checked; kaydet(); bildir(D.hepTurkce ? tx("Yabancı sayfalar Türkçe açılacak") : tx("Sayfalar özgün dilinde açılacak")); };
   dilSeciciBagla($("#sayfa"));
   sec("tema", D.tema, v => D.tema = v);
+  $("#hava-goster").onchange = e => { D.havaGizli = !e.target.checked; kaydet(); };
   $("#kontrast").onchange = e => { D.kontrast = e.target.checked; kaydet(); temaUygula(); bildir(D.kontrast ? tx("Yüksek kontrast açık") : tx("Yüksek kontrast kapalı")); };
   sec("palet", D.palet, v => D.palet = v);
   sec("yazi", D.yazi, v => D.yazi = Number(v));
@@ -1731,6 +1792,7 @@ function yasalHtml() {
       <li>A profile photo is optional. If you add one, a small copy (160 px) is stored in your account and can be removed at any time.</li>
       <li>Email updates are sent only if you give separate, explicit consent in Settings › Account. Your email address and the date of consent are kept for this purpose; you can withdraw consent at any time in Settings or via the link in every email.</li>
       <li>Only the searches you start are sent to OpenAlex and the translation services. Your OpenAlex key stays on this device.</li>
+      <li>Location is used only when you ask: for gold stamps in the Site Logbook (compared on the device, never sent) and for the weather on the Today page. For the weather, an approximate location (rounded to about 1 km) is sent only to Open-Meteo, and to BigDataCloud to find the place name; your location is never stored. You can turn the weather off in Settings › Appearance.</li>
       ${reklamAcik() ? `<li>The free web version shows Google AdSense ads. Google and its partners may use cookies and similar technologies to serve and measure ads; visitors from the EEA, UK and Switzerland are asked for their ad choices in Google's consent window. Details: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">policies.google.com/technologies/ads</a>.</li>` : ""}
       <li>To exercise your rights, write to harrixapp@gmail.com. You can export your data in Settings › Export backup, and permanently delete your account and all cloud data in Settings › Delete account.</li>
     </ul>`;
@@ -1747,6 +1809,7 @@ function yasalHtml() {
       <li>Profil fotoğrafı isteğe bağlıdır. Eklerseniz küçük bir kopyası (160 piksel) hesabınızda saklanır; dilediğiniz an kaldırabilirsiniz.</li>
       <li>Yenilik ve duyuru e-postaları yalnızca Ayarlar › Hesap bölümünde ayrıca verdiğiniz açık rızayla gönderilir. Bu amaçla e-posta adresiniz ve rıza tarihiniz saklanır; rızanızı Ayarlar'dan ya da her e-postadaki bağlantıdan istediğiniz an geri alabilirsiniz.</li>
       <li>OpenAlex ve çeviri servislerine yalnızca sizin başlattığınız aramalar iletilir. OpenAlex anahtarınız bu cihazda kalır.</li>
+      <li>Konum yalnız siz isteyince kullanılır: Ören Yeri Defteri'nde altın damga için (cihazda karşılaştırılır, gönderilmez) ve Bugün sayfasındaki hava durumu için. Hava durumu için yaklaşık konum (yaklaşık 1 km'ye yuvarlanmış) yalnız Open-Meteo'ya, yer adını bulmak için BigDataCloud'a gönderilir; konumunuz hiçbir yerde saklanmaz. Hava durumunu Ayarlar › Görünüm'den kapatabilirsiniz.</li>
       ${reklamAcik() ? `<li>Ücretsiz web sürümünde Google AdSense reklamları gösterilir. Google ve iş ortakları reklam sunmak ve ölçmek için çerez ve benzeri teknolojiler kullanabilir; Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'den erişimde reklam tercihleriniz Google'ın onay penceresinde sorulur. Ayrıntılar: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">policies.google.com/technologies/ads</a>.</li>` : ""}
       <li>Kanunun 11. maddesindeki haklarınızı kullanmak için harrixapp@gmail.com adresine yazabilirsiniz. Verilerinizi Ayarlar › Yedeği dışa aktar ile alabilir, Ayarlar › Hesabı sil ile hesabınızı ve buluttaki bütün verilerinizi kalıcı olarak silebilirsiniz.</li>
     </ul>`;
@@ -1769,6 +1832,7 @@ function statikCevir() {
   document.documentElement.lang = DIL;
   const ad = { bugun: "Bugün", akis: "Ara", kesfet: "Keşfet", kitaplik: "Kitaplık" };
   document.querySelectorAll("#sekmeler [data-sekme]").forEach(a => { const sp = a.querySelector("span"); if (sp) sp.textContent = tx(ad[a.dataset.sekme]); });
+  const alt = $(".acilis-alt"); if (alt) alt.textContent = tx("arkeoloji · her gün");
   const etiket = { "#geri": "Geri", "#menu-ac": "Menü", "#can-ac": "Bildirimler", "#bildir-ac": "Bildir", "#sekmeler": "Bölümler" };
   for (const [sec, m] of Object.entries(etiket)) { const el = $(sec); if (el) el.setAttribute("aria-label", tx(m)); }
 }
@@ -1883,7 +1947,7 @@ window.acilisBitti = new Promise(r => { window.acilisBittiCoz = r; });   // aç�
   statikCevir();
   temaUygula();
   const acilis = $("#acilis");
-  const sure = GOMULU || matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 950;
+  const sure = GOMULU || matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1350;   // açılış animasyonu ~1.3 sn
   const bekle = new Promise(r => setTimeout(r, sure));
   await Promise.all([veriYukle(true), sozleriYukle(), bekle, window.GUNLUK ? GUNLUK.yukle() : null, typeof hikayeYukle === "function" ? hikayeYukle() : null, typeof defterYukle === "function" ? defterYukle() : null]);
   temaUygula();   // günün görseli veri gelince
@@ -1895,7 +1959,7 @@ window.acilisBitti = new Promise(r => { window.acilisBittiCoz = r; });   // aç�
   }
   rota();
   acilis.classList.add("bitti");
-  setTimeout(() => acilis.remove(), 600);
+  setTimeout(() => acilis.remove(), 700);
   if (!GOMULU) await kvkkKapisi();   // gömülüde onay native uygulamada alındı
   if (!GOMULU && !D.temaSecildi && typeof temaSecici === "function") {
     D.palet = await temaSecici(D.palet || "gobeklitepe", id => { D.palet = id; temaUygula(); });

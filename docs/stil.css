@@ -253,16 +253,27 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 }
 #bildirim.gorunur { opacity: 1; transform: translate(-50%, 0); }
 
-/* ---------- açılış: katmanlar çöker, el baltası iner */
-#acilis { position: fixed; inset: 0; z-index: 100; background: var(--kagit); display: grid; place-items: center; overflow: hidden; transition: opacity .35s ease .1s; }
-#acilis.bitti { opacity: 0; pointer-events: none; }
-.acilis-katman { position: absolute; left: -10%; right: -10%; height: 22%; border-radius: 48% 52% 0 0 / 18% 22% 0 0; animation: katman-yuksel .6s cubic-bezier(.2,.8,.2,1) both; }
-.acilis-katman.k1 { bottom: 26%; background: var(--t2); animation-delay: .0s; }
-.acilis-katman.k2 { bottom: 10%; background: var(--t3); animation-delay: .08s; }
-.acilis-katman.k3 { bottom: -8%; background: var(--t4); animation-delay: .16s; }
-.acilis-logo { width: 104px; height: 104px; position: relative; animation: logo-in .55s cubic-bezier(.3,1.4,.5,1) .28s both; }
-@keyframes katman-yuksel { from { transform: translateY(120%); } }
-@keyframes logo-in { from { transform: translateY(-40px) scale(.85); opacity: 0; } }
+/* ---------- açılış: logonun katmanları alttan üste dolar (stratigrafi), ad belirir; çıkışta büyüyüp bulanıklaşarak açılır.
+   Zemin #2a211a = mağaza uygulamasının açılış ekranı (app.json › expo-splash-screen) ve uygulama simgesi. */
+#acilis { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(120% 80% at 50% 42%, #3a2d22 0%, #2a211a 55%, #1d1712 100%);
+  transition: opacity .45s ease, transform .55s cubic-bezier(.4,0,.2,1), filter .45s ease; }
+#acilis.bitti { opacity: 0; transform: scale(1.08); filter: blur(8px); pointer-events: none; }
+.acilis-isik { position: absolute; width: 70vmin; height: 70vmin; border-radius: 50%; background: radial-gradient(circle, rgba(240,200,121,.22), transparent 65%);
+  animation: acilis-isik 1.4s ease-out .5s both; }
+.acilis-orta { position: relative; display: flex; flex-direction: column; align-items: center; }
+.acilis-logo { width: 92px; height: 96px; overflow: visible; }
+.acilis-hat { fill: none; stroke: #f0c879; stroke-width: 6; stroke-linejoin: round; stroke-dasharray: 1600; stroke-dashoffset: 1600; opacity: .9;
+  animation: acilis-ciz .6s cubic-bezier(.6,0,.3,1) forwards, acilis-sol .3s ease 1.05s forwards; }
+.ak { transform-box: fill-box; transform-origin: bottom; animation: acilis-katman .42s cubic-bezier(.2,.9,.25,1.15) both; }
+.ak5 { animation-delay: .32s; } .ak4 { animation-delay: .42s; } .ak3 { animation-delay: .52s; } .ak2 { animation-delay: .62s; } .ak1 { animation-delay: .72s; }
+.acilis-ad { margin-top: 18px; color: #f6ead4; font-size: 1.7rem; font-weight: 700; letter-spacing: .02em; animation: acilis-ad .6s cubic-bezier(.2,.8,.2,1) .78s both; }
+.acilis-alt { margin-top: 4px; color: rgba(240,200,121,.7); font-size: .74rem; letter-spacing: .32em; text-transform: uppercase; animation: acilis-ad .6s cubic-bezier(.2,.8,.2,1) .92s both; }
+@keyframes acilis-ciz { to { stroke-dashoffset: 0; } }
+@keyframes acilis-sol { to { opacity: 0; } }
+@keyframes acilis-katman { from { transform: translateY(110%) scaleY(.6); opacity: 0; } }
+@keyframes acilis-ad { from { opacity: 0; transform: translateY(10px); letter-spacing: .3em; filter: blur(4px); } }
+@keyframes acilis-isik { from { opacity: 0; transform: scale(.6); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -289,10 +300,28 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 .dinle-dugme { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--okr); background: var(--okr-zemin); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
 .dinle-dugme svg { width: 22px; height: 22px; }
 .dinle-dugme svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-#ses-cubuk { position: fixed; left: 10px; right: 10px; bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 60; display: flex; align-items: center; gap: 6px;
-  padding: 8px 10px 8px 14px; border-radius: 14px; background: var(--okr); color: #fff; box-shadow: 0 6px 22px rgba(0,0,0,.25); }
-#ses-cubuk .ses-baslik { flex: 1; font-weight: 600; font-size: .92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#ses-cubuk button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.18); color: #fff; font-size: 1.05rem; cursor: pointer; }
+#ses-cubuk { position: fixed; left: 10px; right: 10px; bottom: calc(78px + env(safe-area-inset-bottom)); z-index: 60; max-width: 520px; margin: 0 auto;
+  padding: 10px 12px 8px 16px; border-radius: 20px; color: var(--murekkep); background: color-mix(in srgb, var(--kagit-2) 92%, transparent);
+  -webkit-backdrop-filter: saturate(1.5) blur(18px); backdrop-filter: saturate(1.5) blur(18px); border: 1px solid var(--cizgi);
+  box-shadow: 0 10px 30px rgba(0,0,0,.22); animation: ses-gir .35s cubic-bezier(.2,.8,.2,1); }
+@keyframes ses-gir { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+#ses-cubuk .ses-ust { display: flex; align-items: center; gap: 8px; }
+#ses-cubuk .ses-baslik { flex: 1; min-width: 0; font-family: var(--font); font-weight: 700; font-size: .92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ses-cubuk .ses-sure { font-size: .76rem; color: var(--soluk); font-variant-numeric: tabular-nums; }
+#ses-cubuk button { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 0; background: none; color: inherit; cursor: pointer; padding: 0; }
+#ses-cubuk button:active { background: var(--cizgi); }
+#ses-cubuk svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+#ses-cubuk svg text { fill: currentColor; stroke: none; font: 700 7px system-ui, sans-serif; }
+#ses-cubuk svg .dolu { fill: currentColor; stroke: none; }
+#ses-cubuk .ses-kapat { width: 32px; height: 32px; }
+#ses-cubuk .ses-kapat svg { width: 16px; height: 16px; }
+#ses-cubuk .ses-ilerle { display: block; width: 100%; margin: 6px 0 2px; height: 4px; accent-color: var(--okr); cursor: pointer; }
+#ses-cubuk .ses-ilerle[hidden] { display: none; }
+#ses-cubuk .ses-dugmeler { display: flex; justify-content: space-between; align-items: center; padding: 0 4px; }
+#ses-cubuk .ses-ana { width: 50px; height: 50px; background: var(--okr); color: #fff; }
+#ses-cubuk .ses-ana:active { background: var(--okr); filter: brightness(.9); }
+#ses-cubuk .ses-ana svg { width: 24px; height: 24px; }
+#ses-cubuk.metin svg text { display: none; }
 
 /* 1.5 — dünün özeti, söz bağlantısı, hızlı literatür, sözler, PDF arşivi, koşullar */
 .sabah { margin: 14px 16px 4px; padding: 14px 16px 6px; background: var(--kagit-2); border: 1px solid var(--cizgi); border-left: 4px solid var(--okr); border-radius: 12px; }
@@ -1182,3 +1211,18 @@ details.gelismis > summary { list-style: none; cursor: pointer; }
 details.gelismis > summary::-webkit-details-marker { display: none; }
 details.gelismis > summary h3::after { content: " ›"; }
 details.gelismis[open] > summary h3::after { content: " ⌄"; }
+
+/* ---------------------------------------------------------------- hava durumu (hava.js) */
+.hava { display: flex; align-items: center; gap: 4px; margin: 10px 16px 0; }
+.hava button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.hava-satir, .hava-izin { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 6px 4px; text-align: left; }
+.hava svg { flex: none; width: 26px; height: 26px; fill: none; stroke: var(--okr); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.hava-derece { font-size: 1.55rem; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.hava-metin { min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.hava-metin b { font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hava-metin small { color: var(--soluk); font-size: .78rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hava-izin span { flex: 1; color: var(--soluk); font-size: .88rem; }
+.hava-izin b { color: var(--okr); font-size: .86rem; }
+.hava-gizle { flex: none; width: 32px; height: 32px; border-radius: 50%; color: var(--soluk) !important; font-size: 1.2rem !important; }
+.hava.yukleniyor svg { animation: hava-don 1.2s linear infinite; }
+@keyframes hava-don { to { transform: rotate(360deg); } }
