@@ -29,12 +29,12 @@ def yaz_hikaye(kok: Path, kimlik: str, tur: str = "oren_yeri", yayin: str = "eve
     return yol
 
 
-def yaz_dizi(kok: Path, dizi: str, toplam: int, onayli: int, baslangic: str, yayin: str = "evet") -> None:
+def yaz_dizi(kok: Path, dizi: str, toplam: int, onayli: int, baslangic: str, yayin: str = "evet", dizi_yayin: str = "") -> None:
     d = kok / "dizi" / dizi
     d.mkdir(parents=True, exist_ok=True)
     (d / "_dizi.md").write_text(
         f"---\nkimlik: {dizi}\nbaslik_tr: Dizi\nbaslik_en: Series\nozet_tr: Ö\nozet_en: S\n"
-        f"toplam: {toplam}\nbaslangic: {baslangic}\n---\n", encoding="utf-8")
+        f"toplam: {toplam}\nbaslangic: {baslangic}\n" + (f"yayin: {dizi_yayin}\n" if dizi_yayin else "") + "---\n", encoding="utf-8")
     for n in range(1, onayli + 1):
         yaz_hikaye(kok, f"{dizi}-{n:02d}", tur="donem", alt=f"dizi/{dizi}", yayin=yayin)
 
@@ -157,6 +157,16 @@ class DiziTesti(Temel):
         self.assertEqual(dz["bolumler"][2], {"n": 3, "g": "2026-12-15"})
         self.assertIn("d-02", veri["h"])
         self.assertNotIn("d-03", veri["h"])
+
+    def test_durdurulan_dizi_yayinlanmaz(self):
+        yaz_dizi(self.kok, "d", toplam=2, onayli=2, baslangic="2026-12-01", dizi_yayin="durdu")
+        uyari: list[str] = []
+        veri = H.hikaye_json(None, self.kok, "2026-12-09", uyari)
+        self.assertEqual(veri["diziler"], [])
+        self.assertNotIn("d-01", veri["h"])
+        self.assertTrue(any("durduruldu" in u for u in veri["uyarilar"]))
+        dz = H.onizleme_json(veri, self.kok, "2026-12-09")["diziler"][0]
+        self.assertEqual(dz["durum"], "onizleme")
 
 
 class JsonTesti(Temel):

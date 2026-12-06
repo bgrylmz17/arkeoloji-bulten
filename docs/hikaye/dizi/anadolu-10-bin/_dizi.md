@@ -8,5 +8,5 @@ gorsel: anadolu-10-bin.jpg
 foto: "Murat Özsoy 1958, CC BY-SA 4.0, Wikimedia Commons (File:Lion Gate, Hattusa, Boğazkale, Çorum, Turkey 02.jpg)"
 toplam: 12
 baslangic: 2026-12-06
-yayin: evet
+yayin: durdu   # şimdilik durduruldu (6 Aralık 2026); açarken evet yap ve baslangic'i yeni güne çek
 ---

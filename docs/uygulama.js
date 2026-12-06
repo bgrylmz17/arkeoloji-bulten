@@ -5,7 +5,7 @@
  */
 "use strict";
 
-const SURUM = "1.39.1";
+const SURUM = "1.39.2";
 const DEPO_ANAHTARI = "harrix-bulten";
 const TURLER = ["Makale", "Tez", "Haber", "Rapor"];
 // Ekranda görünen adlar (dil değişince sayfa yeniden yüklenir, bu sabitler yeni dille kurulur)
@@ -397,14 +397,21 @@ function bosHtml(baslik, metin, dugme) {
 const S = { tur: "", donem: "", dal: "", dil: "", arama: "", kitaplik: "fav", mod: "bulten" };
 let gosterilecek = 60;
 
+/* Günün Ören Yeri + Günün Hikâyesi tek kart: fotoğraf üstte, hikâye şeridi altta */
+function gununKartiHtml() {
+  const kahraman = window.GUNLUK ? GUNLUK.kahramanHtml({ baslik: tx("Günün Ören Yeri") }) : "";
+  if (!kahraman) return typeof hikayeKartiHtml === "function" ? hikayeKartiHtml() : "";
+  const serit = typeof hikayeSeridiHtml === "function" ? hikayeSeridiHtml() : "";
+  return serit ? `<div class="gunun-karti">${kahraman}${serit}</div>` : kahraman;
+}
+
 function sayfaBugun() {
   const son = VERI.kayitlar.filter(r => (r.g || "").slice(0, 10) >= gunOnce(2));
   const yeni = VERI.kayitlar.filter(yeniMi);
   const b = VERI.banner;
   const sd = sonDakika();
   const ust = `
-    ${window.GUNLUK ? GUNLUK.kahramanHtml({ baslik: tx("Günün Ören Yeri") }) : ""}
-    ${typeof hikayeKartiHtml === "function" ? hikayeKartiHtml() : ""}
+    ${gununKartiHtml()}
     ${b && b.aktif ? `<a class="harrix-banner" ${b.url ? `href="${escUrl(b.url)}" target="_blank" rel="noopener"` : ""}>
       <span class="banner-etiket">${esc(b.etiket || "HARRIX")}</span><span class="banner-metin"><b>${esc(b.baslik)}</b>${b.altBaslik ? `<small>${esc(b.altBaslik)}</small>` : ""}</span></a>` : ""}
     ${sd.length ? `<section class="son-dakika" aria-label="${tx("Son dakika ve öne çıkanlar")}"><h2><span class="nabiz" aria-hidden="true"></span>${tx("Son dakika ve öne çıkanlar")}</h2>

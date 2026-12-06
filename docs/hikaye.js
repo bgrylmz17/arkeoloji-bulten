@@ -93,7 +93,7 @@ const hkKapak = h => h.gv ? `<figure class="hk-kapak">${hkGorsel(h, "hk-kapak-go
 const hkKunye = h => h.foto ? `<small class="hk-kunye">${tx("Fotoğraf")}: ${esc(h.foto)}</small>` : "";
 const hkKilit = () => `<span class="hk-kilit" aria-label="${tx("Kilitli")}">🔒</span>`;
 
-/** Bugün sayfasında Günün Ören Yeri'nin altındaki kart. */
+/** Ayrı Günün Hikâyesi kartı: yalnız Günün Ören Yeri verisi yoksa Bugün'de gösterilir. */
 function hikayeKartiHtml() {
   const e = bugunkuHikaye(HK.veri, hkBugun()); if (!e) return "";
   const h = HK.veri.h[e.i], dil = hkDil();
@@ -105,6 +105,15 @@ function hikayeKartiHtml() {
     <div class="hk-kart-alt"><button class="hk-dinle" data-hk-dinle="${esc(e.i)}">▶ ${tx("Dinle")}${hkSure(h) ? " · " + hkSure(h) : ""}</button>
       <a href="#dinle/${encodeURIComponent(e.i)}">${tx("Oku")}</a>${dinlendi ? `<span class="hk-tamam">✓ ${tx("Dinlendi")}</span>` : ""}
       <a class="hk-arsiv" href="#dinle">${tx("Tüm hikâyeler")} ›</a></div></section>`;
+}
+/** Günün Ören Yeri kartının altına eklenen tek satırlık Günün Hikâyesi şeridi (iki kart tek kart oldu). */
+function hikayeSeridiHtml() {
+  const e = bugunkuHikaye(HK.veri, hkBugun()); if (!e) return "";
+  const h = HK.veri.h[e.i], dil = hkDil(), dinlendi = hkDurum().d[e.i];
+  return `<div class="hk-serit">
+    <a class="hk-serit-bag" href="#dinle/${encodeURIComponent(e.i)}"><small>${tx("Günün Hikâyesi")} · ${esc(hkTur(h.t))}${dinlendi ? " · ✓ " + tx("Dinlendi") : ""}</small>
+      <b>${esc(h.b[dil])}</b></a>
+    <button class="hk-serit-dinle" data-hk-dinle="${esc(e.i)}" aria-label="${tx("Dinle")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>${hkSure(h) ? `<span>${hkSure(h)}</span>` : ""}</button></div>`;
 }
 function hikayeKartiBagla(kok) {
   kok.querySelectorAll("[data-hk-dinle]").forEach(b => { b.onclick = () => hikayeDinle(b.dataset.hkDinle); });
@@ -132,7 +141,9 @@ function sayfaDinle(arg) {
 
 function hkArsiv() {
   const v = HK.veri, bugun = hkBugun();
-  const sekmeler = `<div class="hk-sekmeler" role="tablist">
+  // diziler şimdilik durduruldu: yayında dizi yoksa sekme hiç görünmez
+  if (!(v.diziler || []).length) HK.sekme = "gunluk";
+  const sekmeler = !(v.diziler || []).length ? "" : `<div class="hk-sekmeler" role="tablist">
     <a role="tab" href="#dinle" aria-selected="${HK.sekme === "gunluk"}">${tx("Günlük")}</a>
     <a role="tab" href="#dinle/diziler" aria-selected="${HK.sekme === "diziler"}">${tx("Diziler")} <small>Pro</small></a></div>`;
   let govde;

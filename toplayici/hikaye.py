@@ -200,6 +200,11 @@ def diziler_kur(diziler: list[dict], bugun: str, uyari: list[str]) -> tuple[list
     out, acik = [], {}
     for d in diziler:
         b = d["bilgi"]
+        if str(b.get("yayin") or "evet").strip() != "evet":
+            # _dizi.md › yayin: durdu → dizi kullanıcıya hiç gitmez (sekme gizlenir, bildirim yok).
+            # Yeniden açarken baslangic'i yeni güne çek; yoksa aradaki haftaların bölümleri birden açılır.
+            uyari.append(f"dizi {d['kimlik']}: durduruldu (yayin: {b.get('yayin')})")
+            continue
         try:
             toplam = int(b.get("toplam") or 0)
             baslangic = dt.date.fromisoformat(str(b.get("baslangic"))).isoformat()
