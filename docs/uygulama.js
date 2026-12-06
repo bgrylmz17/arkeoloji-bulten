@@ -5,7 +5,7 @@
  */
 "use strict";
 
-const SURUM = "1.39.2";
+const SURUM = "1.40.0";
 const DEPO_ANAHTARI = "harrix-bulten";
 const TURLER = ["Makale", "Tez", "Haber", "Rapor"];
 // Ekranda görünen adlar (dil değişince sayfa yeniden yüklenir, bu sabitler yeni dille kurulur)
@@ -160,7 +160,7 @@ const D = Object.assign({
   fav: [], okundu: {}, notlar: {}, konular: [], kaynakca: [], kayitlar: {},
   gorulen: "", tema: "oto", palet: "gobeklitepe", yazi: 1, bildirim: false, kurulumIpucu: true,
   uid: null, esitleme: 0, girisSoruldu: false, hepTurkce: false, desen: true, oaAnahtar: "", sesHiz: 1, sesId: "",
-  ozelSozler: [], kvkkSurum: "", dil: DIL, zemin: "siluet", gunlukGun: "", profil: {}, temaSecildi: false, takip: [], takipGorulen: "", tanitimGoruldu: 0,
+  ozelSozler: [], kvkkSurum: "", dil: DIL, zemin: "siluet", gunlukGun: "", profil: {}, temaSecildi: false, takip: [], takipGorulen: "", defter: {}, tanitimGoruldu: 0,
 }, guvenliOku());
 // arka plan: eski "desen" anahtarı kapalıysa sade. 1.11: tam ekran fotoğraf yerine Bugün'ün başında kart; arka plan çizim deseni
 if (!("zemin" in guvenliOku()) && D.desen === false) D.zemin = "sade";
@@ -1802,9 +1802,9 @@ function kaydirmaBagla() {
 /* ---------------------------------------------------------------- yönlendirme */
 const UST = { bugun: tx("Bugün"), ozet: tx("Bildirimler"), ozel: "Arkix Özel", akis: tx("Ara"), kitaplik: tx("Harrix Kitaplık"), ayarlar: tx("Ayarlar"), giris: tx("Giriş"),
   favoriler: tx("Favoriler"), notlar: tx("Notlu kayıtlar"), kaynakca: tx("Kaynakçam"), durum: tx("Kaynakların durumu"), ara: tx("Ara"), konu: tx("Konu"), k: "",
-  sozler: tx("Arkeoloji sözleri"), pdfler: tx("PDF arşivim"), yasal: tx("Koşullar ve KVKK"), yonetim: tx("Yönetim paneli"), ozel: tx("Duyurular"), takip: tx("Takip ettiklerim"), profilim: tx("Araştırmacı profilim"), ayril: tx("E-posta özeti"), oyunlar: tx("Oyunlar"), oyun: tx("Oyunlar"), dinle: tx("Hikâyeler") };
+  sozler: tx("Arkeoloji sözleri"), pdfler: tx("PDF arşivim"), yasal: tx("Koşullar ve KVKK"), yonetim: tx("Yönetim paneli"), ozel: tx("Duyurular"), takip: tx("Takip ettiklerim"), profilim: tx("Araştırmacı profilim"), ayril: tx("E-posta özeti"), oyunlar: tx("Oyunlar"), oyun: tx("Oyunlar"), dinle: tx("Hikâyeler"), defter: tx("Ören Yeri Defteri") };
 const ALT_SAYFA = { giris: null, favoriler: "kitaplik", notlar: "kitaplik", kaynakca: "kitaplik", konu: "kitaplik", durum: null, k: null, ara: "akis",
-  sozler: "kitaplik", pdfler: "kitaplik", yasal: null, yonetim: null, takip: null, ayarlar: null, ayril: null, oyunlar: null, oyun: null, dinle: null };
+  sozler: "kitaplik", pdfler: "kitaplik", yasal: null, yonetim: null, takip: null, ayarlar: null, ayril: null, oyunlar: null, oyun: null, dinle: null, defter: null };
 let sonSekme = "bugun";
 
 function rota(kaydirmayiKoru) {
@@ -1848,6 +1848,7 @@ function rota(kaydirmayiKoru) {
   else if (ad === "takip") { if (typeof sayfaTakip === "function") sayfaTakip(); else location.replace("#kitaplik"); }
   else if (ad === "yonetim") { if (typeof sayfaYonetim === "function") sayfaYonetim(); else location.replace("#ayarlar"); }
   else if (ad === "k") sayfaAyrinti(arg);
+  else if (ad === "defter") { if (typeof sayfaDefter === "function") sayfaDefter(); else location.replace("#bugun"); }
   else if (ad === "dinle") { if (typeof sayfaDinle === "function") sayfaDinle(arg); else location.replace("#bugun"); }
   else if (ad === "oyunlar" && typeof sayfaOyunlar === "function") sayfaOyunlar();
   else if (ad === "oyun" && typeof sayfaKelime === "function") {
@@ -1883,7 +1884,7 @@ window.acilisBitti = new Promise(r => { window.acilisBittiCoz = r; });   // aç�
   const acilis = $("#acilis");
   const sure = GOMULU || matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 950;
   const bekle = new Promise(r => setTimeout(r, sure));
-  await Promise.all([veriYukle(true), sozleriYukle(), bekle, window.GUNLUK ? GUNLUK.yukle() : null, typeof hikayeYukle === "function" ? hikayeYukle() : null]);
+  await Promise.all([veriYukle(true), sozleriYukle(), bekle, window.GUNLUK ? GUNLUK.yukle() : null, typeof hikayeYukle === "function" ? hikayeYukle() : null, typeof defterYukle === "function" ? defterYukle() : null]);
   temaUygula();   // günün görseli veri gelince
   // ilk açılışta bir kez giriş ekranını göster (isteyen "Giriş yapmadan devam et" der)
   if (!D.girisSoruldu && !D.uid && window.FIREBASE_AYAR && window.FIREBASE_AYAR.apiKey) {

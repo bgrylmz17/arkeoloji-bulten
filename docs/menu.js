@@ -26,6 +26,7 @@ function cekmeceAc() {
       ${satir("#ozel", tx("Etkinlikler"))}
       ${satir("#ozel/kazi", tx("Kazı duyuruları"))}
       ${satir("#dinle", tx("Hikâyeler"))}
+      ${satir("#defter", tx("Ören Yeri Defteri"), typeof defterSayac === "function" && DF.alanlar ? defterSayac(D.defter, DF.alanlar).gidilen || "" : "")}
       ${satir("#oyunlar", tx("Oyunlar"))}
       ${yonetici ? `
       </div>

@@ -1,0 +1,1246 @@
+{
+ "surum": 1,
+ "not": "Konum doğrulaması alanın merkezine YAKIN_KM (3 km) uzaklıkta altın damga verir. Koordinatlar yaklaşık; büyük alanlarda giriş kapısı merkezden uzaksa yarıçap ayrı verilebilir (r, km).",
+ "alanlar": [
+  {
+   "i": "gobeklitepe",
+   "ad": {
+    "tr": "Göbeklitepe",
+    "en": "Göbekli Tepe"
+   },
+   "yer": {
+    "tr": "Şanlıurfa",
+    "en": "Şanlıurfa, Türkiye"
+   },
+   "d": {
+    "tr": "Çanak çömleksiz Neolitik",
+    "en": "Pre-Pottery Neolithic"
+   },
+   "b": "tr",
+   "k": [
+    37.2231,
+    38.9225
+   ]
+  },
+  {
+   "i": "catalhoyuk",
+   "ad": {
+    "tr": "Çatalhöyük",
+    "en": "Çatalhöyük"
+   },
+   "yer": {
+    "tr": "Konya",
+    "en": "Konya, Türkiye"
+   },
+   "d": {
+    "tr": "Neolitik",
+    "en": "Neolithic"
+   },
+   "b": "tr",
+   "k": [
+    37.6667,
+    32.8281
+   ]
+  },
+  {
+   "i": "cayonu",
+   "ad": {
+    "tr": "Çayönü",
+    "en": "Çayönü"
+   },
+   "yer": {
+    "tr": "Diyarbakır",
+    "en": "Diyarbakır, Türkiye"
+   },
+   "d": {
+    "tr": "Neolitik",
+    "en": "Neolithic"
+   },
+   "b": "tr",
+   "k": [
+    38.2167,
+    39.7264
+   ]
+  },
+  {
+   "i": "karain",
+   "ad": {
+    "tr": "Karain Mağarası",
+    "en": "Karain Cave"
+   },
+   "yer": {
+    "tr": "Antalya",
+    "en": "Antalya, Türkiye"
+   },
+   "d": {
+    "tr": "Paleolitik",
+    "en": "Palaeolithic"
+   },
+   "b": "tr",
+   "k": [
+    37.0817,
+    30.5703
+   ]
+  },
+  {
+   "i": "alacahoyuk",
+   "ad": {
+    "tr": "Alacahöyük",
+    "en": "Alacahöyük"
+   },
+   "yer": {
+    "tr": "Çorum",
+    "en": "Çorum, Türkiye"
+   },
+   "d": {
+    "tr": "Kalkolitik – Hitit",
+    "en": "Chalcolithic – Hittite"
+   },
+   "b": "tr",
+   "k": [
+    40.2356,
+    34.695
+   ]
+  },
+  {
+   "i": "kultepe",
+   "ad": {
+    "tr": "Kültepe (Kaniş)",
+    "en": "Kültepe (Kanesh)"
+   },
+   "yer": {
+    "tr": "Kayseri",
+    "en": "Kayseri, Türkiye"
+   },
+   "d": {
+    "tr": "Asur Ticaret Kolonileri",
+    "en": "Assyrian Colony period"
+   },
+   "b": "tr",
+   "k": [
+    38.8503,
+    35.6347
+   ]
+  },
+  {
+   "i": "hattusa",
+   "ad": {
+    "tr": "Hattuşa",
+    "en": "Hattusa"
+   },
+   "yer": {
+    "tr": "Çorum",
+    "en": "Çorum, Türkiye"
+   },
+   "d": {
+    "tr": "Hitit",
+    "en": "Hittite"
+   },
+   "b": "tr",
+   "k": [
+    40.019,
+    34.615
+   ]
+  },
+  {
+   "i": "arslantepe",
+   "ad": {
+    "tr": "Arslantepe",
+    "en": "Arslantepe"
+   },
+   "yer": {
+    "tr": "Malatya",
+    "en": "Malatya, Türkiye"
+   },
+   "d": {
+    "tr": "Kalkolitik – Demir Çağı",
+    "en": "Chalcolithic – Iron Age"
+   },
+   "b": "tr",
+   "k": [
+    38.3822,
+    38.3611
+   ]
+  },
+  {
+   "i": "troya",
+   "ad": {
+    "tr": "Troya",
+    "en": "Troy"
+   },
+   "yer": {
+    "tr": "Çanakkale",
+    "en": "Çanakkale, Türkiye"
+   },
+   "d": {
+    "tr": "Tunç Çağı – Roma",
+    "en": "Bronze Age – Roman"
+   },
+   "b": "tr",
+   "k": [
+    39.9575,
+    26.239
+   ]
+  },
+  {
+   "i": "gordion",
+   "ad": {
+    "tr": "Gordion",
+    "en": "Gordion"
+   },
+   "yer": {
+    "tr": "Ankara",
+    "en": "Ankara, Türkiye"
+   },
+   "d": {
+    "tr": "Frig",
+    "en": "Phrygian"
+   },
+   "b": "tr",
+   "k": [
+    39.6497,
+    31.9786
+   ]
+  },
+  {
+   "i": "tuspa",
+   "ad": {
+    "tr": "Tuşpa (Van Kalesi)",
+    "en": "Tushpa (Van Fortress)"
+   },
+   "yer": {
+    "tr": "Van",
+    "en": "Van, Türkiye"
+   },
+   "d": {
+    "tr": "Urartu",
+    "en": "Urartian"
+   },
+   "b": "tr",
+   "k": [
+    38.5022,
+    43.3417
+   ]
+  },
+  {
+   "i": "sardes",
+   "ad": {
+    "tr": "Sardes",
+    "en": "Sardis"
+   },
+   "yer": {
+    "tr": "Manisa",
+    "en": "Manisa, Türkiye"
+   },
+   "d": {
+    "tr": "Lidya – Roma",
+    "en": "Lydian – Roman"
+   },
+   "b": "tr",
+   "k": [
+    38.4883,
+    28.04
+   ]
+  },
+  {
+   "i": "nemrut",
+   "ad": {
+    "tr": "Nemrut Dağı",
+    "en": "Mount Nemrut"
+   },
+   "yer": {
+    "tr": "Adıyaman",
+    "en": "Adıyaman, Türkiye"
+   },
+   "d": {
+    "tr": "Kommagene",
+    "en": "Commagene"
+   },
+   "b": "tr",
+   "k": [
+    37.9808,
+    38.7408
+   ]
+  },
+  {
+   "i": "efes",
+   "ad": {
+    "tr": "Efes",
+    "en": "Ephesus"
+   },
+   "yer": {
+    "tr": "İzmir",
+    "en": "İzmir, Türkiye"
+   },
+   "d": {
+    "tr": "Hellenistik – Roma",
+    "en": "Hellenistic – Roman"
+   },
+   "b": "tr",
+   "k": [
+    37.9395,
+    27.3417
+   ]
+  },
+  {
+   "i": "bergama",
+   "ad": {
+    "tr": "Bergama (Pergamon)",
+    "en": "Pergamon"
+   },
+   "yer": {
+    "tr": "İzmir",
+    "en": "İzmir, Türkiye"
+   },
+   "d": {
+    "tr": "Hellenistik – Roma",
+    "en": "Hellenistic – Roman"
+   },
+   "b": "tr",
+   "k": [
+    39.1325,
+    27.184
+   ]
+  },
+  {
+   "i": "afrodisias",
+   "ad": {
+    "tr": "Afrodisias",
+    "en": "Aphrodisias"
+   },
+   "yer": {
+    "tr": "Aydın",
+    "en": "Aydın, Türkiye"
+   },
+   "d": {
+    "tr": "Roma",
+    "en": "Roman"
+   },
+   "b": "tr",
+   "k": [
+    37.7086,
+    28.7239
+   ]
+  },
+  {
+   "i": "milet",
+   "ad": {
+    "tr": "Milet",
+    "en": "Miletus"
+   },
+   "yer": {
+    "tr": "Aydın",
+    "en": "Aydın, Türkiye"
+   },
+   "d": {
+    "tr": "Arkaik – Roma",
+    "en": "Archaic – Roman"
+   },
+   "b": "tr",
+   "k": [
+    37.5303,
+    27.2783
+   ]
+  },
+  {
+   "i": "didyma",
+   "ad": {
+    "tr": "Didyma",
+    "en": "Didyma"
+   },
+   "yer": {
+    "tr": "Aydın",
+    "en": "Aydın, Türkiye"
+   },
+   "d": {
+    "tr": "Hellenistik",
+    "en": "Hellenistic"
+   },
+   "b": "tr",
+   "k": [
+    37.385,
+    27.2564
+   ]
+  },
+  {
+   "i": "priene",
+   "ad": {
+    "tr": "Priene",
+    "en": "Priene"
+   },
+   "yer": {
+    "tr": "Aydın",
+    "en": "Aydın, Türkiye"
+   },
+   "d": {
+    "tr": "Hellenistik",
+    "en": "Hellenistic"
+   },
+   "b": "tr",
+   "k": [
+    37.6597,
+    27.2975
+   ]
+  },
+  {
+   "i": "hierapolis",
+   "ad": {
+    "tr": "Hierapolis",
+    "en": "Hierapolis"
+   },
+   "yer": {
+    "tr": "Denizli",
+    "en": "Denizli, Türkiye"
+   },
+   "d": {
+    "tr": "Hellenistik – Roma",
+    "en": "Hellenistic – Roman"
+   },
+   "b": "tr",
+   "k": [
+    37.9258,
+    29.1258
+   ]
+  },
+  {
+   "i": "laodikeia",
+   "ad": {
+    "tr": "Laodikeia",
+    "en": "Laodicea"
+   },
+   "yer": {
+    "tr": "Denizli",
+    "en": "Denizli, Türkiye"
+   },
+   "d": {
+    "tr": "Hellenistik – Roma",
+    "en": "Hellenistic – Roman"
+   },
+   "b": "tr",
+   "k": [
+    37.8361,
+    29.1075
+   ]
+  },
+  {
+   "i": "sagalassos",
+   "ad": {
+    "tr": "Sagalassos",
+    "en": "Sagalassos"
+   },
+   "yer": {
+    "tr": "Burdur",
+    "en": "Burdur, Türkiye"
+   },
+   "d": {
+    "tr": "Hellenistik – Roma",
+    "en": "Hellenistic – Roman"
+   },
+   "b": "tr",
+   "k": [
+    37.677,
+    30.517
+   ]
+  },
+  {
+   "i": "perge",
+   "ad": {
+    "tr": "Perge",
+    "en": "Perge"
+   },
+   "yer": {
+    "tr": "Antalya",
+    "en": "Antalya, Türkiye"
+   },
+   "d": {
+    "tr": "Hellenistik – Roma",
+    "en": "Hellenistic – Roman"
+   },
+   "b": "tr",
+   "k": [
+    36.9614,
+    30.8539
+   ]
+  },
+  {
+   "i": "aspendos",
+   "ad": {
+    "tr": "Aspendos",
+    "en": "Aspendos"
+   },
+   "yer": {
+    "tr": "Antalya",
+    "en": "Antalya, Türkiye"
+   },
+   "d": {
+    "tr": "Roma",
+    "en": "Roman"
+   },
+   "b": "tr",
+   "k": [
+    36.9389,
+    31.1722
+   ]
+  },
+  {
+   "i": "side",
+   "ad": {
+    "tr": "Side",
+    "en": "Side"
+   },
+   "yer": {
+    "tr": "Antalya",
+    "en": "Antalya, Türkiye"
+   },
+   "d": {
+    "tr": "Hellenistik – Roma",
+    "en": "Hellenistic – Roman"
+   },
+   "b": "tr",
+   "k": [
+    36.7672,
+    31.3889
+   ]
+  },
+  {
+   "i": "termessos",
+   "ad": {
+    "tr": "Termessos",
+    "en": "Termessos"
+   },
+   "yer": {
+    "tr": "Antalya",
+    "en": "Antalya, Türkiye"
+   },
+   "d": {
+    "tr": "Hellenistik – Roma",
+    "en": "Hellenistic – Roman"
+   },
+   "b": "tr",
+   "k": [
+    36.9822,
+    30.4644
+   ]
+  },
+  {
+   "i": "ksanthos",
+   "ad": {
+    "tr": "Ksanthos",
+    "en": "Xanthos"
+   },
+   "yer": {
+    "tr": "Antalya",
+    "en": "Antalya, Türkiye"
+   },
+   "d": {
+    "tr": "Likya",
+    "en": "Lycian"
+   },
+   "b": "tr",
+   "k": [
+    36.3564,
+    29.3186
+   ]
+  },
+  {
+   "i": "patara",
+   "ad": {
+    "tr": "Patara",
+    "en": "Patara"
+   },
+   "yer": {
+    "tr": "Antalya",
+    "en": "Antalya, Türkiye"
+   },
+   "d": {
+    "tr": "Likya – Roma",
+    "en": "Lycian – Roman"
+   },
+   "b": "tr",
+   "k": [
+    36.262,
+    29.315
+   ]
+  },
+  {
+   "i": "knidos",
+   "ad": {
+    "tr": "Knidos",
+    "en": "Knidos"
+   },
+   "yer": {
+    "tr": "Muğla",
+    "en": "Muğla, Türkiye"
+   },
+   "d": {
+    "tr": "Klasik – Hellenistik",
+    "en": "Classical – Hellenistic"
+   },
+   "b": "tr",
+   "k": [
+    36.6858,
+    27.3753
+   ]
+  },
+  {
+   "i": "assos",
+   "ad": {
+    "tr": "Assos",
+    "en": "Assos"
+   },
+   "yer": {
+    "tr": "Çanakkale",
+    "en": "Çanakkale, Türkiye"
+   },
+   "d": {
+    "tr": "Arkaik – Roma",
+    "en": "Archaic – Roman"
+   },
+   "b": "tr",
+   "k": [
+    39.4878,
+    26.3364
+   ]
+  },
+  {
+   "i": "zeugma",
+   "ad": {
+    "tr": "Zeugma",
+    "en": "Zeugma"
+   },
+   "yer": {
+    "tr": "Gaziantep",
+    "en": "Gaziantep, Türkiye"
+   },
+   "d": {
+    "tr": "Hellenistik – Roma",
+    "en": "Hellenistic – Roman"
+   },
+   "b": "tr",
+   "k": [
+    37.057,
+    37.87
+   ]
+  },
+  {
+   "i": "harran",
+   "ad": {
+    "tr": "Harran",
+    "en": "Harran"
+   },
+   "yer": {
+    "tr": "Şanlıurfa",
+    "en": "Şanlıurfa, Türkiye"
+   },
+   "d": {
+    "tr": "Tunç Çağı – İslami",
+    "en": "Bronze Age – Islamic"
+   },
+   "b": "tr",
+   "k": [
+    36.865,
+    39.03
+   ]
+  },
+  {
+   "i": "ani",
+   "ad": {
+    "tr": "Ani",
+    "en": "Ani"
+   },
+   "yer": {
+    "tr": "Kars",
+    "en": "Kars, Türkiye"
+   },
+   "d": {
+    "tr": "Ortaçağ",
+    "en": "Medieval"
+   },
+   "b": "tr",
+   "k": [
+    40.5075,
+    43.5728
+   ]
+  },
+  {
+   "i": "stonehenge",
+   "ad": {
+    "tr": "Stonehenge",
+    "en": "Stonehenge"
+   },
+   "yer": {
+    "tr": "İngiltere",
+    "en": "England"
+   },
+   "d": {
+    "tr": "Neolitik – Tunç Çağı",
+    "en": "Neolithic – Bronze Age"
+   },
+   "b": "dunya",
+   "k": [
+    51.1789,
+    -1.8262
+   ]
+  },
+  {
+   "i": "skara-brae",
+   "ad": {
+    "tr": "Skara Brae",
+    "en": "Skara Brae"
+   },
+   "yer": {
+    "tr": "İskoçya",
+    "en": "Scotland"
+   },
+   "d": {
+    "tr": "Neolitik",
+    "en": "Neolithic"
+   },
+   "b": "dunya",
+   "k": [
+    59.0486,
+    -3.3417
+   ]
+  },
+  {
+   "i": "gize",
+   "ad": {
+    "tr": "Gize Piramitleri",
+    "en": "Pyramids of Giza"
+   },
+   "yer": {
+    "tr": "Mısır",
+    "en": "Egypt"
+   },
+   "d": {
+    "tr": "Eski Krallık",
+    "en": "Old Kingdom"
+   },
+   "b": "dunya",
+   "k": [
+    29.9792,
+    31.1342
+   ]
+  },
+  {
+   "i": "karnak",
+   "ad": {
+    "tr": "Karnak",
+    "en": "Karnak"
+   },
+   "yer": {
+    "tr": "Luksor, Mısır",
+    "en": "Luxor, Egypt"
+   },
+   "d": {
+    "tr": "Yeni Krallık",
+    "en": "New Kingdom"
+   },
+   "b": "dunya",
+   "k": [
+    25.7188,
+    32.6573
+   ]
+  },
+  {
+   "i": "abu-simbel",
+   "ad": {
+    "tr": "Abu Simbel",
+    "en": "Abu Simbel"
+   },
+   "yer": {
+    "tr": "Mısır",
+    "en": "Egypt"
+   },
+   "d": {
+    "tr": "Yeni Krallık",
+    "en": "New Kingdom"
+   },
+   "b": "dunya",
+   "k": [
+    22.3372,
+    31.6258
+   ]
+  },
+  {
+   "i": "knossos",
+   "ad": {
+    "tr": "Knossos",
+    "en": "Knossos"
+   },
+   "yer": {
+    "tr": "Girit, Yunanistan",
+    "en": "Crete, Greece"
+   },
+   "d": {
+    "tr": "Minos",
+    "en": "Minoan"
+   },
+   "b": "dunya",
+   "k": [
+    35.2981,
+    25.1631
+   ]
+  },
+  {
+   "i": "akrotiri",
+   "ad": {
+    "tr": "Akrotiri",
+    "en": "Akrotiri"
+   },
+   "yer": {
+    "tr": "Santorini, Yunanistan",
+    "en": "Santorini, Greece"
+   },
+   "d": {
+    "tr": "Tunç Çağı",
+    "en": "Bronze Age"
+   },
+   "b": "dunya",
+   "k": [
+    36.3514,
+    25.4036
+   ]
+  },
+  {
+   "i": "mykene",
+   "ad": {
+    "tr": "Mykene",
+    "en": "Mycenae"
+   },
+   "yer": {
+    "tr": "Yunanistan",
+    "en": "Greece"
+   },
+   "d": {
+    "tr": "Miken",
+    "en": "Mycenaean"
+   },
+   "b": "dunya",
+   "k": [
+    37.7308,
+    22.7564
+   ]
+  },
+  {
+   "i": "akropolis",
+   "ad": {
+    "tr": "Atina Akropolisi",
+    "en": "Acropolis of Athens"
+   },
+   "yer": {
+    "tr": "Yunanistan",
+    "en": "Greece"
+   },
+   "d": {
+    "tr": "Klasik",
+    "en": "Classical"
+   },
+   "b": "dunya",
+   "k": [
+    37.9715,
+    23.7257
+   ]
+  },
+  {
+   "i": "delfi",
+   "ad": {
+    "tr": "Delfi",
+    "en": "Delphi"
+   },
+   "yer": {
+    "tr": "Yunanistan",
+    "en": "Greece"
+   },
+   "d": {
+    "tr": "Arkaik – Klasik",
+    "en": "Archaic – Classical"
+   },
+   "b": "dunya",
+   "k": [
+    38.4824,
+    22.501
+   ]
+  },
+  {
+   "i": "olympia",
+   "ad": {
+    "tr": "Olympia",
+    "en": "Olympia"
+   },
+   "yer": {
+    "tr": "Yunanistan",
+    "en": "Greece"
+   },
+   "d": {
+    "tr": "Arkaik – Roma",
+    "en": "Archaic – Roman"
+   },
+   "b": "dunya",
+   "k": [
+    37.6383,
+    21.63
+   ]
+  },
+  {
+   "i": "forum-romanum",
+   "ad": {
+    "tr": "Forum Romanum",
+    "en": "Roman Forum"
+   },
+   "yer": {
+    "tr": "Roma, İtalya",
+    "en": "Rome, Italy"
+   },
+   "d": {
+    "tr": "Roma",
+    "en": "Roman"
+   },
+   "b": "dunya",
+   "k": [
+    41.8925,
+    12.4853
+   ]
+  },
+  {
+   "i": "pompeii",
+   "ad": {
+    "tr": "Pompeii",
+    "en": "Pompeii"
+   },
+   "yer": {
+    "tr": "İtalya",
+    "en": "Italy"
+   },
+   "d": {
+    "tr": "Roma",
+    "en": "Roman"
+   },
+   "b": "dunya",
+   "k": [
+    40.7489,
+    14.485
+   ]
+  },
+  {
+   "i": "herculaneum",
+   "ad": {
+    "tr": "Herculaneum",
+    "en": "Herculaneum"
+   },
+   "yer": {
+    "tr": "İtalya",
+    "en": "Italy"
+   },
+   "d": {
+    "tr": "Roma",
+    "en": "Roman"
+   },
+   "b": "dunya",
+   "k": [
+    40.8061,
+    14.3478
+   ]
+  },
+  {
+   "i": "kartaca",
+   "ad": {
+    "tr": "Kartaca",
+    "en": "Carthage"
+   },
+   "yer": {
+    "tr": "Tunus",
+    "en": "Tunisia"
+   },
+   "d": {
+    "tr": "Fenike – Roma",
+    "en": "Phoenician – Roman"
+   },
+   "b": "dunya",
+   "k": [
+    36.8528,
+    10.3233
+   ]
+  },
+  {
+   "i": "petra",
+   "ad": {
+    "tr": "Petra",
+    "en": "Petra"
+   },
+   "yer": {
+    "tr": "Ürdün",
+    "en": "Jordan"
+   },
+   "d": {
+    "tr": "Nebati",
+    "en": "Nabataean"
+   },
+   "b": "dunya",
+   "k": [
+    30.3285,
+    35.4444
+   ]
+  },
+  {
+   "i": "cerash",
+   "ad": {
+    "tr": "Cerash",
+    "en": "Jerash"
+   },
+   "yer": {
+    "tr": "Ürdün",
+    "en": "Jordan"
+   },
+   "d": {
+    "tr": "Roma",
+    "en": "Roman"
+   },
+   "b": "dunya",
+   "k": [
+    32.2722,
+    35.8911
+   ]
+  },
+  {
+   "i": "baalbek",
+   "ad": {
+    "tr": "Baalbek",
+    "en": "Baalbek"
+   },
+   "yer": {
+    "tr": "Lübnan",
+    "en": "Lebanon"
+   },
+   "d": {
+    "tr": "Roma",
+    "en": "Roman"
+   },
+   "b": "dunya",
+   "k": [
+    34.0069,
+    36.2039
+   ]
+  },
+  {
+   "i": "palmira",
+   "ad": {
+    "tr": "Palmira",
+    "en": "Palmyra"
+   },
+   "yer": {
+    "tr": "Suriye",
+    "en": "Syria"
+   },
+   "d": {
+    "tr": "Roma",
+    "en": "Roman"
+   },
+   "b": "dunya",
+   "k": [
+    34.5503,
+    38.2692
+   ]
+  },
+  {
+   "i": "babil",
+   "ad": {
+    "tr": "Babil",
+    "en": "Babylon"
+   },
+   "yer": {
+    "tr": "Irak",
+    "en": "Iraq"
+   },
+   "d": {
+    "tr": "Yeni Babil",
+    "en": "Neo-Babylonian"
+   },
+   "b": "dunya",
+   "k": [
+    32.5364,
+    44.4208
+   ]
+  },
+  {
+   "i": "persepolis",
+   "ad": {
+    "tr": "Persepolis",
+    "en": "Persepolis"
+   },
+   "yer": {
+    "tr": "İran",
+    "en": "Iran"
+   },
+   "d": {
+    "tr": "Akhaimenid",
+    "en": "Achaemenid"
+   },
+   "b": "dunya",
+   "k": [
+    29.9355,
+    52.891
+   ]
+  },
+  {
+   "i": "mohenjo-daro",
+   "ad": {
+    "tr": "Mohenjo-daro",
+    "en": "Mohenjo-daro"
+   },
+   "yer": {
+    "tr": "Pakistan",
+    "en": "Pakistan"
+   },
+   "d": {
+    "tr": "İndus Uygarlığı",
+    "en": "Indus Civilisation"
+   },
+   "b": "dunya",
+   "k": [
+    27.3292,
+    68.1389
+   ]
+  },
+  {
+   "i": "terrakota",
+   "ad": {
+    "tr": "Terrakota Ordusu",
+    "en": "Terracotta Army"
+   },
+   "yer": {
+    "tr": "Şian, Çin",
+    "en": "Xi'an, China"
+   },
+   "d": {
+    "tr": "Qin",
+    "en": "Qin dynasty"
+   },
+   "b": "dunya",
+   "k": [
+    34.3841,
+    109.2785
+   ]
+  },
+  {
+   "i": "angkor",
+   "ad": {
+    "tr": "Angkor",
+    "en": "Angkor"
+   },
+   "yer": {
+    "tr": "Kamboçya",
+    "en": "Cambodia"
+   },
+   "d": {
+    "tr": "Khmer",
+    "en": "Khmer"
+   },
+   "b": "dunya",
+   "k": [
+    13.4125,
+    103.867
+   ]
+  },
+  {
+   "i": "borobudur",
+   "ad": {
+    "tr": "Borobudur",
+    "en": "Borobudur"
+   },
+   "yer": {
+    "tr": "Endonezya",
+    "en": "Indonesia"
+   },
+   "d": {
+    "tr": "Şailendra",
+    "en": "Shailendra"
+   },
+   "b": "dunya",
+   "k": [
+    -7.6079,
+    110.2038
+   ]
+  },
+  {
+   "i": "teotihuacan",
+   "ad": {
+    "tr": "Teotihuacan",
+    "en": "Teotihuacan"
+   },
+   "yer": {
+    "tr": "Meksika",
+    "en": "Mexico"
+   },
+   "d": {
+    "tr": "Klasik Mezoamerika",
+    "en": "Classic Mesoamerican"
+   },
+   "b": "dunya",
+   "k": [
+    19.6925,
+    -98.8438
+   ]
+  },
+  {
+   "i": "chichen-itza",
+   "ad": {
+    "tr": "Chichén Itzá",
+    "en": "Chichén Itzá"
+   },
+   "yer": {
+    "tr": "Meksika",
+    "en": "Mexico"
+   },
+   "d": {
+    "tr": "Maya",
+    "en": "Maya"
+   },
+   "b": "dunya",
+   "k": [
+    20.6843,
+    -88.5678
+   ]
+  },
+  {
+   "i": "machu-picchu",
+   "ad": {
+    "tr": "Machu Picchu",
+    "en": "Machu Picchu"
+   },
+   "yer": {
+    "tr": "Peru",
+    "en": "Peru"
+   },
+   "d": {
+    "tr": "İnka",
+    "en": "Inca"
+   },
+   "b": "dunya",
+   "k": [
+    -13.1631,
+    -72.545
+   ]
+  },
+  {
+   "i": "buyuk-zimbabve",
+   "ad": {
+    "tr": "Büyük Zimbabve",
+    "en": "Great Zimbabwe"
+   },
+   "yer": {
+    "tr": "Zimbabve",
+    "en": "Zimbabwe"
+   },
+   "d": {
+    "tr": "Ortaçağ",
+    "en": "Medieval"
+   },
+   "b": "dunya",
+   "k": [
+    -20.2675,
+    30.9339
+   ]
+  }
+ ]
+}
