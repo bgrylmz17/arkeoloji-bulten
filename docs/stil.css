@@ -603,7 +603,7 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 .ozet-kart small { color: var(--soluk); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* 1.14 — 5 sekmeli alt bar, Arkix Özel sayfası */
-#sekmeler { grid-template-columns: repeat(5, 1fr); width: min(460px, calc(100vw - 24px)); }
+#sekmeler { grid-template-columns: repeat(4, 1fr); width: min(400px, calc(100vw - 24px)); }
 #sekmeler a span { font-size: .66rem; }
 .ozel-sayfa { display: grid; gap: 14px; margin: 12px 16px; }
 .ozel-buyuk { display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--cizgi); background: var(--kagit-2); color: inherit; text-decoration: none; }
@@ -1162,3 +1162,23 @@ button.cekmece-grup i { font-style: normal; transition: transform .15s; } button
 .df-tarih { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; font-size: 14px; }
 .df-tarih input { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--cizgi, #ccc); background: transparent; color: inherit; }
 .df-not { margin-top: 18px; text-align: center; }
+
+/* ---------------------------------------------------------------- Keşfet (kesfet.js) ve başlıktaki çan */
+#can-ac { position: relative; display: grid; place-items: center; color: inherit; }
+#can-ac .rozet { position: absolute; top: 2px; right: 0; background: var(--okr); color: #fff; font-size: 0.62rem; font-weight: 700; border-radius: 9px; padding: 1px 5px; min-width: 18px; text-align: center; }
+.ks-sayfa { padding: 8px 16px 110px; }
+.ks-sayfa > .aciklama { margin: 4px 0 14px; }
+.ks-izgara { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ks-kutu { display: flex; flex-direction: column; gap: 2px; min-height: 128px; padding: 14px; border-radius: 16px; background: var(--kagit-2);
+  border: 1px solid var(--cizgi); color: inherit; text-decoration: none; }
+.ks-kutu.genis { grid-column: 1 / -1; min-height: 0; }
+.ks-kutu b { font-size: 1rem; margin-top: 8px; }
+.ks-kutu small { color: var(--soluk); font-size: 13px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ks-ust { display: flex; justify-content: space-between; align-items: flex-start; }
+.ks-ikon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--okr-zemin); color: var(--okr); }
+.ks-ikon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ks-yeni { font-size: 10.5px; font-weight: 800; color: #fff; background: var(--okr); border-radius: 99px; padding: 2px 7px; }
+details.gelismis > summary { list-style: none; cursor: pointer; }
+details.gelismis > summary::-webkit-details-marker { display: none; }
+details.gelismis > summary h3::after { content: " ›"; }
+details.gelismis[open] > summary h3::after { content: " ⌄"; }

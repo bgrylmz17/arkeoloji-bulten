@@ -1,9 +1,8 @@
-/* Arkix — sol yan menü (≡): profil, takip, kitaplık bölümleri, ayarlar, geri bildirim, yönetim. Ana gezinme alttaki bardadır. */
+/* Arkix — sol yan menü (≡): profil, ayarlar, geri bildirim, yönetim. İçerik alttaki sekmelerde (Kitaplık, Keşfet); burada kopyası yok. */
 function cekmeceAc() {
   const c = $("#cekmece"), p = $("#cekmece-perde");
   const girdi = typeof H !== "undefined" && H.kullanici;
   const ad = girdi ? hesapAdi() : tx("Giriş yap ya da hesap oluştur");
-  const takipYeni = typeof takipYeniSayisi === "function" ? takipYeniSayisi() : 0;
   const yonetici = typeof yoneticiMi === "function" && yoneticiMi();
   const kapali = D.menuKapali || {};   // açılıp kapanan menü başlıkları
   const satir = (href, metin, sag = "", ek = "") => `<a class="cekmece-satir" href="${href}"${ek}><span>${metin}</span>${sag !== "" ? `<small>${sag}</small>` : ""}<i>›</i></a>`;
@@ -14,20 +13,6 @@ function cekmeceAc() {
       <button class="cekmece-grup" data-grup="profil" aria-expanded="${!kapali.profil}"><span>${tx("Profilim")}</span><i>▾</i></button>
       <div class="cekmece-grup-ic"${kapali.profil ? " hidden" : ""}>
       ${satir("#profilim", tx("Araştırmacı profilim"), typeof arastirmaciAl === "function" && arastirmaciAl() ? "🎓" : "")}
-      ${satir("#takip", tx("Takip ettiklerim"), takipYeni ? tx("{n} yeni", { n: takipYeni }) : String((D.takip || []).length))}
-      ${satir("#favoriler", tx("Favoriler"), D.fav.length)}
-      ${satir("#notlar", tx("Notlu kayıtlar"), Object.keys(D.notlar).length)}
-      ${satir("#kitaplik", tx("Konular"), D.konular.length)}
-      ${satir("#kaynakca", tx("Kaynakçam (APA 7)"), D.kaynakca.length)}
-      ${satir("#pdfler", tx("PDF arşivim"))}
-      </div>
-      <button class="cekmece-grup" data-grup="kesfet" aria-expanded="${!kapali.kesfet}"><span>${tx("Keşfet")}</span><i>▾</i></button>
-      <div class="cekmece-grup-ic"${kapali.kesfet ? " hidden" : ""}>
-      ${satir("#ozel", tx("Etkinlikler"))}
-      ${satir("#ozel/kazi", tx("Kazı duyuruları"))}
-      ${satir("#dinle", tx("Hikâyeler"))}
-      ${satir("#defter", tx("Ören Yeri Defteri"), typeof defterSayac === "function" && DF.alanlar ? defterSayac(D.defter, DF.alanlar).gidilen || "" : "")}
-      ${satir("#oyunlar", tx("Oyunlar"))}
       ${yonetici ? `
       </div>
       <button class="cekmece-grup" data-grup="yonetim" aria-expanded="${!kapali.yonetim}"><span>${tx("Yönetim")}</span><i>▾</i></button>

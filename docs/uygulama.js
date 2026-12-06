@@ -5,7 +5,7 @@
  */
 "use strict";
 
-const SURUM = "1.40.0";
+const SURUM = "1.41.0";
 const DEPO_ANAHTARI = "harrix-bulten";
 const TURLER = ["Makale", "Tez", "Haber", "Rapor"];
 // Ekranda görünen adlar (dil değişince sayfa yeniden yüklenir, bu sabitler yeni dille kurulur)
@@ -420,12 +420,10 @@ function sayfaBugun() {
     ${VERI.guncelleme ? `<button class="katman-kart" id="anlat-ac" aria-label="${tx("Günün Katmanları")}">
       <span class="katman-simge" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <span class="katman-yazi"><b>${tx("Günün Katmanları")}</b><small>${tx("Dünün {n} önemli gelişmesi, katman katman · dinle", { n: Math.max(1, sabahOzeti().oneCikanlar.length) })}</small></span><i class="katman-ok">›</i></button>` : ""}
-    <a class="oyun-serit" href="#oyunlar"><span class="oyun-serit-tas"><i>K</i><i>A</i><i>Z</i></span><span><b>${tx("Günün oyunları")}</b><small>${tx("Kelime Kazısı · Kazı Başı · Katman Sırala")}</small></span><i class="katman-ok">›</i></a>
     <p class="ozet">${!VERI.guncelleme ? tx("Bülten henüz ilk kez toplanmadı.") : yeni.length
       ? tx("Son bakışınızdan beri {b}{n} yeni kayıt{/b} geldi.", { n: yeni.length, b: "<b>", "/b": "</b>" })
       : tx("Son iki günde {n} kayıt toplandı.", { n: son.length })}${VERI.guncelleme ? " " + tx("Bülten {saat} güncellendi.", { saat: esc(saatYaz(VERI.guncelleme)) }) : ""}
-      <a href="#ozet">${tx("Özete git")} ›</a></p>
-    ${kurulumIpucuHtml()}`;
+      <a href="#ozet">${tx("Özete git")} ›</a></p>`;
   const liste = (yeni.length ? yeni : son).slice(0, 80);
   $("#sayfa").innerHTML = ust + (liste.length ? tabakalarHtml(liste)
     : bosHtml(tx("Henüz kayıt yok"), tx("Bülten ilk kez toplanıyor olabilir; birkaç dakika sonra yeniden bakın.")));
@@ -1527,9 +1525,6 @@ function sayfaAyarlar() {
         ${SES.turkceSesler().map(v => `<option value="${esc(v.voiceURI)}">${esc(v.name)}</option>`).join("")}</select></label>` : ""}
       <button class="satir" id="ses-dene">${tx("Sesi dene")}<span class="sag">${esc(SES.sesAdi() || tx("Türkçe ses yok"))}</span></button>
     </div><p class="aciklama">${tx("“Dünün özeti” doğal bir insan sesiyle (Microsoft Emel) hazır gelir. Haberler ve diğer metinler telefonun en doğal Türkçe sesiyle okunur; “Otomatik” en iyisini seçer (Edge’de “Emel Online (Natural)”, iPhone’da Yelda Gelişmiş). Türkçe ses yoksa telefonun ayarlarından (Android: Metin okuma çıkışı; iPhone: Erişilebilirlik › Seslendirilen İçerik › Sesler) Türkçe ses indirin. Ekran kapanınca okuma çoğu telefonda durur.")}</p></div>` : ""}
-    <div class="grup"><h3>${tx("Literatür araması")}</h3><div class="kutu">
-      <label class="satir">${tx("OpenAlex anahtarı")}<input id="oa-anahtar" type="password" autocomplete="off" placeholder="${tx("isteğe bağlı")}" value="${esc(D.oaAnahtar)}" style="max-width:55%"></label>
-    </div><p class="aciklama">${tx("Tüm literatür araması anahtarsız da çalışır, ama OpenAlex yoğun saatlerde anahtarsız aramaları durdurabiliyor. openalex.org'dan ücretsiz alınan anahtarı buraya yazarsanız arama kesintisiz olur. Anahtar yalnız bu telefonda saklanır.")}</p></div>
     <div class="grup"><h3>${tx("Bildirimler")}</h3><div class="kutu">
       <label class="satir">${tx("Yeni kayıt gelince haber ver")}<input type="checkbox" class="anahtar" id="bildirim-ac" ${D.bildirim && bildirimDestek && Notification.permission === "granted" ? "checked" : ""} ${bildirimDestek ? "" : "disabled"}></label>
     </div><p class="aciklama">${bildirimDestek
@@ -1545,6 +1540,10 @@ function sayfaAyarlar() {
       <label class="satir" style="cursor:pointer">${tx("Yedeği içe aktar")}<input type="file" id="yedek-yukle" accept="application/json,.json" hidden></label>
     </div><p class="aciklama">${tx("Favoriler, konular, notlar ve kaynakça yalnızca bu telefonda tutulur. Telefon değiştirirken yedeği dışa aktarıp yenisine yükleyin.")}</p></div>
     ${typeof toplulukGrubuHtml === "function" ? toplulukGrubuHtml() : ""}
+    <details class="grup gelismis"><summary><h3>${tx("Gelişmiş")}</h3></summary>
+    <div class="grup"><h3>${tx("Literatür araması")}</h3><div class="kutu">
+      <label class="satir">${tx("OpenAlex anahtarı")}<input id="oa-anahtar" type="password" autocomplete="off" placeholder="${tx("isteğe bağlı")}" value="${esc(D.oaAnahtar)}" style="max-width:55%"></label>
+    </div><p class="aciklama">${tx("Tüm literatür araması anahtarsız da çalışır, ama OpenAlex yoğun saatlerde anahtarsız aramaları durdurabiliyor. openalex.org'dan ücretsiz alınan anahtarı buraya yazarsanız arama kesintisiz olur. Anahtar yalnız bu telefonda saklanır.")}</p></div></details>
     <div class="grup"><h3>${tx("Hakkında")}</h3><div class="kutu">
       <div class="satir">${tx("Arkix")}<span class="sag">${SURUM}</span></div>
       <a class="satir" style="color:inherit" href="mailto:harrixapp@gmail.com?subject=${encodeURIComponent("Harrix Bülten")}">${tx("Destek ve iletişim")}<span class="sag">harrixapp@gmail.com</span></a>
@@ -1768,9 +1767,9 @@ function dilSeciciBagla(kok) {
 /* index.html'deki sabit yazılar (sekmeler, düğme etiketleri) */
 function statikCevir() {
   document.documentElement.lang = DIL;
-  const ad = { bugun: "Bugün", akis: "Ara", ozel: "Duyurular", ozet: "Bildirimler", kitaplik: "Kitaplık" };
+  const ad = { bugun: "Bugün", akis: "Ara", kesfet: "Keşfet", kitaplik: "Kitaplık" };
   document.querySelectorAll("#sekmeler [data-sekme]").forEach(a => { const sp = a.querySelector("span"); if (sp) sp.textContent = tx(ad[a.dataset.sekme]); });
-  const etiket = { "#geri": "Geri", "#menu-ac": "Menü", "#bildir-ac": "Bildir", "#sekmeler": "Bölümler" };
+  const etiket = { "#geri": "Geri", "#menu-ac": "Menü", "#can-ac": "Bildirimler", "#bildir-ac": "Bildir", "#sekmeler": "Bölümler" };
   for (const [sec, m] of Object.entries(etiket)) { const el = $(sec); if (el) el.setAttribute("aria-label", tx(m)); }
 }
 
@@ -1802,9 +1801,9 @@ function kaydirmaBagla() {
 /* ---------------------------------------------------------------- yönlendirme */
 const UST = { bugun: tx("Bugün"), ozet: tx("Bildirimler"), ozel: "Arkix Özel", akis: tx("Ara"), kitaplik: tx("Harrix Kitaplık"), ayarlar: tx("Ayarlar"), giris: tx("Giriş"),
   favoriler: tx("Favoriler"), notlar: tx("Notlu kayıtlar"), kaynakca: tx("Kaynakçam"), durum: tx("Kaynakların durumu"), ara: tx("Ara"), konu: tx("Konu"), k: "",
-  sozler: tx("Arkeoloji sözleri"), pdfler: tx("PDF arşivim"), yasal: tx("Koşullar ve KVKK"), yonetim: tx("Yönetim paneli"), ozel: tx("Duyurular"), takip: tx("Takip ettiklerim"), profilim: tx("Araştırmacı profilim"), ayril: tx("E-posta özeti"), oyunlar: tx("Oyunlar"), oyun: tx("Oyunlar"), dinle: tx("Hikâyeler"), defter: tx("Ören Yeri Defteri") };
+  sozler: tx("Arkeoloji sözleri"), pdfler: tx("PDF arşivim"), yasal: tx("Koşullar ve KVKK"), yonetim: tx("Yönetim paneli"), ozel: tx("Duyurular"), takip: tx("Takip ettiklerim"), profilim: tx("Araştırmacı profilim"), ayril: tx("E-posta özeti"), oyunlar: tx("Oyunlar"), oyun: tx("Oyunlar"), dinle: tx("Hikâyeler"), defter: tx("Ören Yeri Defteri"), kesfet: tx("Keşfet") };
 const ALT_SAYFA = { giris: null, favoriler: "kitaplik", notlar: "kitaplik", kaynakca: "kitaplik", konu: "kitaplik", durum: null, k: null, ara: "akis",
-  sozler: "kitaplik", pdfler: "kitaplik", yasal: null, yonetim: null, takip: null, ayarlar: null, ayril: null, oyunlar: null, oyun: null, dinle: null, defter: null };
+  sozler: "kitaplik", pdfler: "kitaplik", yasal: null, yonetim: null, takip: null, ayarlar: null, ayril: null, oyunlar: "kesfet", oyun: "kesfet", dinle: "kesfet", defter: "kesfet", ozel: "kesfet", ozet: null };
 let sonSekme = "bugun";
 
 function rota(kaydirmayiKoru) {
@@ -1820,6 +1819,7 @@ function rota(kaydirmayiKoru) {
   $("#geri").hidden = !(ad in ALT_SAYFA);
   $("#baslik").textContent = UST[ad] ?? tx("Bülten");
   $("#menu-ac").hidden = ad in ALT_SAYFA;
+  $("#can-ac").hidden = ad in ALT_SAYFA;
   levhaKapat();
   if (ad === "bugun") sayfaBugun();
   else if (ad === "ozet") sayfaOzet();
@@ -1848,6 +1848,7 @@ function rota(kaydirmayiKoru) {
   else if (ad === "takip") { if (typeof sayfaTakip === "function") sayfaTakip(); else location.replace("#kitaplik"); }
   else if (ad === "yonetim") { if (typeof sayfaYonetim === "function") sayfaYonetim(); else location.replace("#ayarlar"); }
   else if (ad === "k") sayfaAyrinti(arg);
+  else if (ad === "kesfet") { if (typeof sayfaKesfet === "function") sayfaKesfet(); else location.replace("#bugun"); }
   else if (ad === "defter") { if (typeof sayfaDefter === "function") sayfaDefter(); else location.replace("#bugun"); }
   else if (ad === "dinle") { if (typeof sayfaDinle === "function") sayfaDinle(arg); else location.replace("#bugun"); }
   else if (ad === "oyunlar" && typeof sayfaOyunlar === "function") sayfaOyunlar();
@@ -1886,8 +1887,9 @@ window.acilisBitti = new Promise(r => { window.acilisBittiCoz = r; });   // aç�
   const bekle = new Promise(r => setTimeout(r, sure));
   await Promise.all([veriYukle(true), sozleriYukle(), bekle, window.GUNLUK ? GUNLUK.yukle() : null, typeof hikayeYukle === "function" ? hikayeYukle() : null, typeof defterYukle === "function" ? defterYukle() : null]);
   temaUygula();   // günün görseli veri gelince
-  // ilk açılışta bir kez giriş ekranını göster (isteyen "Giriş yapmadan devam et" der)
-  if (!D.girisSoruldu && !D.uid && window.FIREBASE_AYAR && window.FIREBASE_AYAR.apiKey) {
+  D.acilisSayisi = (D.acilisSayisi || 0) + 1; kaydet();
+  // ikinci açılışta bir kez giriş ekranını göster (isteyen "Giriş yapmadan devam et" der); ilk açılış sade kalsın
+  if (D.acilisSayisi >= 2 && !D.girisSoruldu && !D.uid && window.FIREBASE_AYAR && window.FIREBASE_AYAR.apiKey) {
     D.girisSoruldu = true; kaydet();
     history.replaceState(null, "", "#bugun"); location.hash = "#giris";
   }
@@ -1902,8 +1904,9 @@ window.acilisBitti = new Promise(r => { window.acilisBittiCoz = r; });   // aç�
   if (!GOMULU && typeof tanitimGoster === "function" && (D.tanitimGoruldu || 0) < TANITIM_SURUM) {
     await tanitimGoster(); D.tanitimGoruldu = TANITIM_SURUM; kaydet();
   }
-  if (!GOMULU) await kontrastSorusu();
-  if (!GOMULU) await kurulumPenceresi();
+  // yüksek kontrast Ayarlar › Görünüm'de; ilk açılışta sorulmaz
+  if (!GOMULU && D.acilisSayisi >= 2) await kurulumPenceresi();
+  if (!D.gunlukGun && window.GUNLUK) { D.gunlukGun = GUNLUK.gunAnahtari(); kaydet(); }   // ilk gün açılış kartı yok
   if (window.GUNLUK && !GOMULU) await GUNLUK.acilis({ baslik: tx("Günün Ören Yeri"), dugme: tx("Bugüne başla") }, D.gunlukGun, g => { D.gunlukGun = g; kaydet(); });
   window.acilisBittiCoz();
   if (!GOMULU && typeof epostaSorusuKontrol === "function") setTimeout(epostaSorusuKontrol, 1200);

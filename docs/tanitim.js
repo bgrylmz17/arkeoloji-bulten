@@ -7,13 +7,13 @@ const TANITIM = [
   { ikon: "☀", baslik: "Bugün",
     metin: "En üstte Günün Ören Yeri var; dokununca kısa bir bilgi açılır. Son dakika, birden çok sitede birden çıkan haberleri gösterir. Dünün özetini “Dinle” ile sesli dinleyebilirsin. Aşağıda yeni kayıtlar, kazı tabakaları gibi gün gün dizilir." },
   { ikon: "🔎", baslik: "Tez ve makale arama",
-    metin: "Yayınlar sekmesinde “Bülten” son günlerin kayıtlarıdır. “Tüm literatür”e geçince bütün yıllardaki makale, tez ve kitaplarda ararsın (OpenAlex). Türü “Tez” yap, dönem seç ya da yalnız açık erişimlileri göster. Türkçe yazman yeter; arama terimlerini İngilizceye de genişletir." },
+    metin: "Ara sekmesinde “Bülten” son günlerin kayıtlarıdır. “Tüm literatür”e geçince bütün yıllardaki makale, tez ve kitaplarda ararsın (OpenAlex). Türü “Tez” yap, dönem seç ya da yalnız açık erişimlileri göster. Türkçe yazman yeter; arama terimlerini İngilizceye de genişletir." },
   { ikon: "📡", baslik: "Takip et",
     metin: "Bir kaydın altındaki “Takip et” ile o yazarı, dergiyi ya da dönemi takibe al. Kitaplık › Takip ettiklerim'den anahtar kelime de ekleyebilirsin (ör. obsidyen, Kızılin). Uyan yeni kayıtlar Bugün sayfasının başında sayılır." },
   { ikon: "📚", baslik: "Kitaplık ve kaynakça",
     metin: "Bir kaydı sola kaydırınca favorilere girer. “Konuya ekle” ile tez bölümlerine göre klasör kurarsın. Kaynakçan APA 7'ye göre kendiliğinden dizilir; RIS ya da BibTeX olarak alabilirsin. Açık erişimli PDF'leri arşivine indirip internetsiz okursun." },
-  { ikon: "💬", baslik: "Yorum yap, bildir",
-    metin: "Giriş yapınca kayıtların altına yorum yazabilirsin; uzmanların yorumunda rozet görünür. Arkeolojiyle ilgisiz ya da hatalı bir kayıt görürsen kaydın altındaki “Bildir”e ya da üst çubuktaki bayrağa dokun. Bülteni birlikte temizliyoruz." },
+  { ikon: "🧭", baslik: "Keşfet",
+    metin: "Keşfet sekmesinde her gün yeni bir sesli hikâye, gezdiğin ören yerlerini damgaladığın Ören Yeri Defteri, oyunlar, etkinlikler ve kazı duyuruları var. Yeni bildirimler sağ üstteki çanda; hatalı bir kaydı bayrakla bildirebilirsin." },
 ];
 
 function tanitimGoster() {

@@ -147,7 +147,7 @@ async function unvanLevhasi() {
 async function ziyaretSay() {
   try {
     const g = typeof oyunGunu === "function" ? oyunGunu() : new Date().toISOString().slice(0, 10);
-    if (D.ziyaretGun === g || H.yok) return;
+    if (D.ziyaretGun === g || H.yok || (typeof GOMULU !== "undefined" && GOMULU)) return;   // gömülüde native uygulama zaten saydı
     const { fs } = await firebaseYukle();
     const ref = fs.doc(H.db, "ziyaret", g), kur = typeof kurulu === "function" && kurulu() ? 1 : 0;
     await fs.runTransaction(H.db, async t => {
@@ -366,7 +366,7 @@ async function epostaSorusuKontrol() {
       lv.querySelector("#es-evet").onclick = () => karar(true);
       lv.querySelector("#es-hayir").onclick = () => karar(false);
     });
-  } else if (!D.ozetDavet) {
+  } else if (!D.ozetDavet && (D.acilisSayisi || 0) >= 3) {
     D.ozetDavet = true; kaydet();
     epostaSorusuAcik = true;
     levhaAc(`<div class="eposta-soru"><div class="eposta-soru-ikon">✉️</div><h3>${tx("Haftalık özet ister misin?")}</h3>
@@ -413,11 +413,12 @@ async function istatistikHtml(kutu) {
     ...["kelime", "kazi", "sirala", "meydan"].flatMap(o => [say(fs.query(k("skorlar"), fs.where("oyun_gun", "==", `${o}_${g}`))), say(fs.query(k("skorlar"), fs.where("oyun_hafta", "==", `${o}_${h}`)))]),
   ]);
   const bugun = ziyaret.find(z => z.gun === g) || { n: 0, k: 0 };
-  const top = n => ziyaret.slice(0, n).reduce((a, z) => a + (z.n || 0), 0);
+  const sinir = oyunGunu(new Date(Date.now() - 6 * 864e5));   // bugün dahil son 7 takvim günü (boş günler sayılmaz, atlanmaz)
+  const top = () => ziyaret.filter(z => z.gun >= sinir && z.gun <= g).reduce((a, z) => a + (z.n || 0), 0);
   const enCok = Math.max(1, ...ziyaret.map(z => z.n || 0));
   const kart = (deger, ad, git) => `<${git ? `a href="${git}"` : "div"} class="ist-kart"><b>${esc(String(deger))}</b><small>${ad}</small></${git ? "a" : "div"}>`;
   kutu.innerHTML = `<div class="ist-izgara">
-      ${kart(bugun.n || 0, tx("Bugün açan cihaz"))}${kart(top(7), tx("Son 7 gün (cihaz-gün)"))}${kart(bugun.k || 0, tx("Bugün uygulamadan açan"))}
+      ${kart(bugun.n || 0, tx("Bugün açan cihaz"))}${kart(top(), tx("Son 7 gün (cihaz-gün)"))}${kart(bugun.k || 0, tx("Bugün uygulamadan açan"))}
       ${kart(kullanici, tx("Kayıtlı hesap"))}${kart(uye, tx("Profili olan üye"))}${kart((VERI.kayitlar || []).length, tx("Bültendeki kayıt"))}
       ${kart(yorum, tx("Yorum (toplam)"))}${kart(yorumHafta, tx("Yorum (7 gün)"))}${kart(geri, tx("Yeni geri bildirim"))}
       ${kart(sikayet, tx("Şikâyet"))}${kart(duyuru, tx("Bekleyen duyuru"))}${kart(unvanT, tx("Ünvan talebi"))}

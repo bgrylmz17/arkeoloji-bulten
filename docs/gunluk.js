@@ -81,5 +81,5 @@
     });
   }
 
-  window.GUNLUK = { yukle, bugun, zemin, kahramanHtml, acilis };
+  window.GUNLUK = { yukle, bugun, zemin, kahramanHtml, acilis, gunAnahtari };
 })();
