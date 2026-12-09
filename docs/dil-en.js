@@ -1,6 +1,8 @@
 /* İngilizce karşılıklar (web sürümü). Anahtar: koddaki Türkçe metin (tx("…") içindeki), birebir aynı.
  * Eksikleri bulmak için: python3 ceviri-denetle.py */
 const EN = {
+ "Bu cihazdan oynat": "Play from this device",
+ "Dosya yüklenmez, yalnız bu cihazda oynatılır. Oynatıcıyı ve hızları denemek için.": "The file is not uploaded; it only plays on this device. For trying the player and speeds.",
  "10 saniye geri": "Back 10 seconds",
  "10 saniye ileri": "Forward 10 seconds",
  "Depolama açılamadı": "Could not open storage",

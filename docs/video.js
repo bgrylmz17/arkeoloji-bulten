@@ -81,7 +81,21 @@ async function storageYukle() {
 }
 const mbYazi = b => (b / 1048576).toLocaleString(DIL === "en" ? "en-GB" : "tr-TR", { maximumFractionDigits: 1 }) + " MB";
 
+let yerelAdres = null;   // "Bu cihazdan oynat": seçilen dosyanın blob adresi (yeni seçimde bırakılır)
+
 async function videoYonetimHtml(kutu) {
+  kutu.innerHTML = `<div class="yon-kart" style="margin:16px 16px 12px"><p class="yon-ust"><b>${tx("Bu cihazdan oynat")}</b></p>
+      <p class="aciklama">${tx("Dosya yüklenmez, yalnız bu cihazda oynatılır. Oynatıcıyı ve hızları denemek için.")}</p>
+      <label class="satir">${tx("Video seç")} <input type="file" id="vid-yerel" accept="video/*"></label><div class="vid-yer" id="vid-yerel-yer"></div></div>
+    <div id="vid-depo"><p class="aciklama" style="margin:16px">${tx("Yükleniyor…")}</p></div>`;
+  $("#vid-yerel", kutu).onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    if (yerelAdres) URL.revokeObjectURL(yerelAdres);
+    yerelAdres = URL.createObjectURL(f);
+    const yer = $("#vid-yerel-yer", kutu); yer.innerHTML = "";
+    yer.appendChild(videoOynatici(yerelAdres, f.name.replace(/\.[^.]+$/, "")));
+  };
+  kutu = $("#vid-depo", kutu);
   let st, depo;
   try { ({ st, depo } = await storageYukle()); }
   catch (e) { kutu.innerHTML = bosHtml(tx("Depolama açılamadı"), esc(e.message || "")); return; }
