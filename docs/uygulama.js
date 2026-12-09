@@ -5,7 +5,7 @@
  */
 "use strict";
 
-const SURUM = "1.42.1";
+const SURUM = "1.42.2";
 const DEPO_ANAHTARI = "harrix-bulten";
 const TURLER = ["Makale", "Tez", "Haber", "Rapor"];
 // Ekranda görünen adlar (dil değişince sayfa yeniden yüklenir, bu sabitler yeni dille kurulur)
@@ -454,6 +454,19 @@ function bosHtml(baslik, metin, dugme) {
 const S = { tur: "", donem: "", dal: "", dil: "", arama: "", kitaplik: "fav", mod: "bulten" };
 let gosterilecek = 60;
 
+/* 1.43: Bugün'deki tür süzgeci (haber ile makale iç içe karışık görünüyordu). Seçim oturum boyunca kalır. */
+let bugunTur = "";
+const BUGUN_TURLER = ["Haber", "Makale", "Tez", "Kitap", "Rapor"];
+const bugunTuru = r => r.k || "Haber";
+function bugunSuzgecHtml(liste) {
+  const say = {};
+  for (const r of liste) say[bugunTuru(r)] = (say[bugunTuru(r)] || 0) + 1;
+  const turler = BUGUN_TURLER.filter(k => say[k]).concat(Object.keys(say).filter(k => !BUGUN_TURLER.includes(k)));
+  if (turler.length < 2) return "";
+  return `<div class="suzgec bugun-suzgec" role="group" aria-label="${tx("Tür")}">${[["", tx("Tümü"), liste.length], ...turler.map(k => [k, TUR_COGUL[k] || turAdi(k), say[k]])]
+    .map(([k, ad, n]) => `<button class="cip" data-bugun-tur="${esc(k)}" aria-pressed="${bugunTur === k}">${esc(ad)}<span class="cip-sayi">${n}</span></button>`).join("")}</div>`;
+}
+
 /* Günün Ören Yeri + Günün Hikâyesi tek kart: fotoğraf üstte, hikâye şeridi altta */
 function gununKartiHtml() {
   const kahraman = window.GUNLUK ? GUNLUK.kahramanHtml({ baslik: tx("Günün Ören Yeri") }) : "";
@@ -483,8 +496,16 @@ function sayfaBugun() {
       : tx("Son iki günde {n} kayıt toplandı.", { n: son.length })}${VERI.guncelleme ? " " + tx("Bülten {saat} güncellendi.", { saat: esc(saatYaz(VERI.guncelleme)) }) : ""}
       <a href="#ozet">${tx("Özete git")} ›</a></p>`;
   const liste = (yeni.length ? yeni : son).slice(0, 80);
-  $("#sayfa").innerHTML = ust + (liste.length ? tabakalarHtml(liste)
+  if (bugunTur && !liste.some(r => bugunTuru(r) === bugunTur)) bugunTur = "";
+  const suzulmus = () => bugunTur ? liste.filter(r => bugunTuru(r) === bugunTur) : liste;
+  $("#sayfa").innerHTML = ust + (liste.length ? bugunSuzgecHtml(liste) + `<div id="bugun-liste">${tabakalarHtml(suzulmus())}</div>`
     : bosHtml(tx("Henüz kayıt yok"), tx("Bülten ilk kez toplanıyor olabilir; birkaç dakika sonra yeniden bakın.")));
+  document.querySelectorAll("[data-bugun-tur]").forEach(b => b.onclick = () => {
+    bugunTur = b.dataset.bugunTur;
+    document.querySelectorAll("[data-bugun-tur]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    $("#bugun-liste").innerHTML = tabakalarHtml(suzulmus());
+    kaydirmaBagla(); reklamlariDoldur();
+  });
   if (typeof havaBaslat === "function") havaBaslat();
   const anlat = $("#anlat-ac"); if (anlat) anlat.onclick = gunuAnlat;
   if (typeof hikayeKartiBagla === "function") hikayeKartiBagla($("#sayfa"));

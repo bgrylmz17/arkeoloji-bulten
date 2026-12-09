@@ -177,6 +177,9 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 .suzgec::-webkit-scrollbar { display: none; }
 .cip { flex: none; border: 1px solid var(--cizgi); background: var(--kagit-2); border-radius: 18px; padding: 7px 13px; font-size: 0.86rem; cursor: pointer; white-space: nowrap; min-height: 36px; }
 .cip[aria-pressed="true"] { background: var(--eylem); color: var(--eylem-yazi); border-color: var(--eylem); }
+.cip-sayi { margin-left: 6px; opacity: .6; font-variant-numeric: tabular-nums; }
+.bugun-suzgec { padding: 4px 12px 2px; }
+@media (min-width: 760px) { .bugun-suzgec { padding: 4px 16px 2px; } }
 .bolumlu { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin: 10px 16px 0; padding: 3px; background: var(--cizgi); border-radius: 10px; }
 .bolumlu button { border: 0; background: none; padding: 7px 4px; border-radius: 8px; font-size: 0.86rem; cursor: pointer; }
 .bolumlu button[aria-pressed="true"] { background: var(--kagit-2); font-weight: 650; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
