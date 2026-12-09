@@ -1,0 +1,16 @@
+rules_version = '2';
+// Firebase Storage kuralları (harrix-bulten). Firebase konsolu › Storage › Rules'a elle yapıştırılıp yayımlanır.
+// videolar/: yalnız yönetici (firestore.rules ve topluluk.js › ADMIN_EPOSTA ile aynı adres) okur, yükler, siler.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function yonetici() {
+      return request.auth != null && request.auth.token.email == "harrixapp@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
+    match /videolar/{dosya} {
+      allow read, delete: if yonetici();
+      allow create, update: if yonetici() && request.resource.contentType.matches('video/.*')
+        && request.resource.size < 600 * 1024 * 1024;
+    }
+  }
+}

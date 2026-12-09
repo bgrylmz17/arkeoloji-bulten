@@ -5,7 +5,7 @@
  */
 "use strict";
 
-const SURUM = "1.42.2";
+const SURUM = "1.43.0";
 const DEPO_ANAHTARI = "harrix-bulten";
 const TURLER = ["Makale", "Tez", "Haber", "Rapor"];
 // Ekranda görünen adlar (dil değişince sayfa yeniden yüklenir, bu sabitler yeni dille kurulur)
@@ -24,9 +24,30 @@ const kavramAdi = k => (DIL === "en" ? k.en || k.ad : k.ad);
 // "Dünün özeti" toplayıcının doğal (nöral) sesle hazırladığı MP3'ten çalınır (veri/ozet.mp3).
 // Diğer metinler cihazın en doğal Türkçe sesiyle okunur. Uzun metin cümle öbeklerine bölünür:
 // bazı tarayıcılar 15 saniyeyi aşan tek konuşmayı yarıda keser.
+/* Basılı tutma: kısa dokunuş tikla(), en az 350 ms basılı tutunca tut(), bırakınca birak() (video ve ses çubuğunda 2x).
+   Uzun basışta iOS'un büyüteç/menüsü çıkmasın diye CSS'te .basili-tut { -webkit-touch-callout: none; user-select: none; }. */
+function basiliTut(el, { tut, birak, tikla }) {
+  let zaman = null, tutuldu = false;
+  const bitir = e => {
+    if (zaman) { clearTimeout(zaman); zaman = null; if (e.type === "pointerup" && tikla) tikla(e); }
+    if (tutuldu) { tutuldu = false; birak(); }
+  };
+  el.classList.add("basili-tut");
+  el.addEventListener("pointerdown", e => {
+    if (e.button > 0) return;
+    zaman = setTimeout(() => { zaman = null; tutuldu = true; tut(); }, 350);
+  });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(t => el.addEventListener(t, bitir));
+  el.addEventListener("contextmenu", e => e.preventDefault());
+  el.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && tikla) { e.preventDefault(); tikla(e); } });
+}
+const HIZLAR = [1, 1.5, 2];   // ses çubuğu ve video oynatıcıdaki hız düğmesi sırası
+const hizYazi = h => String(h).replace(".", DIL === "en" ? "." : ",") + "x";
+
 const SES = {
   destek: "speechSynthesis" in window && "SpeechSynthesisUtterance" in window,
   parcalar: [], sira: 0, calisiyor: false, baslik: "", kusak: 0, calan: null,
+  hiz: 1, hizli: false,   // hiz: düğmeyle seçilen; hizli: "15 sn ileri"ye basılı tutulurken 2x
   turkceSesler() {
     try {
       // Önce bulut/nöral sesler (Edge: "Microsoft Emel Online (Natural)", Chrome: "Google Türkçe"), sonra
@@ -63,6 +84,7 @@ const SES = {
   mp3(adres, baslik, yedek, sec) {
     this.durdur(true);
     const k = ++this.kusak, a = new Audio(adres);
+    a.playbackRate = this.hiz; a.defaultPlaybackRate = this.hiz;
     this.calan = a; this.baslik = baslik || tx("Sesli okuma"); this.calisiyor = true;
     const dus = () => { if (k !== this.kusak) return; this.calan = null; if (yedek && this.destek) this.oku(yedek, baslik); else this.durdur(); };
     a.onended = () => { if (k === this.kusak) { if (sec && sec.bitti) sec.bitti(); this.durdur(); } };
@@ -84,7 +106,7 @@ const SES = {
     const m = this.parcalar[this.sira];
     if (m == null) { this.durdur(); return; }
     const u = new SpeechSynthesisUtterance(m);
-    u.lang = DIL === "en" ? "en-GB" : "tr-TR"; u.rate = D.sesHiz || 1;
+    u.lang = DIL === "en" ? "en-GB" : "tr-TR"; u.rate = Math.min(3, (D.sesHiz || 1) * this.hiz);
     const v = this.ses(); if (v) u.voice = v;
     u.onend = () => { if (kusak === this.kusak) { this.sira++; this.konus(kusak); } };
     u.onerror = e => { if (e.error !== "interrupted" && e.error !== "canceled" && kusak === this.kusak) { this.sira++; this.konus(kusak); } };
@@ -117,6 +139,20 @@ const SES = {
     if (speechSynthesis.paused) speechSynthesis.resume(); else speechSynthesis.pause(); this.cubuk();
   },
   atla() { if (this.calan) { this.durdur(); return; } this.oneGit(this.sira + 1); },
+  /* Hız düğmesi: 1x → 1,5x → 2x. Hazır mp3'te hemen; cihaz sesinde okunan öbek yeniden hızlı okunur. */
+  hizDegistir() {
+    this.hiz = HIZLAR[(HIZLAR.indexOf(this.hiz) + 1) % HIZLAR.length];
+    if (this.calan) { this.calan.playbackRate = this.hiz; this.calan.defaultPlaybackRate = this.hiz; }
+    else if (this.calisiyor && this.destek && !speechSynthesis.paused) this.oneGit(this.sira);
+    this.cubuk();
+  },
+  /* Basılı tutunca 2x (yalnız hazır mp3; cihaz sesi konuşurken hızını değiştiremez) */
+  hizliTut(acik) {
+    if (!this.calan) return;
+    this.hizli = acik;
+    this.calan.playbackRate = acik ? 2 : this.hiz;
+    const c = document.getElementById("ses-cubuk"); if (c) c.classList.toggle("hizli", acik);
+  },
   ilerleme() {
     const c = document.getElementById("ses-cubuk"); if (!c) return;
     const z = n => `${Math.floor(n / 60)}:${String(Math.floor(n % 60)).padStart(2, "0")}`;
@@ -137,7 +173,7 @@ const SES = {
     if (!c) {
       const ik = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
       c = document.createElement("div"); c.id = "ses-cubuk"; c.setAttribute("role", "region"); c.setAttribute("aria-label", tx("Sesli okuma"));
-      c.innerHTML = `<div class="ses-ust"><span class="ses-baslik"></span><span class="ses-sure"></span><button data-s="x" class="ses-kapat" aria-label="${tx("Durdur")}">${ik('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
+      c.innerHTML = `<div class="ses-ust"><span class="ses-baslik"></span><span class="ses-sure"></span><span class="ses-2x" aria-hidden="true">2x ▸▸</span><button data-s="h" class="ses-hiz" aria-label="${tx("Okuma hızı")}">1x</button><button data-s="x" class="ses-kapat" aria-label="${tx("Durdur")}">${ik('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
         <input type="range" class="ses-ilerle" min="0" max="1000" step="1" value="0" aria-label="${tx("Konum")}">
         <div class="ses-dugmeler">
           <button data-s="b" aria-label="${tx("Başa al")}">${ik('<path d="M6 5v14M19 5L9 12l10 7z"/>')}</button>
@@ -151,7 +187,8 @@ const SES = {
       c.querySelector('[data-s="x"]').onclick = () => this.durdur();
       c.querySelector('[data-s="b"]').onclick = () => this.basa();
       c.querySelector('[data-s="g"]').onclick = () => this.sar(-15);
-      c.querySelector('[data-s="i"]').onclick = () => this.sar(15);
+      basiliTut(c.querySelector('[data-s="i"]'), { tikla: () => this.sar(15), tut: () => this.hizliTut(true), birak: () => this.hizliTut(false) });
+      c.querySelector('[data-s="h"]').onclick = () => this.hizDegistir();
       c.querySelector(".ses-ilerle").onchange = e => {
         const o = Number(e.target.value) / 1000;
         if (this.calan) { if (this.calan.duration) this.calan.currentTime = o * this.calan.duration; }
@@ -160,6 +197,7 @@ const SES = {
       document.body.appendChild(c);
     }
     c.querySelector(".ses-baslik").textContent = this.baslik;
+    c.querySelector(".ses-hiz").textContent = hizYazi(this.hiz);
     const durgun = this.calan ? this.calan.paused : this.destek && speechSynthesis.paused;
     const d = c.querySelector('[data-s="d"]');
     d.innerHTML = durgun ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="dolu" d="M8 5l11 7-11 7z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="dolu" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
