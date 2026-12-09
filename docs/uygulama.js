@@ -5,7 +5,7 @@
  */
 "use strict";
 
-const SURUM = "1.42.0";
+const SURUM = "1.42.1";
 const DEPO_ANAHTARI = "harrix-bulten";
 const TURLER = ["Makale", "Tez", "Haber", "Rapor"];
 // Ekranda görünen adlar (dil değişince sayfa yeniden yüklenir, bu sabitler yeni dille kurulur)
@@ -384,7 +384,7 @@ function satirHtml(r, secenek = {}) {
   const alt = secenek.not ? D.notlar[r.i] : secenek.litAlt
     ? [yazar, (r.t || "").slice(0, 4), r.atif ? tx("{n} atıf", { n: r.atif }) : ""].filter(Boolean).join(" · ")
     : (yazar || (yabanciMi(r) && cevOzet(r) ? cevOzet(r) : r.o));
-  const etiketler = (r.e || []).filter(e => KAVRAM.has(e) && e !== "kazim").slice(0, 3)
+  const etiketler = (r.e || []).filter(e => KAVRAM.has(e) && e !== "kazim").slice(0, 2)
     .map(e => `<span class="etiket">${esc(kavramAdi(KAVRAM.get(e)))}</span>`).join("");
   const dil = yabanciMi(r) ? `<span class="dil" title="${esc(DIL_AD[kayitDili(r)] || kayitDili(r))}">${esc(kayitDili(r).toUpperCase())}</span>` : "";
   return `<li class="kayit${D.okundu[r.i] ? " okundu" : ""}${r.oz ? " ozel" : ""}" data-id="${esc(r.i)}">
