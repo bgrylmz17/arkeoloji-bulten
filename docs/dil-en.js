@@ -1,6 +1,13 @@
 /* İngilizce karşılıklar (web sürümü). Anahtar: koddaki Türkçe metin (tx("…") içindeki), birebir aynı.
  * Eksikleri bulmak için: python3 ceviri-denetle.py */
 const EN = {
+ "HARRIX SUNAR": "HARRIX PRESENTS",
+ "Toprak açıldı.": "The ground is open.",
+ "BUGÜNDEN İTİBAREN YAYINDA": "LIVE FROM TODAY",
+ "Arkeoloji haberleri, makaleler, tezler, kazı duyuruları, sesli hikâyeler, oyunlar ve Ören Yeri Defteri. Hepsi ücretsiz, hepsi tek yerde.": "Archaeology news, papers, theses, excavation calls, audio stories, games and the Site Journal. All free, all in one place.",
+ "yakında": "coming soon",
+ "Şimdilik ana ekrana ekleyip uygulama gibi kullanabilirsin.": "For now, add it to your home screen and use it like an app.",
+ "Keşfetmeye başla": "Start exploring",
  "Bu cihazdan oynat": "Play from this device",
  "Dosya yüklenmez, yalnız bu cihazda oynatılır. Oynatıcıyı ve hızları denemek için.": "The file is not uploaded; it only plays on this device. For trying the player and speeds.",
  "10 saniye geri": "Back 10 seconds",

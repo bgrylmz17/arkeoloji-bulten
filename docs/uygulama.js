@@ -5,7 +5,7 @@
  */
 "use strict";
 
-const SURUM = "1.43.1";
+const SURUM = "1.43.2";
 const DEPO_ANAHTARI = "harrix-bulten";
 const TURLER = ["Makale", "Tez", "Haber", "Rapor"];
 // Ekranda görünen adlar (dil değişince sayfa yeniden yüklenir, bu sabitler yeni dille kurulur)
@@ -2020,6 +2020,9 @@ window.acilisBitti = new Promise(r => { window.acilisBittiCoz = r; });   // aç�
   acilis.classList.add("bitti");
   setTimeout(() => acilis.remove(), 700);
   if (!GOMULU) await kvkkKapisi();   // gömülüde onay native uygulamada alındı
+  if (!GOMULU && !D.cikisGoruldu && typeof cikisZamani === "function" && cikisZamani()) {   // yayın haftası, bir kez
+    await cikisDuyurusu(); D.cikisGoruldu = true; kaydet();
+  }
   if (!GOMULU && !D.temaSecildi && typeof temaSecici === "function") {
     D.palet = await temaSecici(D.palet || "gobeklitepe", id => { D.palet = id; temaUygula(); });
     D.temaSecildi = true; kaydet(); temaUygula(); rota(true);
