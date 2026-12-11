@@ -5,7 +5,7 @@
  */
 "use strict";
 
-const SURUM = "1.43.2";
+const SURUM = "1.43.3";
 const DEPO_ANAHTARI = "harrix-bulten";
 const TURLER = ["Makale", "Tez", "Haber", "Rapor"];
 // Ekranda görünen adlar (dil değişince sayfa yeniden yüklenir, bu sabitler yeni dille kurulur)

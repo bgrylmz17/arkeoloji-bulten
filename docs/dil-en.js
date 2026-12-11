@@ -4,7 +4,7 @@ const EN = {
  "HARRIX SUNAR": "HARRIX PRESENTS",
  "Toprak açıldı.": "The ground is open.",
  "BUGÜNDEN İTİBAREN YAYINDA": "LIVE FROM TODAY",
- "Arkeoloji haberleri, makaleler, tezler, kazı duyuruları, sesli hikâyeler, oyunlar ve Ören Yeri Defteri. Hepsi ücretsiz, hepsi tek yerde.": "Archaeology news, papers, theses, excavation calls, audio stories, games and the Site Journal. All free, all in one place.",
+ "Arkeoloji haberleri, makaleler, tezler, kazı duyuruları, sesli hikâyeler, oyunlar ve Ören Yeri Defteri. Hepsi ücretsiz, hepsi tek yerde.": "Archaeology news, papers, theses, excavation notices, audio stories, games and the Site Logbook. All free, all in one place.",
  "yakında": "coming soon",
  "Şimdilik ana ekrana ekleyip uygulama gibi kullanabilirsin.": "For now, add it to your home screen and use it like an app.",
  "Keşfetmeye başla": "Start exploring",
