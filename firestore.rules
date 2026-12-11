@@ -74,6 +74,36 @@ service cloud.firestore {
         && request.resource.data.get('k', 0) in [resource.data.get('k', 0), resource.data.get('k', 0) + 1];
     }
 
+    // Trafik sayacı (topluluk.js › trafik): yalnız sayaç, kişisel veri yok. Her alan bir yazımda en çok 1 artar.
+    function eski(f) { return resource == null ? 0 : resource.data.get(f, 0); }
+    function bir(f) { return request.resource.data.get(f, 0) in [eski(f), eski(f) + 1]; }
+    match /trafik/{gun} {
+      allow read: if yonetici();
+      allow create, update: if gun.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.keys().hasOnly(['t', 'y', 'o', 'k10', 'k60', 'k300', 'r_ig', 'r_ara', 'r_sos', 'r_dig', 'r_dog', 'p_ios', 'p_and', 'p_mas', 'd_en'])
+        && bir('t')
+        && bir('y')
+        && bir('o')
+        && bir('k10')
+        && bir('k60')
+        && bir('k300')
+        && bir('r_ig')
+        && bir('r_ara')
+        && bir('r_sos')
+        && bir('r_dig')
+        && bir('r_dog')
+        && bir('p_ios')
+        && bir('p_and')
+        && bir('p_mas')
+        && bir('d_en');
+    }
+    // Şu an sitede: 5 dakikalık dilim (AAAAAAGGSSDD), n = o dilimde sayfası açık cihaz
+    match /anlik/{dilim} {
+      allow read: if yonetici();
+      allow create, update: if dilim.matches('^[0-9]{12}$')
+        && request.resource.data.keys().hasOnly(['n']) && bir('n');
+    }
+
     // Yönetim belgeleri (kullanıcı listesi): yalnız yönetici okur; sunucu (hizmet hesabı) yazar
     match /yonetim/{id} {
       allow read: if yonetici();

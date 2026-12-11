@@ -160,6 +160,66 @@ async function ziyaretSay() {
 }
 setTimeout(ziyaretSay, 4000);
 
+/* ---------------------------------------------------------------- trafik: yalnız sayaç, kişisel veri yok
+ * trafik/{gun}: t tekil cihaz, y ilk kez açan cihaz, o açılış; k10/k60/k300 en az 10 sn / 1 dk / 5 dk kalan açılış
+ *   (hemen çıkan = o − k10); kaynak r_ig/r_ara/r_sos/r_dig/r_dog, platform p_ios/p_and/p_mas, d_en (tekil cihaz başına).
+ * anlik/{AAAAAAGGSSDD}: n = o 5 dakikalık dilimde sayfası açık (görünür) cihaz.
+ * Kalış yalnız sayfa görünürken birikir. Gömülüde (native) sayılmaz. */
+const TRAFIK = { kalis: 0, son: 0, esik: [10, 60, 300], yazilan: new Set(), dilim: "" };
+const TRAFIK_ALAN = ["t", "y", "o", "k10", "k60", "k300", "r_ig", "r_ara", "r_sos", "r_dig", "r_dog", "p_ios", "p_and", "p_mas", "d_en"];
+function trafikKaynagi() {
+  const ua = navigator.userAgent || "", r = (document.referrer || "").toLowerCase();
+  const utm = (new URLSearchParams(location.search).get("utm_source") || "").toLowerCase();
+  if (/instagram/i.test(ua) || r.includes("instagram.") || utm.startsWith("ig") || utm.includes("instagram")) return "r_ig";
+  if (/FBAN|FBAV|Twitter|LinkedIn|WhatsApp|Telegram/i.test(ua) || /facebook\.|t\.co\/|twitter\.|x\.com|linkedin\.|whatsapp\.|telegram\.|reddit\./.test(r) || utm) return "r_sos";
+  if (/google\.|bing\.|yandex\.|duckduckgo\.|yahoo\.|ecosia\./.test(r)) return "r_ara";
+  if (r && !r.includes(location.host)) return "r_dig";
+  return "r_dog";
+}
+function trafikPlatform() {
+  const ua = navigator.userAgent || "";
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "p_ios";
+  if (/Android/.test(ua)) return "p_and";
+  return "p_mas";
+}
+async function trafikYaz(alanlar, belge) {
+  if (H.yok || (typeof GOMULU !== "undefined" && GOMULU)) return false;
+  try {
+    const { fs } = await firebaseYukle();
+    const v = {}; alanlar.forEach(a => { v[a] = fs.increment(1); });
+    await fs.setDoc(fs.doc(H.db, ...belge), v, { merge: true });
+    return true;
+  } catch (e) { return false; }   // kurallar yayımlanmadıysa sessizce geç
+}
+function trafikDilimi(t = new Date()) {
+  const d = new Date(t.getTime() - t.getMinutes() % 5 * 6e4);
+  const iki = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}${iki(d.getMonth() + 1)}${iki(d.getDate())}${iki(d.getHours())}${iki(d.getMinutes())}`;
+}
+async function trafikAcilis() {
+  const g = oyunGunu(), alan = ["o"];
+  if (D.trafikGun !== g) {
+    alan.push("t", trafikKaynagi(), trafikPlatform());
+    if (typeof DIL !== "undefined" && DIL === "en") alan.push("d_en");
+    if (!D.trafikIlk) alan.push("y");   // bu cihazda sayaç ilk kez çalışıyor; eski kullanıcıyı yeni saymamak için açılış sayısına da bakılır
+  }
+  if (!D.trafikIlk && (D.acilisSayisi || 0) > 1) { const i = alan.indexOf("y"); if (i >= 0) alan.splice(i, 1); }
+  if (await trafikYaz(alan, ["trafik", g])) { D.trafikGun = g; D.trafikIlk = 1; kaydet(); }
+}
+function trafikTik() {
+  const simdi = Date.now();
+  if (document.visibilityState === "visible" && TRAFIK.son) TRAFIK.kalis += Math.min(simdi - TRAFIK.son, 5000) / 1000;
+  TRAFIK.son = document.visibilityState === "visible" ? simdi : 0;
+  const yeni = TRAFIK.esik.filter(e => TRAFIK.kalis >= e && !TRAFIK.yazilan.has(e));
+  if (yeni.length) { yeni.forEach(e => TRAFIK.yazilan.add(e)); trafikYaz(yeni.map(e => "k" + e), ["trafik", oyunGunu()]); }
+  if (document.visibilityState === "visible") {
+    const d = trafikDilimi();
+    if (d !== TRAFIK.dilim) { TRAFIK.dilim = d; trafikYaz(["n"], ["anlik", d]); }
+  }
+}
+setTimeout(() => { trafikAcilis(); TRAFIK.son = Date.now(); trafikTik(); setInterval(trafikTik, 2000); }, 3000);
+document.addEventListener("visibilitychange", trafikTik);
+
 /* ---------------------------------------------------------------- kaba dil süzgeci (basit; son karar yöneticide) */
 const KUFUR = ["amk", "aq", "amq", "orospu", "oruspu", "piç", "pic", "sik", "sikik", "siktir", "sikeyim", "yarrak", "yarak", "göt", "got", "götveren",
   "ibne", "pezevenk", "şerefsiz", "serefsiz", "kahpe", "oç", "oc", "amcık", "amcik", "ananı", "anani", "gavat", "kaltak", "salak", "aptal", "gerizekalı", "gerizekali"];
@@ -398,18 +458,49 @@ async function sayfaAyril(arg) {
 /* ---------------------------------------------------------------- yönetim paneli (#yonetim) */
 const YON = { sekme: "istatistik", ara: "" };
 
+/* Yönetim › İstatistik › Trafik (trafik/{gun}, anlik/{dilim}) */
+function trafikHtml(trafik, anlik, g, kart) {
+  const s = (z, a) => (z && z[a]) || 0;
+  const yuzde = (a, b) => b ? Math.round(a / b * 100) + "%" : "—";
+  const bugun = trafik.find(z => z.gun === g) || {};
+  const sinir = oyunGunu(new Date(Date.now() - 6 * 864e5));
+  const hafta = trafik.filter(z => z.gun >= sinir && z.gun <= g);
+  const top = a => hafta.reduce((t, z) => t + s(z, a), 0);
+  const cubuk = (ad, deger, en) => `<li><span>${ad}</span><i style="width:${Math.round(deger / Math.max(1, en) * 100)}%"></i><b>${deger}</b></li>`;
+  const dagilim = (baslik, ciftler) => {
+    const en = Math.max(1, ...ciftler.map(c => top(c[1])));
+    return `<h3 class="ist-baslik">${baslik}</h3><ul class="ist-cubuklar ist-genis">${ciftler.map(([ad, a]) => cubuk(ad, top(a), en)).join("")}</ul>`;
+  };
+  const hemen = s(bugun, "o") - s(bugun, "k10");
+  const enCok = Math.max(1, ...trafik.map(z => s(z, "t")));
+  if (!trafik.length && !anlik[0] && !anlik[1]) return `<h3 class="ist-baslik">${tx("Trafik")}</h3><p class="aciklama">${tx("Henüz trafik kaydı yok. Kurallar (firestore.rules) Firebase konsolunda yayımlandı mı?")}</p>`;
+  return `<h3 class="ist-baslik">${tx("Trafik · bugün")}</h3>
+    <div class="ist-izgara">
+      ${kart(Math.max(anlik[0], anlik[1]), tx("Şu an sitede (son 5 dk)"))}${kart(s(bugun, "t"), tx("Bugün gelen kişi (cihaz)"))}${kart(s(bugun, "y"), tx("İlk kez gelen"))}
+      ${kart(s(bugun, "o"), tx("Açılış"))}${kart(`${Math.max(0, hemen)} · ${yuzde(Math.max(0, hemen), s(bugun, "o"))}`, tx("Hemen çıkan (10 sn altı)"))}${kart(`${s(bugun, "k60")} · ${yuzde(s(bugun, "k60"), s(bugun, "o"))}`, tx("1 dakikadan uzun kalan"))}
+      ${kart(s(bugun, "k300"), tx("5 dakikadan uzun kalan"))}${kart(top("t"), tx("Son 7 gün (kişi-gün)"))}${kart(top("y"), tx("Son 7 gün ilk kez gelen"))}
+    </div>
+    ${dagilim(tx("Nereden geldiler · 7 gün"), [[tx("Instagram"), "r_ig"], [tx("Doğrudan / ana ekran"), "r_dog"], [tx("Arama motoru"), "r_ara"], [tx("Diğer sosyal medya"), "r_sos"], [tx("Başka site"), "r_dig"]])}
+    ${dagilim(tx("Cihaz · 7 gün"), [["iPhone / iPad", "p_ios"], ["Android", "p_and"], [tx("Bilgisayar"), "p_mas"]])}
+    <h3 class="ist-baslik">${tx("Son 30 gün · gelen kişi")}</h3>
+    ${trafik.length ? `<ul class="ist-cubuklar">${trafik.map(z => `<li><span>${esc(z.gun.slice(5))}</span><i style="width:${Math.round(s(z, "t") / enCok * 100)}%"></i><b>${s(z, "t")} <small>(${s(z, "y")} ${tx("yeni")} · ${s(z, "o")} ${tx("açılış")})</small></b></li>`).join("")}</ul>` : ""}
+    <p class="aciklama">${tx("Kişi = cihaz: aynı kişi telefondan ve bilgisayardan girerse iki sayılır. Ad, IP ya da konum tutulmaz; yalnız sayaç artar. Uygulama içinden (native) açılışlar burada sayılmaz.")}</p>`;
+}
+
 /* Yönetim › İstatistik: Firestore sayımları (getCountFromServer) + günlük açan cihaz (ziyaret/{gun}) */
 async function istatistikHtml(kutu) {
   const { fs } = H.fb, k = ad => fs.collection(H.db, ad);
   const say = q => fs.getCountFromServer(q).then(s => s.data().count).catch(() => "—");
   const g = oyunGunu(), h = oyunHaftasi(), hafta = fs.Timestamp.fromMillis(Date.now() - 7 * 864e5);
-  const [uye, kullanici, yorum, yorumHafta, geri, sikayet, duyuru, unvanT, ziyaret, ...oyun] = await Promise.all([
+  const [uye, kullanici, yorum, yorumHafta, geri, sikayet, duyuru, unvanT, ziyaret, trafik, anlik, ...oyun] = await Promise.all([
     say(k("profiller")),
     fs.getDoc(fs.doc(H.db, "yonetim", "kullanicilar")).then(d => d.exists() ? d.data().sayi : "—").catch(() => "—"),
     say(k("yorumlar")), say(fs.query(k("yorumlar"), fs.where("tarih", ">", hafta))),
     say(fs.query(k("geribildirim"), fs.where("durum", "==", "yeni"))), say(k("sikayetler")),
     say(fs.query(k("kazi_duyurulari"), fs.where("durum", "==", "bekliyor"))), say(k("unvan_talepleri")),
     fs.getDocs(fs.query(k("ziyaret"), fs.orderBy(fs.documentId(), "desc"), fs.limit(30))).then(a => a.docs.map(d => ({ gun: d.id, ...d.data() }))).catch(() => []),
+    fs.getDocs(fs.query(k("trafik"), fs.orderBy(fs.documentId(), "desc"), fs.limit(30))).then(a => a.docs.map(d => ({ gun: d.id, ...d.data() }))).catch(() => []),
+    Promise.all([trafikDilimi(), trafikDilimi(new Date(Date.now() - 3e5))].map(d => fs.getDoc(fs.doc(H.db, "anlik", d)).then(x => x.exists() ? x.data().n || 0 : 0).catch(() => 0))),
     ...["kelime", "kazi", "sirala", "meydan"].flatMap(o => [say(fs.query(k("skorlar"), fs.where("oyun_gun", "==", `${o}_${g}`))), say(fs.query(k("skorlar"), fs.where("oyun_hafta", "==", `${o}_${h}`)))]),
   ]);
   const bugun = ziyaret.find(z => z.gun === g) || { n: 0, k: 0 };
@@ -417,7 +508,9 @@ async function istatistikHtml(kutu) {
   const top = () => ziyaret.filter(z => z.gun >= sinir && z.gun <= g).reduce((a, z) => a + (z.n || 0), 0);
   const enCok = Math.max(1, ...ziyaret.map(z => z.n || 0));
   const kart = (deger, ad, git) => `<${git ? `a href="${git}"` : "div"} class="ist-kart"><b>${esc(String(deger))}</b><small>${ad}</small></${git ? "a" : "div"}>`;
-  kutu.innerHTML = `<div class="ist-izgara">
+  kutu.innerHTML = `${trafikHtml(trafik, anlik, g, kart)}
+    <h3 class="ist-baslik">${tx("Topluluk")}</h3>
+    <div class="ist-izgara">
       ${kart(bugun.n || 0, tx("Bugün açan cihaz"))}${kart(top(), tx("Son 7 gün (cihaz-gün)"))}${kart(bugun.k || 0, tx("Bugün uygulamadan açan"))}
       ${kart(kullanici, tx("Kayıtlı hesap"))}${kart(uye, tx("Profili olan üye"))}${kart((VERI.kayitlar || []).length, tx("Bültendeki kayıt"))}
       ${kart(yorum, tx("Yorum (toplam)"))}${kart(yorumHafta, tx("Yorum (7 gün)"))}${kart(geri, tx("Yeni geri bildirim"))}

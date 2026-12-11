@@ -5,7 +5,7 @@
  */
 "use strict";
 
-const SURUM = "1.43.3";
+const SURUM = "1.43.4";
 const DEPO_ANAHTARI = "harrix-bulten";
 const TURLER = ["Makale", "Tez", "Haber", "Rapor"];
 // Ekranda görünen adlar (dil değişince sayfa yeniden yüklenir, bu sabitler yeni dille kurulur)
@@ -1852,6 +1852,7 @@ function yasalHtml() {
       <li>Email updates are sent only if you give separate, explicit consent in Settings › Account. Your email address and the date of consent are kept for this purpose; you can withdraw consent at any time in Settings or via the link in every email.</li>
       <li>Only the searches you start are sent to OpenAlex and the translation services. Your OpenAlex key stays on this device.</li>
       <li>Location is used only when you ask: for gold stamps in the Site Logbook (compared on the device, never sent) and for the weather on the Today page. For the weather, an approximate location (rounded to about 1 km) is sent only to Open-Meteo, and to BigDataCloud to find the place name; your location is never stored. You can turn the weather off in Settings › Appearance.</li>
+      <li>Anonymous counters are kept to see how many people visit: daily devices, opens, time-on-page bands (10 s, 1 min, 5 min), traffic source (Instagram, search engine, etc.), device type and language only increase as totals. No name, e-mail, IP address or location is written to these counters or linked to a person.</li>
       ${reklamAcik() ? `<li>The free web version shows Google AdSense ads. Google and its partners may use cookies and similar technologies to serve and measure ads; visitors from the EEA, UK and Switzerland are asked for their ad choices in Google's consent window. Details: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">policies.google.com/technologies/ads</a>.</li>` : ""}
       <li>To exercise your rights, write to harrixapp@gmail.com. You can export your data in Settings › Export backup, and permanently delete your account and all cloud data in Settings › Delete account.</li>
     </ul>`;
@@ -1869,6 +1870,7 @@ function yasalHtml() {
       <li>Yenilik ve duyuru e-postaları yalnızca Ayarlar › Hesap bölümünde ayrıca verdiğiniz açık rızayla gönderilir. Bu amaçla e-posta adresiniz ve rıza tarihiniz saklanır; rızanızı Ayarlar'dan ya da her e-postadaki bağlantıdan istediğiniz an geri alabilirsiniz.</li>
       <li>OpenAlex ve çeviri servislerine yalnızca sizin başlattığınız aramalar iletilir. OpenAlex anahtarınız bu cihazda kalır.</li>
       <li>Konum yalnız siz isteyince kullanılır: Ören Yeri Defteri'nde altın damga için (cihazda karşılaştırılır, gönderilmez) ve Bugün sayfasındaki hava durumu için. Hava durumu için yaklaşık konum (yaklaşık 1 km'ye yuvarlanmış) yalnız Open-Meteo'ya, yer adını bulmak için BigDataCloud'a gönderilir; konumunuz hiçbir yerde saklanmaz. Hava durumunu Ayarlar › Görünüm'den kapatabilirsiniz.</li>
+      <li>Kaç kişinin geldiğini görmek için anonim sayaçlar tutulur: günlük açan cihaz, açılış, sayfada kalış süresi aralığı (10 sn, 1 dk, 5 dk), geliş kaynağı (Instagram, arama motoru vb.), cihaz türü ve dil yalnız toplam sayı olarak artar. Ad, e-posta, IP adresi ya da konum bu sayaçlara yazılmaz ve kişiyle ilişkilendirilmez.</li>
       ${reklamAcik() ? `<li>Ücretsiz web sürümünde Google AdSense reklamları gösterilir. Google ve iş ortakları reklam sunmak ve ölçmek için çerez ve benzeri teknolojiler kullanabilir; Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'den erişimde reklam tercihleriniz Google'ın onay penceresinde sorulur. Ayrıntılar: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">policies.google.com/technologies/ads</a>.</li>` : ""}
       <li>Kanunun 11. maddesindeki haklarınızı kullanmak için harrixapp@gmail.com adresine yazabilirsiniz. Verilerinizi Ayarlar › Yedeği dışa aktar ile alabilir, Ayarlar › Hesabı sil ile hesabınızı ve buluttaki bütün verilerinizi kalıcı olarak silebilirsiniz.</li>
     </ul>`;

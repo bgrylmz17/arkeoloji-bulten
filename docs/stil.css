@@ -945,6 +945,7 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 .ist-cubuklar li { display: grid; grid-template-columns: 46px 1fr auto; align-items: center; gap: 8px; font-size: .85rem; }
 .ist-cubuklar i { display: block; height: 10px; border-radius: 5px; background: var(--okr); min-width: 2px; }
 .ist-cubuklar small { color: var(--soluk); }
+.ist-cubuklar.ist-genis li { grid-template-columns: minmax(110px, 38%) 1fr auto; }
 .yon-sekmeler { grid-auto-columns: max-content; overflow-x: auto; scrollbar-width: none; }
 .yon-sekmeler button { padding: 7px 12px; white-space: nowrap; }
 
