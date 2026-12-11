@@ -5,7 +5,7 @@
  */
 "use strict";
 
-const SURUM = "1.43.6";
+const SURUM = "1.43.7";
 const DEPO_ANAHTARI = "harrix-bulten";
 const TURLER = ["Makale", "Tez", "Haber", "Rapor"];
 // Ekranda görünen adlar (dil değişince sayfa yeniden yüklenir, bu sabitler yeni dille kurulur)
@@ -1558,7 +1558,9 @@ function doiLevhasi() {
 
 /* ---------------------------------------------------------------- ayarlar */
 const iOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-const kurulu = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+// Arkix masaüstü (pywebview) adrese ?masaustu=1 ekler: orada "ana ekrana ekle" ipuçları gösterilmez.
+const MASAUSTU = /[?&]masaustu=1\b/.test(location.search);
+const kurulu = () => MASAUSTU || matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 
 function kurulumIpucuHtml() {
   if (kurulu() || !D.kurulumIpucu) return "";
