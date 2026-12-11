@@ -1318,3 +1318,10 @@ details.gelismis[open] > summary h3::after { content: " ⌄"; }
 .iz-kaynak { margin: 6px 0 12px; font-size: .85rem; } .iz-kaynak summary { cursor: pointer; color: var(--okr); font-weight: 600; }
 .iz-kaynak li { margin: 6px 0; color: var(--soluk); }
 .iz-bolum.kilitli .iz-kapak { aspect-ratio: auto; height: 40px; }
+/* yeni bölüm duyurusu (izle.js › izleDuyurusu) */
+.izd-kutu { padding-top: 0; }
+.izd-kapak { position: relative; margin: 0 -26px 18px; height: 230px; background: #2a211a center 78% / cover; }
+.izd-kapak::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13, 10, 7, 0) 45%, #22160c 100%); }
+.izd-kapak .iz-rozet { position: absolute; top: 14px; left: 14px; z-index: 1; }
+.izd-ad { margin: 4px 0 0; font-family: var(--font-okuma); font-size: 1.45rem; line-height: 1.2; color: #ffe2a4; }
+.izd-sonra { display: block; width: 100%; margin-top: 8px; padding: 10px; border: 0; background: none; color: #a8937a; font: inherit; font-size: .9rem; cursor: pointer; }

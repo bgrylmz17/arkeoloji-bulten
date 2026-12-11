@@ -5,7 +5,7 @@
  */
 "use strict";
 
-const SURUM = "1.43.5";
+const SURUM = "1.43.6";
 const DEPO_ANAHTARI = "harrix-bulten";
 const TURLER = ["Makale", "Tez", "Haber", "Rapor"];
 // Ekranda görünen adlar (dil değişince sayfa yeniden yüklenir, bu sabitler yeni dille kurulur)
@@ -2011,7 +2011,7 @@ window.acilisBitti = new Promise(r => { window.acilisBittiCoz = r; });   // aç�
   const acilis = $("#acilis");
   const sure = GOMULU || matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1350;   // açılış animasyonu ~1.3 sn
   const bekle = new Promise(r => setTimeout(r, sure));
-  await Promise.all([veriYukle(true), sozleriYukle(), bekle, window.GUNLUK ? GUNLUK.yukle() : null, typeof hikayeYukle === "function" ? hikayeYukle() : null, typeof defterYukle === "function" ? defterYukle() : null]);
+  await Promise.all([veriYukle(true), sozleriYukle(), bekle, window.GUNLUK ? GUNLUK.yukle() : null, typeof hikayeYukle === "function" ? hikayeYukle() : null, typeof defterYukle === "function" ? defterYukle() : null, typeof izleYukle === "function" ? izleYukle() : null]);
   temaUygula();   // günün görseli veri gelince
   D.acilisSayisi = (D.acilisSayisi || 0) + 1; kaydet();
   // ikinci açılışta bir kez giriş ekranını göster (isteyen "Giriş yapmadan devam et" der); ilk açılış sade kalsın
@@ -2023,8 +2023,9 @@ window.acilisBitti = new Promise(r => { window.acilisBittiCoz = r; });   // aç�
   acilis.classList.add("bitti");
   setTimeout(() => acilis.remove(), 700);
   if (!GOMULU) await kvkkKapisi();   // gömülüde onay native uygulamada alındı
+  let duyuruOldu = false;   // bir açılışta en çok bir duyuru penceresi
   if (!GOMULU && !D.cikisGoruldu && typeof cikisZamani === "function" && cikisZamani()) {   // yayın haftası, bir kez
-    await cikisDuyurusu(); D.cikisGoruldu = true; kaydet();
+    await cikisDuyurusu(); D.cikisGoruldu = true; kaydet(); duyuruOldu = true;
   }
   if (!GOMULU && !D.temaSecildi && typeof temaSecici === "function") {
     D.palet = await temaSecici(D.palet || "gobeklitepe", id => { D.palet = id; temaUygula(); });
@@ -2036,7 +2037,9 @@ window.acilisBitti = new Promise(r => { window.acilisBittiCoz = r; });   // aç�
   // yüksek kontrast Ayarlar › Görünüm'de; ilk açılışta sorulmaz
   if (!GOMULU && D.acilisSayisi >= 2) await kurulumPenceresi();
   if (!D.gunlukGun && window.GUNLUK) { D.gunlukGun = GUNLUK.gunAnahtari(); kaydet(); }   // ilk gün açılış kartı yok
-  if (window.GUNLUK && !GOMULU) await GUNLUK.acilis({ baslik: tx("Günün Ören Yeri"), dugme: tx("Bugüne başla") }, D.gunlukGun, g => { D.gunlukGun = g; kaydet(); });
+  // yeni Arkix Orijinal bölümü: ilk açılışta değil, başka duyuru yokken; gösterildiyse günlük kart sonraki açılışa kalır
+  if (!GOMULU && !duyuruOldu && D.acilisSayisi >= 2 && typeof izleDuyurusu === "function") duyuruOldu = await izleDuyurusu();
+  if (window.GUNLUK && !GOMULU && !duyuruOldu) await GUNLUK.acilis({ baslik: tx("Günün Ören Yeri"), dugme: tx("Bugüne başla") }, D.gunlukGun, g => { D.gunlukGun = g; kaydet(); });
   window.acilisBittiCoz();
   if (!GOMULU && typeof epostaSorusuKontrol === "function") setTimeout(epostaSorusuKontrol, 1200);
   if ("serviceWorker" in navigator) {

@@ -13,8 +13,10 @@ Kategoriler ve sıklık (az ve öz):
   takip     takip ettiklerinden son 24 saatte yeni kayıt sayısı; günde bir, 06 UTC sonrası (uid gerekir)
   hikaye    Günün Hikâyesi (docs/veri/hikaye.json); günde bir, 08.00 TR sonrası ilk çalışma
   dizi      dizide o gün açılan bölüm; aynı saatte (sunucu Pro'yu bilmez: abone herkese)
+            + yeni Arkix Orijinal video bölümü (docs/video/diziler.json; video ve t ≤ bugün): her bölüm bir kez,
+            09.00–22.00 TR arası, çalışma başına en çok 1 (durum › video)
   Abonelikte ks (kategori sürümü) yoksa hikaye/dizi açık sayılır: eski aboneler yeni kategorileri de alır.
-Durum: sistem/push_durum { son, kazi, sd_gun, sd_sayi, takip_gun, hikaye_gun, dizi_gun }. İlk çalışmada yalnız durum yazılır (eski içerik yağmuru olmasın).
+Durum: sistem/push_durum { son, kazi, sd_gun, sd_sayi, takip_gun, hikaye_gun, dizi_gun, video }. İlk çalışmada yalnız durum yazılır (eski içerik yağmuru olmasın).
 Geçersiz jetonun aboneliği silinir. KURU=1: göndermez, yazar.
 """
 from __future__ import annotations
@@ -34,6 +36,7 @@ from haftalik import eslesir  # noqa: E402
 KOK = Path(__file__).resolve().parents[1]
 BULTEN = KOK / "docs" / "veri" / "bulten.json"
 HIKAYE = KOK / "docs" / "veri" / "hikaye.json"
+DIZILER = KOK / "docs" / "video" / "diziler.json"
 YENI_KATEGORILER = {"hikaye", "dizi"}   # ks: 2 ile gelen kategoriler
 PROJE = "harrix-bulten"
 
@@ -73,6 +76,28 @@ def hikaye_olaylari(hk: dict | None, durum: dict, simdi: dt.datetime) -> tuple[l
                                 f"New episode · {d['b']['en']}", h[bol["i"]]["b"]["en"], f"./#dinle/{bol['i']}", f"dizi-{bol['i']}"))
         yeni["dizi_gun"] = gun
     return olaylar, yeni
+
+
+def video_olaylari(dz: dict | None, durum: dict, simdi: dt.datetime) -> tuple[list[tuple], list[str]]:
+    """Yeni açılan Arkix Orijinal bölümü (video + t ≤ bugün TR); her bölüm bir kez, 09–22 TR, çalışmada en çok 1.
+    (olaylar, gönderilmiş bölüm kimlikleri)"""
+    gonderilen = list(durum.get("video") or [])
+    if not dz:
+        return [], gonderilen
+    tr = simdi.astimezone(dt.timezone(dt.timedelta(hours=3)))
+    if not 9 <= tr.hour < 22:
+        return [], gonderilen
+    gun = tr.date().isoformat()
+    for d in dz.get("diziler") or []:
+        for b in d.get("bolumler") or []:
+            kim = f"{d['id']}-{b['n']}"
+            if not b.get("video") or (b.get("t") or "") > gun or kim in gonderilen:
+                continue
+            olay = ("dizi", f"🎬 Yeni bölüm · {d['ad']['tr']}", f"{b['n']}. bölüm: {b['ad']['tr']} · Arkix Orijinal'de şimdi izle",
+                    f"🎬 New episode · {d['ad']['en']}", f"Episode {b['n']}: {b['ad']['en']} · watch now on Arkix Original",
+                    f"./#izle/{d['id']}/{b['n']}", f"video-{kim}")
+            return [olay], gonderilen + [kim]
+    return [], gonderilen
 
 
 def fcm_gonder(token: str, veri: dict) -> str:
@@ -151,6 +176,12 @@ def main() -> int:
         hk = None
     hk_olaylar, hk_durum = hikaye_olaylari(hk, durum, simdi)
     olaylar += hk_olaylar
+    try:
+        dz = json.loads(DIZILER.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        dz = None
+    vd_olaylar, vd_gonderilen = video_olaylari(dz, durum, simdi)
+    olaylar += vd_olaylar
 
     gonderilen_etk = set(durum.get("etk") or [])
     yeni_etk: set[str] = set()
@@ -224,7 +255,8 @@ def main() -> int:
                                     "etk": sorted(gonderilen_etk | yeni_etk)[-2000:],
                                     "sd_gun": bugun, "sd_sayi": sd_sayi, "takip_gun": bugun if takip_zamani else durum.get("takip_gun", ""),
                                     "hikaye_gun": hk_durum.get("hikaye_gun", durum.get("hikaye_gun", "")),
-                                    "dizi_gun": hk_durum.get("dizi_gun", durum.get("dizi_gun", ""))})
+                                    "dizi_gun": hk_durum.get("dizi_gun", durum.get("dizi_gun", "")),
+                                    "video": vd_gonderilen[-200:]})
     print(f"Bitti: {sayac}")
     return 0
 

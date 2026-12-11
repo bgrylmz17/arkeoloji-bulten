@@ -1,6 +1,12 @@
 /* İngilizce karşılıklar (web sürümü). Anahtar: koddaki Türkçe metin (tx("…") içindeki), birebir aynı.
  * Eksikleri bulmak için: python3 ceviri-denetle.py */
 const EN = {
+ "Bağlantı yok": "No connection",
+ "Diziler yüklenemedi; internet bağlantınızı kontrol edin.": "Could not load the series; check your internet connection.",
+ "Sonra": "Later",
+ "YENİ BÖLÜM": "NEW EPISODE",
+ "Ücretsiz": "Free",
+ "Şimdi izle": "Watch now",
  "Görüntüler yapay zekâ ile üretilmiş canlandırmalardır; anlatım akademik kaynaklara dayanır. Gerçek kişiler canlandırılmaz.": "The images are AI-generated reconstructions; the narration is based on academic sources. Real people are not depicted.",
  "ORİJİNAL": "ORIGINAL",
  "Orijinal": "Original",

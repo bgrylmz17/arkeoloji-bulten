@@ -3,45 +3,44 @@
  * aylık ~100 GB esnek bant kotası). İzlenme artarsa Cloudflare R2'ye taşınacak: yalnız DIZILER'deki adresler değişir.
  * Servis çalışanı .mp4'e dokunmaz (iOS Safari parça/Range isteği ister). Oynatıcı video.js › videoOynatici.
  * Taslak ve kaynak dosyalar yalnız yerelde (hikaye-taslak/video/); buraya yalnız yayına onaylı bölüm girer.
- * İzlenme: trafik sayacında v_bas (bölüm başlatıldı), v_bit (sonuna kadar izlendi). */
+ * İzlenme: trafik sayacında v_bas (bölüm başlatıldı), v_bit (sonuna kadar izlendi).
+ * Yeni bölüm: diziler.json'a video + t (yayın günü) ile ekle. O gün açılır, açılışta bir kez duyurulur (izleDuyurusu,
+ * D.izleGorulen) ve toplayici/bildirim_gonder.py "dizi" kategorisindeki abonelere bir kez bildirim atar. */
 "use strict";
 
-const DIZILER = [{
-  id: "gobeklitepe",
-  ad: { tr: "Göbeklitepe'nin hikâyesi", en: "The story of Göbekli Tepe" },
-  ozet: { tr: "Tarımdan önce dikilen taşlar; bulunuşundan bugüne Göbeklitepe, sesli ve görüntülü dört bölümde.",
-          en: "Stones raised before farming; Göbekli Tepe from its discovery to today, in four illustrated episodes." },
-  bolumler: [
-    { n: 1, ad: { tr: "Tepedeki taşlar", en: "The stones on the hill" },
-      ozet: { tr: "Bir yüzey araştırmasının kısa notundan dünyanın en eski anıtsal yapılarına; Göbeklitepe nasıl bulundu?",
-              en: "From a brief note in a 1963 survey to one of the oldest monuments on Earth; how Göbekli Tepe was found." },
-      video: "video/gobeklitepe-01-tr.mp4", kapak: "video/gobeklitepe-01.jpg", sure: "3:20",
-      kaynaklar: [
-        "Schmidt, K. (2006). Sie bauten die ersten Tempel: Das rätselhafte Heiligtum der Steinzeitjäger. C. H. Beck.",
-        "Schmidt, K. (2010). Göbekli Tepe – the Stone Age sanctuaries: New results of ongoing excavations with a special focus on sculptures and high reliefs. Documenta Praehistorica, 37, 239–256.",
-        "Benedict, P. (1980). Survey work in southeastern Anatolia. In H. Çambel & R. J. Braidwood (Eds.), Prehistoric research in Southeastern Anatolia I. İstanbul Üniversitesi Edebiyat Fakültesi.",
-        "Hauptmann, H. (1993). Ein Kultgebäude in Nevalı Çori. In M. Frangipane et al. (Eds.), Between the rivers and over the mountains (pp. 37–69). Università di Roma La Sapienza.",
-        "UNESCO World Heritage Centre. (2018). Göbekli Tepe (No. 1572). https://whc.unesco.org/en/list/1572",
-      ] },
-    { n: 2, ad: { tr: "Taşların dili", en: "The language of the stones" } },
-    { n: 3, ad: { tr: "Kimler, neden?", en: "Who, and why?" } },
-    { n: 4, ad: { tr: "Taş Tepeler", en: "The Stone Hills" } },
-  ],
-}];
+let DIZILER = [];   // video/diziler.json (bildirim gönderici de okur)
+
+const IZ_GUN = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul", year: "numeric", month: "2-digit", day: "2-digit" });
+/** Bölüm açık mı: videosu var ve yayın günü (t, Türkiye) geldi. */
+function bolumAcik(b) { return !!b.video && (!b.t || b.t <= IZ_GUN.format(new Date())); }
+
+async function izleYukle() {
+  try {
+    const y = await fetch("video/diziler.json", { cache: "no-cache" });
+    if (y.ok) DIZILER = (await y.json()).diziler || [];
+  } catch (e) { /* çevrimdışı: servis çalışanının kopyası ya da boş */ }
+  return DIZILER;
+}
+
 
 function izleDil() { return typeof DIL !== "undefined" && DIL === "en" ? "en" : "tr"; }
 
 /* Keşfet kutusundaki satır */
 function izleOzet() {
-  const d = DIZILER[0], acik = d.bolumler.filter(b => b.video).length;
+  const d = DIZILER[0];
+  if (!d) return tx("Video dizileri");
+  const acik = d.bolumler.filter(bolumAcik).length;
   return `${d.ad[izleDil()]} · ${tx("{n}. bölüm yayında", { n: acik })}`;
 }
 
-function sayfaIzle(arg) {
+async function sayfaIzle(arg) {
+  if (!DIZILER.length) { $("#sayfa").innerHTML = `<p class="aciklama" style="margin:16px">${tx("Yükleniyor…")}</p>`; await izleYukle(); }
+  if (!location.hash.startsWith("#izle")) return;
+  if (!DIZILER.length) { $("#sayfa").innerHTML = bosHtml(tx("Bağlantı yok"), tx("Diziler yüklenemedi; internet bağlantınızı kontrol edin.")); return; }
   const dil = izleDil();
   const [did, bno] = (arg || "").split("/");
   const d = DIZILER.find(x => x.id === did) || DIZILER[0];
-  const secili = d.bolumler.find(b => String(b.n) === bno && b.video) || null;
+  const secili = d.bolumler.find(b => String(b.n) === bno && bolumAcik(b)) || null;
   const ikon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="dolu" d="M8 5l11 7-11 7z"/></svg>';
   $("#sayfa").innerHTML = `<div class="iz-sayfa">
     <div class="iz-ust"><span class="iz-rozet">ARKIX ${tx("ORİJİNAL")}</span><span class="iz-yz">${tx("Yapay zekâ ile canlandırma")}</span></div>
@@ -49,7 +48,7 @@ function sayfaIzle(arg) {
     <p class="iz-ozet">${esc(d.ozet[dil])}</p>
     ${dil === "en" ? `<p class="aciklama iz-not">${tx("Türkçe anlatım, Türkçe altyazı. İngilizce sürüm daha sonra gelecek.")}</p>` : ""}
     <div id="iz-oynatici"></div>
-    <ol class="iz-liste">${d.bolumler.map(b => b.video
+    <ol class="iz-liste">${d.bolumler.map(b => bolumAcik(b)
       ? `<li><a class="iz-bolum${secili === b ? " secili" : ""}" href="#izle/${d.id}/${b.n}">
           <span class="iz-kapak" style="background-image:url('${esc(b.kapak)}')">${ikon}<small>${esc(b.sure)}</small></span>
           <span class="iz-yazi"><small>${tx("{n}. bölüm", { n: b.n })}</small><b>${esc(b.ad[dil])}</b><span>${esc(b.ozet[dil])}</span></span></a></li>`
@@ -74,4 +73,35 @@ function sayfaIzle(arg) {
     k.scrollIntoView({ block: "start" });
     v.play().catch(() => {});   // dokunuşla gelindiği için çoğu tarayıcı sesli başlatır; olmazsa oynat düğmesi görünür
   }
+}
+
+/* Açılışta yeni bölüm duyurusu: en son açılan bölüm, cihaz başına bir kez (D.izleGorulen). true: gösterildi. */
+function izleDuyurusu() {
+  const son = DIZILER.flatMap(d => d.bolumler.filter(bolumAcik).map(b => ({ d, b, k: `${d.id}-${b.n}` })))
+    .sort((x, y) => (y.b.t || "").localeCompare(x.b.t || ""))[0];
+  const gorulen = D.izleGorulen || [];
+  if (!son || gorulen.includes(son.k)) return Promise.resolve(false);
+  D.izleGorulen = [...gorulen, son.k].slice(-50); kaydet();
+  const dil = izleDil();
+  return new Promise(tamam => {
+    const k = document.createElement("div");
+    k.className = "onay-kapi cikis-kapi"; k.setAttribute("role", "dialog"); k.setAttribute("aria-modal", "true"); k.setAttribute("aria-labelledby", "izd-baslik");
+    k.innerHTML = `<div class="cikis-kutu izd-kutu">
+      <div class="izd-kapak" style="background-image:url('${esc(son.b.kapak || "")}')"><span class="iz-rozet">ARKIX ${tx("ORİJİNAL")}</span></div>
+      <div class="cikis-kunye">${tx("YENİ BÖLÜM")}</div>
+      <p class="cikis-ust">${esc(son.d.ad[dil])}</p>
+      <h2 id="izd-baslik" class="izd-ad">${tx("{n}. bölüm", { n: son.b.n })} · ${esc(son.b.ad[dil])}</h2>
+      ${son.b.ozet ? `<p class="cikis-metin">${esc(son.b.ozet[dil])}</p>` : ""}
+      <p class="cikis-not">${son.b.sure ? esc(son.b.sure) + " · " : ""}${tx("Ücretsiz")} · ${tx("Yapay zekâ ile canlandırma")}</p>
+      <button class="cikis-dugme" id="izd-izle">${tx("Şimdi izle")}</button>
+      <button class="izd-sonra" id="izd-sonra">${tx("Sonra")}</button>
+    </div>`;
+    const bitir = git => { k.remove(); document.removeEventListener("keydown", tus); if (git) location.hash = `#izle/${son.d.id}/${son.b.n}`; tamam(true); };
+    const tus = e => { if (e.key === "Escape") bitir(false); };
+    k.querySelector("#izd-izle").onclick = () => bitir(true);
+    k.querySelector("#izd-sonra").onclick = () => bitir(false);
+    document.addEventListener("keydown", tus);
+    document.body.appendChild(k);
+    k.querySelector("#izd-izle").focus();
+  });
 }
