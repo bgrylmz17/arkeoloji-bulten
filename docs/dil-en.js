@@ -1,6 +1,17 @@
 /* İngilizce karşılıklar (web sürümü). Anahtar: koddaki Türkçe metin (tx("…") içindeki), birebir aynı.
  * Eksikleri bulmak için: python3 ceviri-denetle.py */
 const EN = {
+ "Görüntüler yapay zekâ ile üretilmiş canlandırmalardır; anlatım akademik kaynaklara dayanır. Gerçek kişiler canlandırılmaz.": "The images are AI-generated reconstructions; the narration is based on academic sources. Real people are not depicted.",
+ "ORİJİNAL": "ORIGINAL",
+ "Orijinal": "Original",
+ "Sonuna kadar izlenen · bugün / 7 gün": "Watched to the end · today / 7 days",
+ "Türkçe anlatım, Türkçe altyazı. İngilizce sürüm daha sonra gelecek.": "Turkish narration with Turkish subtitles. An English version is coming later.",
+ "Video bant tahmini · 7 gün (kota ~100 GB/ay)": "Estimated video bandwidth · 7 days (quota ~100 GB/month)",
+ "Video dizileri": "Video series",
+ "Video izlenme · bugün / 7 gün": "Video plays · today / 7 days",
+ "Yapay zekâ ile canlandırma": "AI reconstruction",
+ "{n}. bölüm": "Episode {n}",
+ "{n}. bölüm yayında": "episode {n} out now",
  "1 dakikadan uzun kalan": "Stayed over 1 minute",
  "5 dakikadan uzun kalan": "Stayed over 5 minutes",
  "Arama motoru": "Search engine",

@@ -5,7 +5,7 @@
  */
 "use strict";
 
-const SURUM = "1.43.4";
+const SURUM = "1.43.5";
 const DEPO_ANAHTARI = "harrix-bulten";
 const TURLER = ["Makale", "Tez", "Haber", "Rapor"];
 // Ekranda görünen adlar (dil değişince sayfa yeniden yüklenir, bu sabitler yeni dille kurulur)
@@ -1926,7 +1926,7 @@ function kaydirmaBagla() {
 /* ---------------------------------------------------------------- yönlendirme */
 const UST = { bugun: tx("Bugün"), ozet: tx("Bildirimler"), ozel: "Arkix Özel", akis: tx("Ara"), kitaplik: tx("Harrix Kitaplık"), ayarlar: tx("Ayarlar"), giris: tx("Giriş"),
   favoriler: tx("Favoriler"), notlar: tx("Notlu kayıtlar"), kaynakca: tx("Kaynakçam"), durum: tx("Kaynakların durumu"), ara: tx("Ara"), konu: tx("Konu"), k: "",
-  sozler: tx("Arkeoloji sözleri"), pdfler: tx("PDF arşivim"), yasal: tx("Koşullar ve KVKK"), yonetim: tx("Yönetim paneli"), ozel: tx("Duyurular"), takip: tx("Takip ettiklerim"), profilim: tx("Araştırmacı profilim"), ayril: tx("E-posta özeti"), oyunlar: tx("Oyunlar"), oyun: tx("Oyunlar"), dinle: tx("Hikâyeler"), defter: tx("Ören Yeri Defteri"), kesfet: tx("Keşfet") };
+  sozler: tx("Arkeoloji sözleri"), pdfler: tx("PDF arşivim"), yasal: tx("Koşullar ve KVKK"), yonetim: tx("Yönetim paneli"), ozel: tx("Duyurular"), takip: tx("Takip ettiklerim"), profilim: tx("Araştırmacı profilim"), ayril: tx("E-posta özeti"), oyunlar: tx("Oyunlar"), oyun: tx("Oyunlar"), dinle: tx("Hikâyeler"), defter: tx("Ören Yeri Defteri"), kesfet: tx("Keşfet"), izle: "Arkix " + tx("Orijinal") };
 const ALT_SAYFA = { giris: null, favoriler: "kitaplik", notlar: "kitaplik", kaynakca: "kitaplik", konu: "kitaplik", durum: null, k: null, ara: "akis",
   sozler: "kitaplik", pdfler: "kitaplik", yasal: null, yonetim: null, takip: null, ayarlar: null, ayril: null, oyunlar: "kesfet", oyun: "kesfet", dinle: "kesfet", defter: "kesfet", ozel: "kesfet", ozet: null };
 let sonSekme = "bugun";
@@ -1975,6 +1975,7 @@ function rota(kaydirmayiKoru) {
   else if (ad === "k") sayfaAyrinti(arg);
   else if (ad === "kesfet") { if (typeof sayfaKesfet === "function") sayfaKesfet(); else location.replace("#bugun"); }
   else if (ad === "defter") { if (typeof sayfaDefter === "function") sayfaDefter(); else location.replace("#bugun"); }
+  else if (ad === "izle") { if (typeof sayfaIzle === "function") sayfaIzle(arg); else location.replace("#kesfet"); }
   else if (ad === "dinle") { if (typeof sayfaDinle === "function") sayfaDinle(arg); else location.replace("#bugun"); }
   else if (ad === "oyunlar" && typeof sayfaOyunlar === "function") sayfaOyunlar();
   else if (ad === "oyun" && typeof sayfaKelime === "function") {

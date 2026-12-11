@@ -1,8 +1,8 @@
 /* Arkix — servis çalışanı
  * Uygulama dosyaları önbellekten (internetsiz açılır), bülten verisi önce ağdan, olmazsa önbellekten.
  * Android'de kurulu uygulama için arka planda yoklayıp yeni kayıt varsa bildirim gösterir. */
-const SURUM = "bulten-1.43.4";
-const KABUK = ["./", "index.html", "stil.css", "dil.js", "dil-en.js", "uygulama.js", "hesap.js", "firebase-ayar.js", "reklam.js", "desen.js", "gunluk.js", "gunluk/gunluk.json", "hikaye.js", "video.js", "defter.js", "kesfet.js", "hava.js", "defter/alanlar.json", "topluluk.js", "takip.js", "arastirmaci.js", "temalar.js", "tanitim.js", "cikis.js", "menu.js", "kazi.js", "bildirimler.js", "oyunlar.js", "kazi-oyun.js", "kazi-sezon.js", "sirala.js", "nasil.js", "avatar/avatarlar.json", "manifest.webmanifest",
+const SURUM = "bulten-1.43.5";
+const KABUK = ["./", "index.html", "stil.css", "dil.js", "dil-en.js", "uygulama.js", "hesap.js", "firebase-ayar.js", "reklam.js", "desen.js", "gunluk.js", "gunluk/gunluk.json", "hikaye.js", "video.js", "defter.js", "kesfet.js", "hava.js", "defter/alanlar.json", "topluluk.js", "takip.js", "arastirmaci.js", "temalar.js", "tanitim.js", "cikis.js", "izle.js", "menu.js", "kazi.js", "bildirimler.js", "oyunlar.js", "kazi-oyun.js", "kazi-sezon.js", "sirala.js", "nasil.js", "avatar/avatarlar.json", "manifest.webmanifest",
   "ikon/logo.svg", "ikon/ikon-192.png", "ikon/ikon-512.png", "ikon/apple-touch-icon.png", "ikon/favicon-64.png"];
 
 self.addEventListener("install", e => {
@@ -18,7 +18,7 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin) return;
-  if (u.pathname.endsWith(".mp3")) return;   // ses doğrudan ağdan: iOS Safari parça (Range) isteği ister
+  if (u.pathname.endsWith(".mp3") || u.pathname.endsWith(".mp4")) return;   // ses/video doğrudan ağdan: iOS Safari parça (Range) isteği ister; önbelleğe büyük dosya girmez   // ses doğrudan ağdan: iOS Safari parça (Range) isteği ister
   if (u.pathname.includes("/veri/")) {
     // ağ önce; başarılıysa önbelleğe yaz
     e.respondWith(fetch(e.request).then(y => {

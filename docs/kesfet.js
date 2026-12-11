@@ -1,6 +1,6 @@
 /* Arkix — Keşfet (#kesfet): bütün özellikler tek sayfada (native: app/(tabs)/kesfet.tsx).
  * Her kutuda tek satır canlı bilgi; yeni özelliklerde, kullanıcı bir kez açana dek "Yeni" rozeti (D.kesfetGorulen). */
-const KESFET_YENI = ["defter", "dinle"];   // bir sürüm sonra listeden çıkarılır
+const KESFET_YENI = ["izle", "defter", "dinle"];   // bir sürüm sonra listeden çıkarılır
 
 function sayfaKesfet() {
   const dil = typeof DIL !== "undefined" && DIL === "en" ? "en" : "tr";
@@ -12,6 +12,8 @@ function sayfaKesfet() {
   const kazi = et.filter(e => e.du === "kazi").length;
   const ikon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const kutular = [
+    { id: "izle", yol: "#izle", ad: "Arkix " + tx("Orijinal"), genis: true, ikon: ikon("M4 5h16v14H4zM10 9l5 3-5 3z"),
+      bilgi: typeof izleOzet === "function" ? izleOzet() : tx("Video dizileri") },
     { id: "dinle", yol: "#dinle", ad: tx("Hikâyeler"), ikon: ikon("M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H4zM17 14h3v6h-3z"),
       bilgi: gh ? HK.veri.h[gh.i].b[dil] : tx("Her gün yeni bir hikâye") },
     { id: "defter", yol: "#defter", ad: tx("Ören Yeri Defteri"), ikon: ikon("M12 3a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM8.5 14L7 21l5-3 5 3-1.5-7"),

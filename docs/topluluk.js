@@ -162,11 +162,12 @@ setTimeout(ziyaretSay, 4000);
 
 /* ---------------------------------------------------------------- trafik: yalnız sayaç, kişisel veri yok
  * trafik/{gun}: t tekil cihaz, y ilk kez açan cihaz, o açılış; k10/k60/k300 en az 10 sn / 1 dk / 5 dk kalan açılış
- *   (hemen çıkan = o − k10); kaynak r_ig/r_ara/r_sos/r_dig/r_dog, platform p_ios/p_and/p_mas, d_en (tekil cihaz başına).
+ *   (hemen çıkan = o − k10); kaynak r_ig/r_ara/r_sos/r_dig/r_dog, platform p_ios/p_and/p_mas, d_en (tekil cihaz başına);
+ *   v_bas / v_bit Arkix Orijinal bölümü başlatıldı / sonuna (%90) kadar izlendi (izle.js).
  * anlik/{AAAAAAGGSSDD}: n = o 5 dakikalık dilimde sayfası açık (görünür) cihaz.
  * Kalış yalnız sayfa görünürken birikir. Gömülüde (native) sayılmaz. */
 const TRAFIK = { kalis: 0, son: 0, esik: [10, 60, 300], yazilan: new Set(), dilim: "" };
-const TRAFIK_ALAN = ["t", "y", "o", "k10", "k60", "k300", "r_ig", "r_ara", "r_sos", "r_dig", "r_dog", "p_ios", "p_and", "p_mas", "d_en"];
+const TRAFIK_ALAN = ["t", "y", "o", "k10", "k60", "k300", "r_ig", "r_ara", "r_sos", "r_dig", "r_dog", "p_ios", "p_and", "p_mas", "d_en", "v_bas", "v_bit"];
 function trafikKaynagi() {
   const ua = navigator.userAgent || "", r = (document.referrer || "").toLowerCase();
   const utm = (new URLSearchParams(location.search).get("utm_source") || "").toLowerCase();
@@ -479,6 +480,7 @@ function trafikHtml(trafik, anlik, g, kart) {
       ${kart(Math.max(anlik[0], anlik[1]), tx("Şu an sitede (son 5 dk)"))}${kart(s(bugun, "t"), tx("Bugün gelen kişi (cihaz)"))}${kart(s(bugun, "y"), tx("İlk kez gelen"))}
       ${kart(s(bugun, "o"), tx("Açılış"))}${kart(`${Math.max(0, hemen)} · ${yuzde(Math.max(0, hemen), s(bugun, "o"))}`, tx("Hemen çıkan (10 sn altı)"))}${kart(`${s(bugun, "k60")} · ${yuzde(s(bugun, "k60"), s(bugun, "o"))}`, tx("1 dakikadan uzun kalan"))}
       ${kart(s(bugun, "k300"), tx("5 dakikadan uzun kalan"))}${kart(top("t"), tx("Son 7 gün (kişi-gün)"))}${kart(top("y"), tx("Son 7 gün ilk kez gelen"))}
+      ${kart(`${s(bugun, "v_bas")} / ${top("v_bas")}`, tx("Video izlenme · bugün / 7 gün"))}${kart(`${s(bugun, "v_bit")} / ${top("v_bit")}`, tx("Sonuna kadar izlenen · bugün / 7 gün"))}${kart(`~${Math.round(top("v_bas") * 28 / 1024)} GB`, tx("Video bant tahmini · 7 gün (kota ~100 GB/ay)"))}
     </div>
     ${dagilim(tx("Nereden geldiler · 7 gün"), [[tx("Instagram"), "r_ig"], [tx("Doğrudan / ana ekran"), "r_dog"], [tx("Arama motoru"), "r_ara"], [tx("Diğer sosyal medya"), "r_sos"], [tx("Başka site"), "r_dig"]])}
     ${dagilim(tx("Cihaz · 7 gün"), [["iPhone / iPad", "p_ios"], ["Android", "p_and"], [tx("Bilgisayar"), "p_mas"]])}

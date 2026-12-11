@@ -80,7 +80,7 @@ service cloud.firestore {
     match /trafik/{gun} {
       allow read: if yonetici();
       allow create, update: if gun.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
-        && request.resource.data.keys().hasOnly(['t', 'y', 'o', 'k10', 'k60', 'k300', 'r_ig', 'r_ara', 'r_sos', 'r_dig', 'r_dog', 'p_ios', 'p_and', 'p_mas', 'd_en'])
+        && request.resource.data.keys().hasOnly(['t', 'y', 'o', 'k10', 'k60', 'k300', 'r_ig', 'r_ara', 'r_sos', 'r_dig', 'r_dog', 'p_ios', 'p_and', 'p_mas', 'd_en', 'v_bas', 'v_bit'])
         && bir('t')
         && bir('y')
         && bir('o')
@@ -95,7 +95,9 @@ service cloud.firestore {
         && bir('p_ios')
         && bir('p_and')
         && bir('p_mas')
-        && bir('d_en');
+        && bir('d_en')
+        && bir('v_bas')
+        && bir('v_bit');
     }
     // Şu an sitede: 5 dakikalık dilim (AAAAAAGGSSDD), n = o dilimde sayfası açık cihaz
     match /anlik/{dilim} {
