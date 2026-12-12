@@ -149,12 +149,9 @@ async function ziyaretSay() {
     const g = typeof oyunGunu === "function" ? oyunGunu() : new Date().toISOString().slice(0, 10);
     if (D.ziyaretGun === g || H.yok || (typeof GOMULU !== "undefined" && GOMULU)) return;   // gömülüde native uygulama zaten saydı
     const { fs } = await firebaseYukle();
-    const ref = fs.doc(H.db, "ziyaret", g), kur = typeof kurulu === "function" && kurulu() ? 1 : 0;
-    await fs.runTransaction(H.db, async t => {
-      const s = await t.get(ref).catch(() => null);
-      if (s && s.exists()) t.update(ref, { n: (s.data().n || 0) + 1, k: (s.data().k || 0) + kur });
-      else t.set(ref, { n: 1, k: kur });
-    });
+    const kur = typeof kurulu === "function" && kurulu() ? 1 : 0;
+    // okumadan artır: kurallar ziyaret/{gun}'ü yalnız yöneticiye okutur, işlem (transaction) okuması reddedilir
+    await fs.setDoc(fs.doc(H.db, "ziyaret", g), { n: fs.increment(1), k: fs.increment(kur) }, { merge: true });
     D.ziyaretGun = g; kaydet();
   } catch (e) { /* kurallar yayımlanmadıysa sessizce geç */ }
 }
