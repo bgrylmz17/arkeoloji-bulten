@@ -39,7 +39,22 @@
      "ad": {
       "tr": "Taşların dili",
       "en": "The language of the stones"
-     }
+     },
+     "ozet": {
+      "tr": "T biçimli direkler aslında kim? Kollar, eller, kemerler ve taşlara oyulmuş bir hayvanlar dünyası.",
+      "en": "Who are the T-shaped pillars? Arms, hands, belts, and a whole world of animals carved in stone."
+     },
+     "video": "video/gobeklitepe-02-tr.mp4",
+     "kapak": "video/gobeklitepe-02.jpg",
+     "sure": "3:31",
+     "kaynaklar": [
+      "Schmidt, K. (2006). Sie bauten die ersten Tempel: Das rätselhafte Heiligtum der Steinzeitjäger. C. H. Beck.",
+      "Schmidt, K. (2010). Göbekli Tepe – the Stone Age sanctuaries: New results of ongoing excavations with a special focus on sculptures and high reliefs. Documenta Praehistorica, 37, 239–256.",
+      "Peters, J., & Schmidt, K. (2004). Animals in the symbolic world of Pre-Pottery Neolithic Göbekli Tepe, south-eastern Turkey: A preliminary assessment. Anthropozoologica, 39(1), 179–218.",
+      "Dietrich, O., Heun, M., Notroff, J., Schmidt, K., & Zarnkow, M. (2012). The role of cult and feasting in the emergence of Neolithic communities. Antiquity, 86(333), 674–695.",
+      "UNESCO World Heritage Centre. (2018). Göbekli Tepe (No. 1572). https://whc.unesco.org/en/list/1572"
+     ],
+     "t": "2026-12-19"
     },
     {
      "n": 3,

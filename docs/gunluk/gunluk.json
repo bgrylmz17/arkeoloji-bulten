@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Günün ören yeri ve bilgisi. Web (gunluk.js) ve native aynı dosyayı okur. Gün sırası (UTC gün sayısı) % alan sayısı = alan; (gün sırası / alan sayısı) % bilgi sayısı = bilgi. Fotoğraflar Wikimedia Commons'tan, özgür lisanslı (CC BY / CC BY-SA); gösterildiği her yerde çeken, lisans ve kaynak yazılır (foto alanı). Yalnız boyutlandırıldı, başka değişiklik yok.",
+  "_aciklama": "Günün ören yeri ve bilgisi. Web (gunluk.js) ve native aynı dosyayı okur. Gün sırası (UTC gün sayısı) % alan sayısı = alan; (gün sırası / alan sayısı) % bilgi sayısı = bilgi. Fotoğraflar Wikimedia Commons'tan, özgür lisanslı (CC BY / CC BY-SA / CC0); gösterildiği her yerde çeken, lisans ve kaynak yazılır (foto alanı). Yalnız boyutlandırıldı, başka değişiklik yok.",
   "alanlar": [
     {
       "id": "gobeklitepe",
@@ -203,6 +203,209 @@
         "sayfa": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg"
       },
       "siluet": "M0 226 Q240 214 420 222 T820 218 T1200 226 M380 222L540 66L700 222 M540 66L560 222 M700 222L820 98L940 222 M820 98L834 222 M960 222L1015 160L1070 222 M220 222v-22q8-14 26-14h18q10 0 12 8v28M206 222h80M246 186q4-14 18-12"
+    },
+    {
+      "id": "troya",
+      "gorsel": "gunluk/troya.jpg",
+      "ad": {
+        "tr": "Troya, Çanakkale",
+        "en": "Troy, Çanakkale"
+      },
+      "bilgiler": [
+        {
+          "tr": "Hisarlık Tepesi'nde yaklaşık MÖ 3000'den Roma dönemine kadar uzanan, üst üste en az dokuz ana yerleşim katı bulunur. Her yeni kent bir öncekinin kalıntıları üzerine kuruldu.",
+          "en": "Hisarlık Hill holds at least nine main settlement layers, one on top of the other, from about 3000 BC to the Roman period. Each new city was built on the remains of the one before."
+        },
+        {
+          "tr": "Kazılara 1870'te Heinrich Schliemann başladı; aceleci yöntemleri bazı katmanlara zarar verdi. 1988'den sonra Manfred Korfmann'ın ekibi jeofizik taramalarla kalenin çevresindeki aşağı kenti ortaya koydu.",
+          "en": "Heinrich Schliemann began digging here in 1870; his hasty methods damaged some of the layers. After 1988, Manfred Korfmann's team used geophysical surveys to reveal a lower town around the citadel."
+        },
+        {
+          "tr": "Troya 1998'de UNESCO Dünya Mirası Listesi'ne girdi. 2018'de alanın yakınında Troya Müzesi açıldı.",
+          "en": "Troy joined the UNESCO World Heritage List in 1998. The Troy Museum opened near the site in 2018."
+        }
+      ],
+      "foto": {
+        "yazar": "Jorge Láscar from Australia",
+        "lisans": "CC BY 2.0",
+        "lisans_url": "https://creativecommons.org/licenses/by/2.0",
+        "sayfa": "https://commons.wikimedia.org/wiki/File:Legendary_walls_of_Troy_(8708672267).jpg"
+      },
+      "siluet": "M0 214 Q160 196 300 206 M900 206 Q1040 194 1200 212 M0 226H1200 M330 226L372 132H828L870 226 M372 132V120H828V132 M352 180H848 M342 203H858 M362 156H838 M460 132V104h70v28 M672 132V96h64v36 M466 104v-8h12v8m22 0v-8h12v8 M678 96v-8h12v8m22 0v-8h12v8"
+    },
+    {
+      "id": "aspendos",
+      "gorsel": "gunluk/aspendos.jpg",
+      "ad": {
+        "tr": "Aspendos, Antalya",
+        "en": "Aspendos, Antalya"
+      },
+      "bilgiler": [
+        {
+          "tr": "Aspendos Tiyatrosu MS 2. yüzyılda, Marcus Aurelius döneminde, kentli mimar Zenon tarafından yapıldı. Sahne binası bugün de neredeyse tam yüksekliğinde ayaktadır.",
+          "en": "The Theatre of Aspendos was built in the 2nd century AD, under Marcus Aurelius, by a local architect named Zenon. Its stage building still stands almost to its full height."
+        },
+        {
+          "tr": "Tiyatronun bu kadar iyi korunmasının bir nedeni, 13. yüzyılda Selçuklular tarafından onarılıp kervansaray olarak kullanılmasıdır.",
+          "en": "One reason the theatre survives so well is that the Seljuks repaired it in the 13th century and used it as a caravanserai."
+        },
+        {
+          "tr": "Kentin Roma dönemi su kemerinde, suyu basınçla vadiden geçiren iki yüksek su kulesi bugün de görülebilir. Bu, ters sifon tekniğinin Anadolu'daki en iyi örneklerinden biridir.",
+          "en": "Along the city's Roman aqueduct, two tall water towers that carried water across the valley under pressure can still be seen. It is one of the best examples of the inverted siphon technique in Anatolia."
+        }
+      ],
+      "foto": {
+        "yazar": "Saffron Blaze",
+        "lisans": "CC BY-SA 3.0",
+        "lisans_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sayfa": "https://commons.wikimedia.org/wiki/File:Aspendos_Amphitheatre.jpg"
+      },
+      "siluet": "M0 214 Q200 198 330 206 M870 206 Q1020 196 1200 214 M0 226H1200 M300 226V112H900V226 M300 112h600 M300 140h600 M336 192V165.0a13 13 0 0 1 26 0V192 M406 192V165.0a13 13 0 0 1 26 0V192 M476 192V165.0a13 13 0 0 1 26 0V192 M546 192V165.0a13 13 0 0 1 26 0V192 M616 192V165.0a13 13 0 0 1 26 0V192 M686 192V165.0a13 13 0 0 1 26 0V192 M756 192V165.0a13 13 0 0 1 26 0V192 M826 192V165.0a13 13 0 0 1 26 0V192 M340 136V127.0a9 9 0 0 1 18 0V136 M410 136V127.0a9 9 0 0 1 18 0V136 M480 136V127.0a9 9 0 0 1 18 0V136 M550 136V127.0a9 9 0 0 1 18 0V136 M620 136V127.0a9 9 0 0 1 18 0V136 M690 136V127.0a9 9 0 0 1 18 0V136 M760 136V127.0a9 9 0 0 1 18 0V136 M830 136V127.0a9 9 0 0 1 18 0V136"
+    },
+    {
+      "id": "ani",
+      "gorsel": "gunluk/ani.jpg",
+      "ad": {
+        "tr": "Ani, Kars",
+        "en": "Ani, Kars"
+      },
+      "bilgiler": [
+        {
+          "tr": "Arpaçay kıyısındaki Ani, 961'de Bagratlı Ermeni Krallığı'nın başkenti oldu. Kent, ipek yolu ticaretiyle büyüdü ve \"bin bir kiliseli kent\" diye anıldı.",
+          "en": "Ani, on the banks of the Arpaçay (Akhurian) River, became the capital of the Bagratid Armenian Kingdom in 961. It grew rich on Silk Road trade and was called \"the city of a thousand and one churches\"."
+        },
+        {
+          "tr": "Ani Katedrali 1001'de mimar Trdat tarafından tamamlandı. Trdat, 989 depreminde çöken Ayasofya kubbesini onaran mimar olarak da bilinir.",
+          "en": "Ani Cathedral was completed in 1001 by the architect Trdat. Trdat is also known for repairing the dome of Hagia Sophia in Constantinople after it collapsed in the earthquake of 989."
+        },
+        {
+          "tr": "Kentteki Ebu'l-Menuçehr Camii, Anadolu'daki en eski Türk-İslam yapılarından biri sayılır. Ani 2016'da UNESCO Dünya Mirası Listesi'ne girdi.",
+          "en": "The Mosque of Abu'l-Manuchihr in the city is considered one of the oldest Turkish-Islamic buildings in Anatolia. Ani joined the UNESCO World Heritage List in 2016."
+        }
+      ],
+      "foto": {
+        "yazar": "Panegyrics of Granovetter",
+        "lisans": "CC BY-SA 2.0",
+        "lisans_url": "https://creativecommons.org/licenses/by-sa/2.0",
+        "sayfa": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Ani,_Kars_Province.jpg"
+      },
+      "siluet": "M0 210 Q250 196 460 204 M740 204 Q960 194 1200 210 M0 226H1200 M450 226V140H750V226 M450 140L600 98L750 140 M560 109V86H640V109 M556 86L600 66L644 86 M592 102V92a8 8 0 0 1 16 0V102 M500 226V174a18 18 0 0 1 36 0V226 M664 226V174a18 18 0 0 1 36 0V226 M582 226V184a18 18 0 0 1 36 0V226 M520 158V148 M680 158V148 M600 140v-6 M230 226V176h40V226 M236 176v-10h8v10m10 0v-10h8v10 M930 226V186h50V226 M936 186v-10h8v10m10 0v-10h8v10m10 0v-10h8v10"
+    },
+    {
+      "id": "afrodisias",
+      "gorsel": "gunluk/afrodisias.jpg",
+      "ad": {
+        "tr": "Afrodisias, Aydın",
+        "en": "Aphrodisias, Aydın"
+      },
+      "bilgiler": [
+        {
+          "tr": "Afrodisias, adını aldığı tanrıça Afrodit'in tapınağı çevresinde gelişti. Yakındaki mermer ocakları sayesinde Roma döneminde ünlü bir heykel atölyesi merkezi oldu.",
+          "en": "Aphrodisias grew up around the sanctuary of Aphrodite, the goddess it was named after. Thanks to nearby marble quarries, it became a renowned centre of sculpture workshops in the Roman period."
+        },
+        {
+          "tr": "Fotoğraftaki Tetrapylon, MS 200 dolaylarında kutsal alana giden yolun üzerine dikilmiş anıtsal bir kapıdır. Yıkılmış parçaları 1980'lerde yeniden ayağa kaldırıldı.",
+          "en": "The Tetrapylon in the photograph is a monumental gateway built around AD 200 on the road to the sanctuary. Its fallen blocks were re-erected in the 1980s."
+        },
+        {
+          "tr": "Kazılar 1961'den beri New York Üniversitesi ekibince sürüyor. Kazıyı yaklaşık otuz yıl yöneten Kenan Erim, isteği üzerine kentte, Tetrapylon'un yanında gömülüdür. Afrodisias 2017'de UNESCO Dünya Mirası Listesi'ne girdi.",
+          "en": "Excavations by a New York University team have continued since 1961. Kenan Erim, who led them for about thirty years, is buried at his own wish beside the Tetrapylon. Aphrodisias joined the UNESCO World Heritage List in 2017."
+        }
+      ],
+      "foto": {
+        "yazar": "Dosseman",
+        "lisans": "CC BY-SA 4.0",
+        "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sayfa": "https://commons.wikimedia.org/wiki/File:Afrodisias_Tetrapylon_066.jpg"
+      },
+      "siluet": "M0 212 Q220 196 380 204 M820 204 Q1000 194 1200 212 M0 226H1200 M430 222h340 M430 216h340 M448 216V128 M460 216V128 M445 128h18 M500 216V128 M512 216V128 M497 128h18 M552 216V128 M564 216V128 M549 128h18 M636 216V128 M648 216V128 M633 128h18 M688 216V128 M700 216V128 M685 128h18 M740 216V128 M752 216V128 M737 128h18 M434 128h332 M434 120h332v8 M434 120L520 84 M766 120L680 84 M520 84a80 80 0 0 1 160 0 M540 84a60 60 0 0 1 120 0 M520 84V120 M680 84V120"
+    },
+    {
+      "id": "pompeii",
+      "gorsel": "gunluk/pompeii.jpg",
+      "ad": {
+        "tr": "Pompeii, İtalya",
+        "en": "Pompeii, Italy"
+      },
+      "bilgiler": [
+        {
+          "tr": "MS 79'da Vezüv Yanardağı patladı ve Pompeii birkaç metre kalınlığında kül ve pomza taşı altında kaldı. Kent, günlük hayatın ortasında donup kalmış gibi korundu.",
+          "en": "In AD 79 Mount Vesuvius erupted, and Pompeii was buried under several metres of ash and pumice. The city was preserved as if frozen in the middle of everyday life."
+        },
+        {
+          "tr": "Kazılar 1748'de başladı. 1863'te Giuseppe Fiorelli, külün içinde çürüyen bedenlerin bıraktığı boşluklara alçı dökerek kurbanların son duruşlarını görünür kıldı.",
+          "en": "Excavations began in 1748. In 1863 Giuseppe Fiorelli poured plaster into the hollows left in the ash by decayed bodies, revealing the last postures of the victims."
+        },
+        {
+          "tr": "Kentin yaklaşık üçte biri hâlâ kazılmamıştır; bu alanlar gelecekteki yöntemler için bilerek korunur. Pompeii 1997'de UNESCO Dünya Mirası Listesi'ne girdi.",
+          "en": "About a third of the city is still unexcavated, deliberately kept for future methods. Pompeii joined the UNESCO World Heritage List in 1997."
+        }
+      ],
+      "foto": {
+        "yazar": "Jebulon",
+        "lisans": "CC0",
+        "lisans_url": "https://creativecommons.org/publicdomain/zero/1.0",
+        "sayfa": "https://commons.wikimedia.org/wiki/File:Composition_ruins_Pompeii.jpg"
+      },
+      "siluet": "M0 204 Q260 190 400 156 L540 66 Q560 58 580 70 L620 86 L660 74 L800 156 Q960 192 1200 206 M0 226H1200 M380 222V150 M392 222V150 M377 150h18 M420 222V150 M432 222V150 M417 150h18 M460 222V170 M472 222V170 M457 170h18 M500 222V150 M512 222V150 M497 150h18 M540 222V150 M552 222V150 M537 150h18 M372 150h182 M660 226V176H760V226 M680 226V196a14 14 0 0 1 28 0V226 M720 176v-14h30v14 M820 226V188h60V226 M560 60q6-14 14-6t14-8"
+    },
+    {
+      "id": "petra",
+      "gorsel": "gunluk/petra.jpg",
+      "ad": {
+        "tr": "Petra, Ürdün",
+        "en": "Petra, Jordan"
+      },
+      "bilgiler": [
+        {
+          "tr": "Petra, Nabatîlerin başkentiydi. MÖ 1. yüzyıldan itibaren Arabistan'dan gelen tütsü ve baharat kervanlarının yolu üzerinde zenginleşti.",
+          "en": "Petra was the capital of the Nabataeans. From the 1st century BC it grew rich on the route of caravans carrying incense and spices from Arabia."
+        },
+        {
+          "tr": "Fotoğraftaki el-Hazne'nin adı \"hazine\" demektir, ama yapı bir hazine değil, büyük olasılıkla MS 1. yüzyılda kayaya oyulmuş bir kral mezarıdır. Adı, tepesindeki taş kapta altın saklandığı söylencesinden gelir.",
+          "en": "The name of al-Khazneh in the photograph means \"the Treasury\", but the building was most likely a royal tomb cut into the rock in the 1st century AD. The name comes from a legend that gold was hidden in the stone urn at its top."
+        },
+        {
+          "tr": "Nabatîler çölde kanallar, sarnıçlar ve barajlarla yağmur ve kaynak suyunu toplayıp kente dağıttı. Petra 1985'te UNESCO Dünya Mirası Listesi'ne girdi.",
+          "en": "In the desert, the Nabataeans collected rain and spring water with channels, cisterns and dams and distributed it across the city. Petra joined the UNESCO World Heritage List in 1985."
+        }
+      ],
+      "foto": {
+        "yazar": "Vyacheslav Argenberg",
+        "lisans": "CC BY 4.0",
+        "lisans_url": "https://creativecommons.org/licenses/by/4.0",
+        "sayfa": "https://commons.wikimedia.org/wiki/File:Al-Khazneh_(The_Treasury)_2,_Petra,_Jordan.jpg"
+      },
+      "siluet": "M0 226H1200 M300 226L330 40 M900 226L870 40 M430 222h340 M444 222V150 M454 222V150 M441 150h16 M498 222V150 M508 222V150 M495 150h16 M552 222V150 M562 222V150 M549 150h16 M636 222V150 M646 222V150 M633 150h16 M690 222V150 M700 222V150 M687 150h16 M744 222V150 M754 222V150 M741 150h16 M436 150h332 M436 142h332v8 M436 142L600 110L768 142 M560 226V176h80V226 M456 110V58 M744 110V58 M440 110h50 M710 110h50 M440 110V100h50v10 M710 110V100h50v10 M440 58h50 M710 58h50 M440 58L466 46L490 58 M710 58L736 46L760 58 M574 110V66 M626 110V66 M568 66h64 M574 66a26 22 0 0 1 52 0 M600 44v-8"
+    },
+    {
+      "id": "machu-picchu",
+      "gorsel": "gunluk/machu-picchu.jpg",
+      "ad": {
+        "tr": "Machu Picchu, Peru",
+        "en": "Machu Picchu, Peru"
+      },
+      "bilgiler": [
+        {
+          "tr": "Machu Picchu, 15. yüzyılın ortasında İnka hükümdarı Pachacuti için yapılmış bir kraliyet malikânesi olarak yorumlanır. Andlar'da, iki dağ arasındaki bir sırtın üzerindedir.",
+          "en": "Machu Picchu is interpreted as a royal estate built in the mid-15th century for the Inca ruler Pachacuti. It sits on a ridge between two peaks in the Andes."
+        },
+        {
+          "tr": "İnka ustaları taşları harç kullanmadan, birbirine sıkıca oturacak biçimde kesti. Bu duvarlar, depremlerin sık olduğu bölgede yüzyıllardır ayakta duruyor.",
+          "en": "Inca masons cut the stones to fit tightly together without mortar. These walls have stood for centuries in a region where earthquakes are frequent."
+        },
+        {
+          "tr": "Hiram Bingham 1911'de alanı dünyaya duyurdu, ama orayı yerel çiftçiler zaten biliyordu. Machu Picchu 1983'te UNESCO Dünya Mirası Listesi'ne girdi.",
+          "en": "Hiram Bingham brought the site to the world's attention in 1911, but local farmers already knew it. Machu Picchu joined the UNESCO World Heritage List in 1983."
+        }
+      ],
+      "foto": {
+        "yazar": "Diego Delso",
+        "lisans": "CC BY-SA 4.0",
+        "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sayfa": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_47.JPG"
+      },
+      "siluet": "M0 196 Q140 170 260 186 M0 226H1200 M640 226L740 62 Q760 40 782 62 L900 200 Q980 180 1060 196 Q1140 186 1200 198 M700 120L716 112 M770 74l14 10 M300 226V206H560V226 M320 206V188H540V206 M340 188V172H520V188 M360 172V152l30-20l30 20V172 M440 172V152l30-20l30 20V172 M596 226V214H660 M602 214V202H646"
     }
   ],
   "_siluet": "siluet: alt kenardaki çizgi çizimi (SVG path, viewBox 0 0 1200 240, yalnız kontur). Harrix çizimi."
